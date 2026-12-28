@@ -104,7 +104,7 @@ export interface Popup {
 }
 export interface Peace {
   id: number; war: string; winners: Tag[]; losers: Tag[]; points: Record<Tag, number>;
-  order: Tag[]; turn: number; taken: Record<number, Tag>; actions: { by: Tag; type: 'puppet' | 'regime' | 'reparation' | 'entmilitarisiert' | 'frei'; target: Tag }[];
+  order: Tag[]; turn: number; taken: Record<number, Tag>; actions: { by: Tag; type: 'puppet' | 'regime' | 'reparation' | 'entmilitarisiert' | 'frei'; target: Tag; k?: number }[];
 }
 export interface ChronicleEntry { day: number; text: string; type: 'krieg' | 'frieden' | 'politik' | 'diplomatie' | 'ereignis' | 'abweichung' | 'forschung'; tags: Tag[]; imp: number }
 export interface BattleInfo { p: number; a: Tag; d: Tag; r: number; days: number; an: number; dn: number }

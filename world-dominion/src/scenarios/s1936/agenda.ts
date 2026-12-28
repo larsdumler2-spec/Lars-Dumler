@@ -13,7 +13,7 @@ export const AG36: Record<Tag, FocusDef[]> = {
     F('ger_salz', 'Erzgruben bei Salzgitter', 70, 0, 2, 'ger_synth', 'Arme Erze, hohe Kosten, aber unabhängig von Schweden.', 'mine 2 DEU.braunschweig|mil 2|infra 1 DEU.braunschweig', { h: 6 }),
     F('ger_west', 'Westwall', 70, 1, 2, 'ger_vier', 'Bunker und Höckerlinien von Kleve bis Basel.', 'fort 9 DEU.saargebiet DEU.pfalz DEU.suedbaden DEU.nordbaden DEU.koblenz-trier', { h: 7 }),
     F('ger_lw', 'Aufbau der Luftwaffe', 60, 3, 0, '', 'Eine Teilstreitkraft, die es laut Vertrag nicht geben dürfte.', 'wing jag 120|wing bmb 120|mil 1', { h: 4 }),
-    F('ger_blitz', 'Bewegungskrieg', 70, 2, 1, 'ger_lw', 'Panzer, Funk und Sturzkampfflugzeuge sollen gemeinsam durchbrechen.', 'bonus 40|mod Bewegungskrieg 2200 durchbruch=.12,tempo=.08', { h: 5 }),
+    F('ger_blitz', 'Bewegungskrieg', 70, 2, 1, 'ger_lw', 'Panzer, Funk und Sturzkampfflugzeuge sollen gemeinsam durchbrechen.', 'bonus 40|mod Bewegungskrieg 2200 durchbruch=.16,angriff=.06,tempo=.1', { h: 5 }),
     F('ger_marine', 'Plan Z', 70, 3, 1, 'ger_lw', 'Der Marineleitung schwebt eine Hochseeflotte vor, die frühestens 1945 fertig wäre.', 'dock 3|ship SS 6', { h: 9 }),
     F('ger_pz', 'Neue Panzerdivisionen', 70, 2, 2, 'ger_blitz', 'Die Panzertruppe wird verdoppelt.', 'equip pz 350|equip mot 400|div pz 1|div mot 1', { h: 8 }),
     F('ger_krieg', 'Totale Mobilisierung', 70, 2, 3, 'ger_pz', 'Die gesamte Wirtschaft dient dem Krieg. Millionen Zwangsarbeiter werden verschleppt; Ausbeutung und Sabotage drücken die Leistung.', 'mil 5|stab -6|mod Zwangsarbeit 2000 einfluss=-.2,widerstand=.3,ruestung=-.03', { h: 11, if: 'anywar|ideo faschismus' }),

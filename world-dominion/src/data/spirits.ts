@@ -32,7 +32,7 @@ export const SPIRITS: Record<string, { n: string; d: string; m: Mods }> = {
   'milizheer': { n: 'Milizheer', d: 'Jeder Bürger ein Soldat.', m: { rekruten: .6, abwehr: .12, stab: 8 } },
   'wintertruppen': { n: 'Sisu', d: 'Ortskenntnis und Winterkampf gleichen fehlendes Material aus.', m: { abwehr: .18, org: .05 } },
   'kolonialreich': { n: 'Kolonialherrschaft', d: 'Fremdherrschaft bringt Rohstoffe, aber auch Widerstand und wachsende Unabhängigkeitsbewegungen.', m: { handel: .1, rohstoffe: .05, stab: -2 } },
-  'kaiserreich-aeth': { n: 'Aufgebot des Kaisers', d: 'Mutig, aber kaum mit modernen Waffen ausgerüstet.', m: { abwehr: .1, rekruten: .8, infq: -.25 } },
+  'kaiserreich-aeth': { n: 'Aufgebot des Kaisers', d: 'Mutig, aber kaum mit modernen Waffen ausgerüstet.', m: { rekruten: .8, infq: -.45, artq: -.6, org: -.1 } },
   'wienerordnung': { n: 'Garant der Wiener Ordnung', d: 'Das Konzert der Mächte sichert Ruhe und unterdrückt Verfassungsbewegungen.', m: { stab: 6, ws: -5, einfluss: .1 } },
   'deutscher-dualismus': { n: 'Deutscher Dualismus', d: 'Preußen und Österreich ringen um die Führung im Deutschen Bund.', m: { ws: 5 } },
   'kranker-mann': { n: 'Reich in der Krise', d: 'Schulden, Aufstände und Begehrlichkeiten der Großmächte.', m: { stab: -12, steuern: -.15, forschung: -.12, org: -.08 } },

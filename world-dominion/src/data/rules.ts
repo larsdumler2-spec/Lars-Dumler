@@ -26,11 +26,11 @@ export const EQ: Record<Equip, { n: string; cost: number; res: Partial<Record<Re
 };
 export interface DivDef { n: string; abbr: string; men: number; eq: Partial<Record<Equip, number>>; att: number; def: number; org: number; speed: number; days: number; upkeep: number; tech?: string; sup: number; hard: number }
 export const DIV: Record<DivType, DivDef> = {
-  inf: { n: 'Infanteriedivision', abbr: 'Inf', men: 12, eq: { inf: 900, art: 24 }, att: 10, def: 20, org: 60, speed: 30, days: 100, upkeep: 32, sup: 1, hard: 0 },
+  inf: { n: 'Infanteriedivision', abbr: 'Inf', men: 12, eq: { inf: 900, art: 24 }, att: 10.5, def: 19, org: 60, speed: 30, days: 100, upkeep: 32, sup: 1, hard: 0 },
   gar: { n: 'Milizdivision', abbr: 'Mil', men: 6, eq: { inf: 420 }, att: 3.5, def: 10, org: 45, speed: 28, days: 45, upkeep: 12, sup: 0.5, hard: 0 },
   kav: { n: 'Kavalleriedivision', abbr: 'Kav', men: 8, eq: { inf: 620, art: 8 }, att: 8, def: 13, org: 55, speed: 48, days: 110, upkeep: 30, sup: 0.9, hard: 0 },
-  mot: { n: 'Motorisierte Division', abbr: 'Mot', men: 11, eq: { inf: 850, art: 24, mot: 260 }, att: 12, def: 20, org: 60, speed: 78, days: 120, upkeep: 48, tech: 'motorisierung', sup: 1.4, hard: 0.05 },
-  pz: { n: 'Panzerdivision', abbr: 'Pz', men: 10, eq: { inf: 500, art: 20, mot: 180, pz: 170 }, att: 27, def: 17, org: 42, speed: 58, days: 150, upkeep: 90, tech: 'panzer1', sup: 2, hard: 0.55 },
+  mot: { n: 'Motorisierte Division', abbr: 'Mot', men: 11, eq: { inf: 850, art: 24, mot: 260 }, att: 13, def: 19, org: 60, speed: 78, days: 120, upkeep: 48, tech: 'motorisierung', sup: 1.4, hard: 0.05 },
+  pz: { n: 'Panzerdivision', abbr: 'Pz', men: 10, eq: { inf: 500, art: 20, mot: 180, pz: 170 }, att: 31, def: 17, org: 42, speed: 58, days: 150, upkeep: 90, tech: 'panzer1', sup: 1.8, hard: 0.55 },
   geb: { n: 'Gebirgsdivision', abbr: 'Geb', men: 11, eq: { inf: 900, art: 16 }, att: 10, def: 19, org: 64, speed: 30, days: 130, upkeep: 36, tech: 'gebirgstruppen', sup: 0.9, hard: 0 },
   mar: { n: 'Marineinfanteriedivision', abbr: 'Mar', men: 10, eq: { inf: 900, art: 16 }, att: 11, def: 17, org: 62, speed: 30, days: 140, upkeep: 40, tech: 'marineinfanterie', sup: 0.9, hard: 0 },
 };
@@ -79,7 +79,7 @@ export const LAWS: Record<string, { n: string; opts: Law[] }> = {
     { n: 'Rechtsstaat und Pressefreiheit', mods: { stab: 5, einfluss: .15, forschung: .03 }, cost: 150, req: { notIdeo: ['faschismus', 'kommunismus'] } }, { n: 'Eingeschränkte Rechte', mods: {}, cost: 100 },
     { n: 'Polizeistaat', mods: { stab: 2, pp: -.05, forschung: -.06, einfluss: -.15, widerstand: .1 }, cost: 100, req: { notIdeo: ['demokratie'] }, desc: 'Willkür und Überwachung erzeugen Angst statt Rückhalt: weniger Forschung, weniger Ansehen, mehr Widerstand.' }] },
   besatzung: { n: 'Besatzungspolitik', opts: [
-    { n: 'Zivilverwaltung', mods: { widerstand: -.35 }, x: .3, cost: 75 }, { n: 'Militärverwaltung', mods: {}, x: .5, cost: 75 }, { n: 'Rücksichtslose Ausbeutung', mods: { widerstand: .5, einfluss: -.2 }, x: .75, cost: 75, req: { notIdeo: ['demokratie'] }, desc: 'Kurzfristig mehr Ertrag, aber stark wachsender Widerstand und Ansehensverlust.' }] },
+    { n: 'Zivilverwaltung', mods: { widerstand: -.35 }, x: .2, cost: 75 }, { n: 'Militärverwaltung', mods: {}, x: .36, cost: 75 }, { n: 'Rücksichtslose Ausbeutung', mods: { widerstand: .5, einfluss: -.2 }, x: .55, cost: 75, req: { notIdeo: ['demokratie'] }, desc: 'Kurzfristig mehr Ertrag, aber stark wachsender Widerstand und Ansehensverlust.' }] },
 };
 export const AUTONOMY = ['Kolonie', 'Protektorat', 'Satellitenstaat', 'Dominion'];
 export const VERSION = 1;

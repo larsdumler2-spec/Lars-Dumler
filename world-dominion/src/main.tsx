@@ -1,0 +1,11 @@
+import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/alegreya';
+import '@fontsource-variable/alegreya/wght-italic.css';
+import '@fontsource/alegreya-sans/400.css';
+import '@fontsource/alegreya-sans/500.css';
+import '@fontsource/alegreya-sans/700.css';
+import '@fontsource/alegreya-sc/500.css';
+import '@fontsource/alegreya-sc/700.css';
+import './ui/styles.css';
+import { App } from './ui/App';
+createRoot(document.getElementById('root')!).render(<App />);

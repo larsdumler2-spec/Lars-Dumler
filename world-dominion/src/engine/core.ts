@@ -37,7 +37,7 @@ export function friends(s: GameState, t: Tag): Set<Tag> {
   if (me.overlord) f.add(me.overlord);
   for (const k in s.countries) { const o = s.countries[k]; if (o.overlord === t || (me.overlord && o.overlord === me.overlord)) f.add(k); }
   for (const w of s.wars) { const sd = sideOf(w, t); if (sd) w[sd].forEach(x => f.add(x)); }
-  const fa = factionOf(s, t); if (fa) fa.members.forEach(m => f.add(m));
+  const fa = factionOf(s, t); if (fa) { const war = enemies(s, t).size > 0; fa.members.forEach(m => { if (!war || f.has(m) || enemies(s, m).size === 0 && s.countries[m]?.overlord === t) f.add(m); }); }
   for (const p of s.pacts) if (p.t === 'durchmarsch' && p.b === t) f.add(p.a);
   enemies(s, t).forEach(e => f.delete(e)); f.add(t);
   return RT.friend[t] = f;

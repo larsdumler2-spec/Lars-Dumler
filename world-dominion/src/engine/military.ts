@@ -92,7 +92,7 @@ export function runSupply(s: GameState) {
 // ---------------------------------------------------------------- Kampfwerte
 export function divPower(s: GameState, d: Division, attack: boolean): number {
   const q = DIV[d.t], c = C(s, d.o), m = c.d.mods; const inf = 1 + (m.infq ?? 0), art = 1 + (m.artq ?? 0), pz = 1 + (m.pzq ?? 0);
-  let v = (attack ? q.att : q.def) * (d.t === 'pz' ? pz * .75 + inf * .15 + art * .1 : inf * .68 + art * .32); if (attack) v *= 1 + (m.angriff ?? 0) + (d.t === 'pz' || d.t === 'mot' ? (m.durchbruch ?? 0) : 0); else v *= (1 + (m.abwehr ?? 0)) * (1 + d.dug * .3);
+  let v = (attack ? q.att : q.def) * (d.t === 'pz' ? pz * .75 + inf * .15 + art * .1 : inf * .68 + art * .32); if (attack) v *= 1 + (m.angriff ?? 0) + (d.t === 'pz' || d.t === 'mot' ? (m.durchbruch ?? 0) : 0); else v *= (1 + (m.abwehr ?? 0)) * (1 + d.dug * .24);
   return v * d.str * (.35 + .65 * d.org) * (.35 + .65 * d.sup) * (1 + d.exp * .3) * (1 + (m.org ?? 0) * .5) * (.85 + c.ws * .003);
 }
 const terr = (d: Division, p: number, attack: boolean) => { const t = TER[W.P[p].t]; let v = attack ? t.att : t.def; if (d.t === 'geb' && (W.P[p].t === 'gebirge' || W.P[p].t === 'huegel')) v *= attack ? 1.35 : 1.15; if (d.t === 'pz' && W.P[p].t !== 'ebene' && W.P[p].t !== 'wueste') v *= .75; if (d.t === 'kav' && W.P[p].t === 'ebene') v *= 1.05; return v; };
@@ -102,7 +102,7 @@ export function estimate(s: GameState, o: Tag, divs: Division[], p: number): { a
   const def = RT.at[p].filter(d => atWar(s, o, d.o)); const w = width(p, 1); const top = (a: number[]) => a.sort((x, y) => y - x).slice(0, w).reduce((x, y) => x + y, 0) + a.slice(w).reduce((x, y) => x + y, 0) * .25;
   const A = top(divs.map(d => divPower(s, d, true) * terr(d, p, true))) * airMod(s, p, o), D = top(def.map(d => divPower(s, d, false) * terr(d, p, false))) * (1 + s.prov[p].fort * .12) * (def[0] ? airMod(s, p, def[0].o) : 1); return { att: A, def: D, ratio: D < .01 ? 99 : A / D };
 }
-const width = (p: number, dirs: number) => Math.max(3, Math.round((6 + dirs * 3) * TER[W.P[p].t].width));
+export const width = (p: number, dirs: number) => Math.max(3, Math.round((6 + dirs * 3) * TER[W.P[p].t].width));
 /** Luftlage: Zu-/Abschlag aus Jäger-Überlegenheit und Bodenunterstützung im Operationsgebiet */
 export function airMod(s: GameState, p: number, o: Tag): number {
   const a = RT.air[W.P[p].region]; if (!a) return 1; let own = 0, foe = 0, cas = 0; const fr = friends(s, o), en = enemies(s, o);

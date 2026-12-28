@@ -1,0 +1,17 @@
+/** Klänge werden vollständig im Browser erzeugt (Web Audio), es gibt keine fremden Tondateien. */
+import { settings } from '../save/settings';
+let ctx: AudioContext | null = null, master: GainNode | null = null, noise: AudioBuffer | null = null, mus: { stop(): void } | null = null;
+function ac() { if (!ctx) { try { ctx = new AudioContext(); master = ctx.createGain(); master.connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch { return null; } } if (ctx.state === 'suspended') void ctx.resume(); master!.gain.value = settings.volume * .5; return ctx; }
+function tone(f: number, t: number, d: number, v: number, type: OscillatorType = 'sine', to?: number) { const c = ctx!, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, c.currentTime + t); if (to) o.frequency.exponentialRampToValueAtTime(to, c.currentTime + t + d); g.gain.setValueAtTime(0, c.currentTime + t); g.gain.linearRampToValueAtTime(v, c.currentTime + t + .008); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + t + d); o.connect(g).connect(master!); o.start(c.currentTime + t); o.stop(c.currentTime + t + d + .02); }
+function hiss(t: number, d: number, v: number, f: number, q = 1) { const c = ctx!, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = noise; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.setValueAtTime(v, c.currentTime + t); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + t + d); s.connect(b).connect(g).connect(master!); s.start(c.currentTime + t, Math.random() * .4, d + .05); }
+export type Sfx = 'klick' | 'siegel' | 'dokument' | 'telegramm' | 'krieg' | 'pause';
+export function sfx(k: Sfx) {
+  if (!settings.sound || typeof AudioContext === 'undefined' || !navigator.userActivation?.hasBeenActive || !ac()) return;
+  if (k === 'klick') hiss(0, .04, .25, 2600, 2); else if (k === 'pause') tone(220, 0, .12, .12, 'triangle'); else if (k === 'siegel') { tone(130, 0, .16, .5, 'sine', 55); hiss(0, .07, .35, 500); } else if (k === 'dokument') { hiss(0, .22, .3, 3800, .7); hiss(.12, .2, .2, 2600, .7); }
+  else if (k === 'telegramm') for (const [i, d] of [0, .07, .14, .27, .34].entries()) tone(740, d, i === 3 ? .1 : .045, .06, 'square'); else if (k === 'krieg') { for (const d of [0, .42, .84]) { tone(78, d, .5, .8, 'sine', 38); hiss(d, .2, .3, 180); } }
+}
+/** Ruhiger Klangteppich aus wechselnden Akkorden */
+export function music(on: boolean) {
+  if (!on) { mus?.stop(); mus = null; return; } if (mus || !ac()) return; const c = ctx!, out = c.createGain(), f = c.createBiquadFilter(); out.gain.value = .16; f.type = 'lowpass'; f.frequency.value = 900; f.connect(out).connect(master!); let live = true, k = 0; const CH = [[110, 164.8, 220, 261.6], [98, 146.8, 196, 246.9], [87.3, 130.8, 174.6, 220], [82.4, 123.5, 164.8, 207.7]];
+  const play = () => { if (!live) return; for (const q of CH[k++ % 4]) { const o = c.createOscillator(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.value = q; o.detune.value = Math.random() * 12 - 6; const t = c.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + 3.2); g.gain.linearRampToValueAtTime(0, t + 9.5); o.connect(g).connect(f); o.start(t); o.stop(t + 9.6); } setTimeout(play, 7000); }; play(); mus = { stop() { live = false; out.gain.linearRampToValueAtTime(0, c.currentTime + 1); } };
+}
