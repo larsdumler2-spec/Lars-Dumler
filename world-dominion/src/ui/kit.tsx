@@ -22,7 +22,7 @@ export function Tips() {
   const [t, set] = useState<{ x: number; y: number; s: string; up: boolean; side?: boolean } | null>(null); const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let cur: Element | null = null; const show = (e: Element | null) => { if (e === cur) return; cur = e; if (!e) { set(null); return; } const r = e.getBoundingClientRect(); if (e.closest('.rail') && innerWidth > 860) { set({ x: r.right + 10, y: r.top + r.height / 2, s: e.getAttribute('data-tip')!, up: false, side: true }); return; } const up = r.top > innerHeight * .6; set({ x: r.left + r.width / 2, y: up ? r.top - 8 : r.bottom + 8, s: e.getAttribute('data-tip')!, up }); };
-    const over = (e: Event) => { const q = (e.target as Element).closest?.('[data-tip]'); show(q && q.getAttribute('data-tip') ? q : null); }; const off = () => show(null);
+    const over = (e: Event) => { if (e instanceof PointerEvent ? e.pointerType === 'touch' : matchMedia('(hover: none)').matches) return; const q = (e.target as Element).closest?.('[data-tip]'); show(q && q.getAttribute('data-tip') ? q : null); }; const off = () => show(null);
     document.addEventListener('pointerover', over); document.addEventListener('focusin', over); document.addEventListener('focusout', off); document.addEventListener('pointerdown', off); document.addEventListener('scroll', off, true);
     return () => { document.removeEventListener('pointerover', over); document.removeEventListener('focusin', over); document.removeEventListener('focusout', off); document.removeEventListener('pointerdown', off); document.removeEventListener('scroll', off, true); };
   }, []);

@@ -13,7 +13,7 @@ const E62: EventDef[] = [
   { id: 'teststopp', tag: 'USA', from: '1963-08-05', title: 'Vertrag über den Teststopp', text: 'Strontium in Milchzähnen hat die Eltern auf die Straße gebracht. Das rote Telefon ist installiert.', news: 'Atomtests in der Atmosphäre werden verboten.', opts: [{ n: 'Unterzeichnen', hist: true, ai: 6, fx: 'esk -12|tension -6|rel SOV 12' }, { n: 'Weiter testen', ai: 1, fx: 'esk 8|mod Testreihe 700 forschung=.04' }] },
   { id: 'dallas', tag: 'USA', from: '1963-11-22', title: 'Dallas', text: 'Der Präsident ist tot. An Bord der Air Force One wird Lyndon B. Johnson vereidigt.', news: 'John F. Kennedy wird in Dallas ermordet.', opts: [{ n: 'Lyndon B. Johnson übernimmt', hist: true, ai: 6, fx: 'leader Lyndon_B._Johnson|stab -6|ws 5' }] },
   { id: 'buergerrechte', tag: 'USA', from: '1964-07-02', w: 4, title: 'Bürgerrechtsgesetz', text: 'Nach Märschen, Hunden, Wasserwerfern und Bombenanschlägen liegt das Gesetz gegen die Rassentrennung zur Unterschrift bereit.', news: 'Die USA verbieten die Rassentrennung.', opts: [{ n: 'Unterschreiben', hist: true, ai: 6, fx: 'stab 6|relall 6|party demokratie 4' }, { n: 'Den Süden schonen', ai: 1, fx: 'stab -10|relall -8|diverge 8' }] },
-  { id: 'tonkin', tag: 'USA', from: '1964-08-07', w: 6, when: 'exists VIN|exists VIS|nowar VIN', title: 'Golf von Tonkin', text: 'Angebliche Angriffe auf amerikanische Zerstörer liefern den Anlass. Der Kongress stellt dem Präsidenten einen Blankoscheck aus.', news: 'Der Kongress ermächtigt den Präsidenten zum Krieg in Vietnam.', opts: [{ n: 'Eingreifen', hist: true, ai: 5, fx: 'war VIN Vietnamkrieg|div inf 4 VNM.saigon|div luft 1 VNM.saigon|ws -5' }, { n: 'Keine amerikanischen Jungs nach Asien', ai: 1, fx: 'rel VIS -30|stab 5|diverge 15' }] },
+  { id: 'tonkin', tag: 'USA', from: '1964-08-07', w: 6, when: 'exists VIN|exists VIS|nowar VIN', title: 'Golf von Tonkin', text: 'Angebliche Angriffe auf amerikanische Zerstörer liefern den Anlass. Der Kongress stellt dem Präsidenten einen Blankoscheck aus.', news: 'Der Kongress ermächtigt den Präsidenten zum Krieg in Vietnam.', opts: [{ n: 'Eingreifen', hist: true, ai: 5, fx: 'war VIN Vietnamkrieg|div inf 4 VNM.saigon|div mar 1 VNM.saigon|ws -5' }, { n: 'Keine amerikanischen Jungs nach Asien', ai: 1, fx: 'rel VIS -30|stab 5|diverge 15' }] },
   { id: 'china_atom', tag: 'PRC', from: '1964-10-16', title: 'Die Bombe von Lop Nor', text: 'China zündet seine erste Atombombe.', news: 'China ist Atommacht.', opts: [{ n: 'Aus eigener Kraft', hist: true, ai: 6, fx: 'flag bombe|stab 5|esk 4|rel SOV -10' }] },
   { id: 'kulturrevolution', tag: 'PRC', from: '1966-05-16', sober: true, w: 5, title: 'Kulturrevolution', text: 'Mao hetzt Schüler gegen Lehrer und Kinder gegen Eltern. Rote Garden demütigen, foltern und töten. Tempel, Bücher und Biografien werden zerstört.', news: 'In China beginnt die Kulturrevolution. Hunderttausende werden Opfer der Gewalt.', opts: [{ n: 'Bombardiert das Hauptquartier!', hist: true, ai: 5, fx: 'stab -18|mod Zehn_verlorene_Jahre 3000 forschung=-.2,fabrik=-.08' }, { n: 'Die Pragmatiker setzen sich durch', ai: 1, fx: 'stab 5|leader Liu_Shaoqi|mod Reformkurs 3000 fabrik=.08|diverge 15' }] },
   { id: 'sechstage', tag: 'ISR', from: '1967-06-05', w: 6, when: 'exists EGY|nowar EGY', title: 'Sechs Tage', text: 'Ägypten hat die Straße von Tiran gesperrt und Truppen im Sinai aufmarschieren lassen. Die Luftwaffe rät zum ersten Schlag.', news: 'Israel greift Ägypten an. In sechs Tagen verändert sich der Nahe Osten.', opts: [{ n: 'Präventivschlag', hist: true, ai: 5, fx: 'war EGY Sechstagekrieg|war SYR|war JOR|mod Luftherrschaft 30 angriff=.35,tempo=.3|event resolution242 ISR 9' }, { n: 'Auf Vermittlung setzen', ai: 1, fx: 'rel EGY 10|stab -5|diverge 10' }] },
@@ -49,12 +49,12 @@ SAF: ZAF NAM
 SUD: SDN SDS`.replace('YES: YEM.aden YEM.hadramaut\n', ''),
   cores: LATE_CORES + '\nSOV: RUS UKR BLR GEO ARM AZE KAZ UZB TKM KGZ TJK MDA\nJOR: JOR PSX.westjordanland\nSKO: PRK\nNKO: KOR\nVIS: VNM', ctrl: '',
   latent: 'RUS UKR BLR EST LAT LIT MOL GEO ARM AZB KAZ UZB TKM KGZ TJK TCH SLK SLO CRO BOS SER MTN KOS NMK KEN ZMB MWI BWA LES SWZ SEY MUS GMB BRB BHS BLZ GUY SUR SLB FJI TON KIR VUT SGP BRN MDV UAE QAT BAH YES ANG MOZ GNB CPV STP TLS GNQ PNG NRU NAM SDS BGD ERI DJI COM PAL FSM PLW MHL MTA GER'.split(' '),
-  c: cdefs(`USA dem|Präsidialrepublik|John F. Kennedy|st 74;ws 38;f 190/60/34;d inf:14 mar:4 pz:10 mot:12 luft:3 gar:4;n BB:0 CA:30 DD:240 SS:110 CV:24;a 3800/2600;tr 1100;nk 260;sp supermacht;slots 6;x Führungsmacht des Westens mit zwanzigfacher atomarer Überlegenheit, die niemand nutzen kann, ohne unterzugehen.
-SOV kom|Union der Sozialistischen Sowjetrepubliken|Nikita Chruschtschow|st 64;ws 40;f 104/84/18;d inf:40 mot:52 pz:40 luft:6 gar:6;n CA:18 DD:120 SS:320;a 3900/1900;tr 160;nk 70;sp supermacht planwirtschaft weites-land;slots 6;law wehr:3 wirt:2 recht:2 handel:3 bildung:2 sozial:2;x Sputnik und Gagarin haben die Welt verblüfft. Auf Kuba wagst du das gefährlichste Spiel der Geschichte.
-FRG dem|Bundesrepublik|Konrad Adenauer|st 76;ws 16;f 58/12/5;d inf:4 mot:10 pz:7 luft:1;n DD:22 SS:4;a 500/260;tr 90;slots 5;sp wirtschaftswunder mauer;law wehr:2 bildung:2 sozial:2;x Vom Trümmerfeld zur drittgrößten Industriemacht. Wiedervereinigung, Westbindung, Ostpolitik: Alles hängt zusammen.
+  c: cdefs(`USA dem|Präsidialrepublik|John F. Kennedy|st 74;ws 38;f 190/60/34;d inf:14 mar:4 pz:10 mot:15 gar:4;n BB:0 CA:30 DD:240 SS:110 CV:24;a 3800/2600;tr 1100;nk 260;sp supermacht;slots 6;at mot 3 DEU.rhein-main,pz 3 DEU.franken,inf 2 KOR.seoul,inf 1 JPN.okinawa;x Führungsmacht des Westens mit zwanzigfacher atomarer Überlegenheit, die niemand nutzen kann, ohne unterzugehen.
+SOV kom|Union der Sozialistischen Sowjetrepubliken|Nikita Chruschtschow|st 64;ws 40;f 104/84/18;d inf:40 mot:58 pz:40 gar:6;n CA:18 DD:120 SS:320;a 3900/1900;tr 160;nk 70;sp supermacht planwirtschaft weites-land;slots 6;law wehr:3 wirt:2 recht:2 handel:3 bildung:2 sozial:2;at mot 10 DEU.brandenburg,pz 6 DEU.magdeburg,pz 4 DEU.leipzig,mot 2 POL.stettin,mot 3 HUN.budapest;x Sputnik und Gagarin haben die Welt verblüfft. Auf Kuba wagst du das gefährlichste Spiel der Geschichte.
+FRG dem|Bundesrepublik|Konrad Adenauer|st 76;ws 16;f 58/12/5;d inf:4 mot:11 pz:7;n DD:22 SS:4;a 500/260;tr 90;slots 5;sp wirtschaftswunder mauer;law wehr:2 bildung:2 sozial:2;x Vom Trümmerfeld zur drittgrößten Industriemacht. Wiedervereinigung, Westbindung, Ostpolitik: Alles hängt zusammen.
 GDR kom|Volksrepublik unter SED-Führung|Walter Ulbricht|st 42;ws 18;f 18/5/2;d mot:4 pz:2 gar:2;n DD:14;a 220/60;slots 3;sp mauer planwirtschaft;over SOV:2;x Eine Mauer hält das eigene Volk im Land. Ohne sie blutet der Staat aus.
-ENG dem|Parlamentarische Monarchie|Harold Macmillan|st 68;ws 20;f 52/16/16;d inf:8 mot:5 pz:4 luft:1 gar:6;n CA:6 DD:110 SS:46 CV:6;a 700/500;tr 620;nk 18;slots 5;sp empire;x Das Empire hat fast alle Kolonien verloren und sucht eine neue Rolle.
-FRA dem|Fünfte Republik|Charles de Gaulle|st 62;ws 22;f 40/14/8;d inf:10 mot:6 pz:4 luft:2 gar:4;n CA:3 DD:52 SS:20 CV:3;a 520/280;tr 200;nk 2;slots 5
+ENG dem|Parlamentarische Monarchie|Harold Macmillan|st 68;ws 20;f 52/16/16;d inf:8 mot:6 pz:4 gar:6;n CA:6 DD:110 SS:46 CV:6;a 700/500;tr 620;nk 18;slots 5;sp empire;at mot 2 DEU.hannover,pz 2 DEU.westfalen;x Das Empire hat fast alle Kolonien verloren und sucht eine neue Rolle.
+FRA dem|Fünfte Republik|Charles de Gaulle|st 62;ws 22;f 40/14/8;d inf:10 mot:8 pz:4 gar:4;n CA:3 DD:52 SS:20 CV:3;a 520/280;tr 200;nk 2;slots 5;at mot 2 DEU.suedbaden
 ITA dem|Republik|Amintore Fanfani|st 56;f 32/8/6;d inf:8 geb:4 mot:3 pz:2;n CA:3 DD:40 SS:7;a 320/160;slots 4
 SPR aut|Franco-Diktatur|Francisco Franco|st 56;f 12/4/4;d inf:14 mot:1 pz:1;slots 3
 POR aut|Estado Novo|António de Oliveira Salazar|st 54;f 5/2/2;d inf:14 gar:8;slots 2
@@ -91,7 +91,7 @@ IRN mon|Kaiserreich|Mohammad Reza Pahlavi|st 46;d inf:9 pz:2;sp rohstoffstaat;sl
 IRQ aut|Republik|Abd al-Karim Qasim|st 24;d inf:5 pz:1;sp rohstoffstaat
 SYR aut|Republik|Nazim al-Qudsi|st 26;d inf:5 pz:1
 LBN dem|Republik||st 50
-ISR dem|Parlamentarische Republik|David Ben-Gurion|st 72;ws 76;f 5/3/1;d inf:9 mot:2 pz:3 luft:1;a 180/60;slots 3;exp .35
+ISR dem|Parlamentarische Republik|David Ben-Gurion|st 72;ws 76;f 5/3/1;d inf:9 mot:3 pz:3;a 180/60;slots 3;exp .35
 JOR mon|Königreich|Hussein I.|st 46;d inf:4 pz:1
 EGY aut|Vereinigte Arabische Republik|Gamal Abdel Nasser|name Ägypten (VAR);st 62;ws 48;f 7/4/1;d inf:14 mot:1 pz:3;a 260/70;slots 2;x Nasser verstaatlichte den Suezkanal und wurde zum Helden der arabischen Welt.
 SAU mon|Königreich|Saud ibn Abd al-Aziz|d inf:3;sp rohstoffstaat
@@ -160,11 +160,11 @@ INO: IDN TLS
 SUD: SDN SDS`,
   ctrl: 'IRQ: KWT', cores: LATE_CORES + '\nSOV: RUS UKR BLR GEO ARM AZE KAZ UZB TKM KGZ TJK MDA\nYUG: SRB KOS MNE MKD BIH HRV SVN\nSKO: PRK\nNKO: KOR',
   latent: 'RUS UKR BLR EST LAT LIT MOL GEO ARM AZB KAZ UZB TKM KGZ TJK TCH SLK SLO CRO BOS SER MTN KOS NMK ERI SDS PAL TLS PLW TIB'.split(' '),
-  c: cdefs(`USA dem|Präsidialrepublik|George H. W. Bush|st 72;ws 34;f 240/64/26;d inf:4 mar:4 pz:12 mot:12 luft:3;n CA:46 DD:160 SS:120 CV:15;a 3600/2400;tr 700;nk 400;sp supermacht;slots 7;x Der Kalte Krieg ist gewonnen. Führe eine neue Weltordnung, oder genieße die Friedensdividende.
-SOV kom|Union der Sozialistischen Sowjetrepubliken|Michail Gorbatschow|st 24;ws 12;f 116/74/14;d mot:46 pz:32 luft:6 inf:14;n CA:30 DD:130 SS:200 CV:4;a 3400/1800;tr 220;nk 400;sp zerfall planwirtschaft weites-land;slots 5;law wehr:2 handel:3 recht:1 bildung:2 sozial:2;money -.6;pop kommunismus:1;x Glasnost hat die Zungen gelöst, Perestroika die Läden geleert. Kannst du die Union retten, erneuern oder friedlich auflösen?`.replace(';pop kommunismus:1', '') + `
-FRG dem|Bundesrepublik|Helmut Kohl|name Deutschland;adj deutsch;st 72;ws 8;f 98/16/7;d mot:8 pz:8 luft:1;n DD:24 SS:20;a 600/300;tr 180;slots 6;sp einheit eu;law bildung:2 sozial:3;x Vereint, souverän, vom Glück überwältigt. Nun beginnt die mühsame Arbeit: blühende Landschaften, neue Nachbarn, neue Verantwortung.
-FRA dem|Fünfte Republik|François Mitterrand|st 66;f 60/18/8;d mot:6 pz:5 luft:1 geb:1;n CA:2 DD:36 SS:16 CV:2;a 480/260;nk 40;slots 6
-ENG dem|Parlamentarische Monarchie|Margaret Thatcher|st 58;f 56/16/9;d mot:4 pz:4 luft:1;n DD:48 SS:30 CV:3;a 480/300;nk 40;slots 6;tr 360
+  c: cdefs(`USA dem|Präsidialrepublik|George H. W. Bush|st 72;ws 34;f 240/64/26;d inf:4 mar:4 pz:12 mot:15;n CA:46 DD:160 SS:120 CV:15;a 3600/2400;tr 700;nk 400;sp supermacht;slots 7;at mot 2 DEU.rhein-main,pz 2 DEU.franken,inf 1 KOR.seoul;x Der Kalte Krieg ist gewonnen. Führe eine neue Weltordnung, oder genieße die Friedensdividende.
+SOV kom|Union der Sozialistischen Sowjetrepubliken|Michail Gorbatschow|st 24;ws 12;f 116/74/14;d mot:52 pz:32 inf:14;n CA:30 DD:130 SS:200 CV:4;a 3400/1800;tr 220;nk 400;sp zerfall planwirtschaft weites-land;slots 5;law wehr:2 handel:3 recht:1 bildung:2 sozial:2;money -.6;pop kommunismus:1;x Glasnost hat die Zungen gelöst, Perestroika die Läden geleert. Kannst du die Union retten, erneuern oder friedlich auflösen?`.replace(';pop kommunismus:1', '') + `
+FRG dem|Bundesrepublik|Helmut Kohl|name Deutschland;adj deutsch;st 72;ws 8;f 98/16/7;d mot:9 pz:8;n DD:24 SS:20;a 600/300;tr 180;slots 6;sp einheit eu;law bildung:2 sozial:3;x Vereint, souverän, vom Glück überwältigt. Nun beginnt die mühsame Arbeit: blühende Landschaften, neue Nachbarn, neue Verantwortung.
+FRA dem|Fünfte Republik|François Mitterrand|st 66;f 60/18/8;d mot:7 pz:5 geb:1;n CA:2 DD:36 SS:16 CV:2;a 480/260;nk 40;slots 6
+ENG dem|Parlamentarische Monarchie|Margaret Thatcher|st 58;f 56/16/9;d mot:5 pz:4;n DD:48 SS:30 CV:3;a 480/300;nk 40;slots 6;tr 360;at pz 2 DEU.westfalen
 ITA dem|Republik|Giulio Andreotti|st 52;f 56/9/7;d mot:5 pz:3 geb:3;n CA:2 DD:32 SS:10;a 360/160;slots 5
 SPR,POR,GRE,BEL,HOL,DEN,IRE,LUX dem|||st 72;slots 3
 SPR dem|Parlamentarische Monarchie|Felipe González|name Spanien;d mot:3 pz:2 inf:2;slots 4
@@ -203,7 +203,7 @@ UAE,QAT,BAH,OMA,BRN mon|||st 74;sp rohstoffstaat;slots 2
 SYR aut|Diktatur|Hafiz al-Assad|d inf:10 pz:5;slots 2
 LBN dem|Republik|Elias Hrawi|st 14
 JOR mon|Königreich|Hussein I.|d inf:3 pz:1;slots 2
-ISR dem|Parlamentarische Republik|Jitzchak Schamir|st 56;ws 56;f 11/6/1;d inf:5 mot:4 pz:5 luft:1;a 420/160;nk 20;exp .35;slots 5
+ISR dem|Parlamentarische Republik|Jitzchak Schamir|st 56;ws 56;f 11/6/1;d inf:5 mot:5 pz:5;a 420/160;nk 20;exp .35;slots 5
 EGY aut|Präsidialrepublik|Hosni Mubarak|d inf:10 mot:4 pz:4;a 320/110;slots 3
 LBA aut|Dschamahirija|Muammar al-Gaddafi|d inf:4 pz:2;sp rohstoffstaat;slots 2
 ALG aut|Republik|Chadli Bendjedid|st 28;d inf:6 pz:2;slots 2
@@ -247,11 +247,11 @@ export const S2027: ScenarioDef = {
   points: ['Ausdrücklich fiktiv, ohne reale Personen', 'Multipolare Welt mit Atomwaffen und Lieferketten', 'Technik, Klima und Demografie als Spielfelder'],
   owners: MODERN + '\nMAR: MAR\nRUS: RUS.krim UKR.luhansk UKR.stalino', cores: LATE_CORES + '\nUKR: UKR RUS.krim\n-RUS: RUS.krim\nSKO: PRK\nNKO: KOR\nPRC: TWN\nPAL: PSX',
   latent: 'TIB KUR'.split(' ').filter(t => t !== 'KUR'),
-  c: cdefs(`USA dem|Präsidialrepublik||st 52;ws 22;f 200/50/20;d inf:4 mar:3 pz:9 mot:10 luft:3;n CA:14 DD:78 SS:66 CV:11;a 2300/1300;tr 420;nk 300;sp supermacht digital;slots 7;x Noch immer die stärkste Militärmacht, im Inneren tief gespalten.
-PRC kom|Volksrepublik||st 66;ws 32;f 330/90/60;d inf:30 mot:24 pz:16 luft:4 mar:4;n CA:10 DD:110 SS:64 CV:3;a 2200/900;tr 620;nk 90;sp digital alterung;slots 7;law wehr:2 recht:2 handel:1 bildung:2;x Werkbank und Labor der Welt. Die Bevölkerung altert, der Ehrgeiz wächst.
-FRG dem|Bundesrepublik||name Deutschland;adj deutsch;st 60;ws 18;f 92/14/6;d mot:5 pz:5 luft:1;n DD:12 SS:6;a 230/90;tr 170;sp eu alterung;slots 6;law bildung:2 sozial:3;x Exportland im Umbruch: Industrie, Rente, Verteidigung. Alles muss sich ändern, damit es bleibt, wie es ist.
-FRA dem|Fünfte Republik||st 48;f 58/18/7;d mot:4 pz:3 luft:1 geb:1;n DD:20 SS:10 CV:1;a 260/120;nk 40;sp eu;slots 6
-ENG dem|Parlamentarische Monarchie||st 54;f 56/14/7;d mot:3 pz:2 luft:1;n DD:18 SS:10 CV:2;a 220/90;nk 36;sp digital;slots 6
+  c: cdefs(`USA dem|Präsidialrepublik||st 52;ws 22;f 200/50/20;d inf:4 mar:3 pz:9 mot:13;n CA:14 DD:78 SS:66 CV:11;a 2300/1300;tr 420;nk 300;sp supermacht digital;slots 7;x Noch immer die stärkste Militärmacht, im Inneren tief gespalten.
+PRC kom|Volksrepublik||st 66;ws 32;f 330/90/60;d inf:30 mot:28 pz:16 mar:4;n CA:10 DD:110 SS:64 CV:3;a 2200/900;tr 620;nk 90;sp digital alterung;slots 7;law wehr:2 recht:2 handel:1 bildung:2;x Werkbank und Labor der Welt. Die Bevölkerung altert, der Ehrgeiz wächst.
+FRG dem|Bundesrepublik||name Deutschland;adj deutsch;st 60;ws 18;f 92/14/6;d mot:6 pz:5;n DD:12 SS:6;a 230/90;tr 170;sp eu alterung;slots 6;law bildung:2 sozial:3;x Exportland im Umbruch: Industrie, Rente, Verteidigung. Alles muss sich ändern, damit es bleibt, wie es ist.
+FRA dem|Fünfte Republik||st 48;f 58/18/7;d mot:5 pz:3 geb:1;n DD:20 SS:10 CV:1;a 260/120;nk 40;sp eu;slots 6
+ENG dem|Parlamentarische Monarchie||st 54;f 56/14/7;d mot:4 pz:2;n DD:18 SS:10 CV:2;a 220/90;nk 36;sp digital;slots 6
 ITA dem|Republik||st 50;f 48/9/6;d mot:4 pz:2 geb:3;n DD:18 SS:8 CV:2;a 220/80;sp eu alterung;slots 5
 SPR dem|Parlamentarische Monarchie||name Spanien;adj spanisch;st 54;d mot:4 pz:2;n DD:12 SS:3;a 170/40;sp eu;slots 4
 POL dem|Republik||name Polen;st 58;ws 42;f 30/9/1;d mot:5 pz:7 inf:2;a 160/60;sp eu;slots 4;x Aus dem Hinterhof wurde die stärkste Landarmee Mitteleuropas.
@@ -260,7 +260,7 @@ FIN dem|Republik||st 76;ws 46;d inf:12 mot:2 pz:1;sp eu;slots 4
 SWE dem|Parlamentarische Monarchie||st 72;d mot:4 pz:1;n DD:8 SS:5;a 110/20;sp eu;slots 5
 NOR,SUI,ISL dem|||st 80;slots 4
 SER,MTN,BOS,NMK,KOS,ALB,MOL,GEO,ARM dem|||st 44;slots 2
-RUS aut|Präsidialrepublik||name Russland;adj russisch;st 50;ws 40;f 62/52/9;d inf:26 mot:26 pz:14 luft:4 gar:6;n CA:6 DD:44 SS:56 CV:1;a 1300/800;tr 90;nk 300;sp weites-land rohstoffstaat;slots 5;law wehr:3 wirt:2 recht:2;exp .4;money -.2
+RUS aut|Präsidialrepublik||name Russland;adj russisch;st 50;ws 40;f 62/52/9;d inf:26 mot:30 pz:14 gar:6;n CA:6 DD:44 SS:56 CV:1;a 1300/800;tr 90;nk 300;sp weites-land rohstoffstaat;slots 5;law wehr:3 wirt:2 recht:2;exp .4;money -.2
 UKR dem|Republik||st 56;ws 84;f 9/14/0;d inf:28 mot:8 pz:5 gar:4;a 110/60;slots 4;exp .55;law wehr:4 wirt:2;sp ausgeblutet verteidigungskrieg;money -.4;x Eine Waffenruhe hält, brüchig wie Glas. Wiederaufbau, Bündnisse, besetzte Gebiete: Nichts ist entschieden.
 BLR aut|Präsidialrepublik||over RUS:3;st 46;d mot:3 pz:1;slots 2
 TUR aut|Präsidialrepublik||st 48;ws 36;f 38/14/6;d inf:12 mot:6 pz:5;n DD:26 SS:12;a 260/90;slots 5
@@ -284,7 +284,7 @@ CAN dem|Parlamentarische Monarchie||st 66;f 42/5/3;d mot:3;n DD:12 SS:4;a 100/30
 IRN aut|Islamische Republik||st 28;ws 36;d inf:20 pz:3 mot:2;a 200/80;sp rohstoffstaat;slots 3
 IRQ dem|Föderale Republik||st 28;d inf:8;sp rohstoffstaat;slots 2
 SYR aut|Übergangsregierung||st 20;d inf:5;slots 1
-ISR dem|Parlamentarische Republik||st 42;ws 58;f 16/9/1;d inf:5 mot:5 pz:5 luft:1;a 320/130;nk 20;exp .45;sp digital;slots 6
+ISR dem|Parlamentarische Republik||st 42;ws 58;f 16/9/1;d inf:5 mot:6 pz:5;a 320/130;nk 20;exp .45;sp digital;slots 6
 PAL aut|Autonomiebehörde||name Palästina;over ISR:1;st 12;d gar:1;slots 1
 LBN,JOR dem|||st 30;slots 1
 SAU mon|Königreich||st 66;f 34/7/2;d inf:4 mot:3 pz:2;a 260/80;sp rohstoffstaat;slots 5

@@ -11,7 +11,7 @@ import { BUILD, EQ, IDEO_C, IDEO_N, LAWS, RES_N, SHIP, bbCost, shipName } from '
 import { SPIRITS } from '../../data/spirits';
 import { CATS, TECH, TECHS, techDays, type Cat } from '../../data/techs';
 import { BUILDINGS, EQUIPS, IDEOS, RES, SHIPS, type Building, type Equip, type Ship } from '../../engine/types';
-import { PRICE, buildCost, canBuild, canTrade, createDeal, equipNeed, rebalanceLines, slots, surplus } from '../../engine/economy';
+import { PRICE, buildCost, canBuild, canTrade, createDeal, equipNeed, labour, rebalanceLines, slots, surplus } from '../../engine/economy';
 import { fmtDate, toDay } from '../../engine/util';
 import type { FocusDef } from '../../scenarios/types';
 const close = () => { app.ministry = null; app.buildMode = null; app.bump(); };
@@ -60,7 +60,7 @@ function Seller({ r }: { r: number }) { const { s, c } = me(); const l = Object.
 
 function Bau() {
   const { s, c } = me(); const free = c.d.civFree; const B = app.buildMode;
-  return <><Row l="Freie Zivilfabriken für Bauvorhaben" r={fmt(free)} tip={'Zivilfabriken abzüglich des zivilen Bedarfs. Höchstens 15 arbeiten an einem Vorhaben.'} /><label className="chk"><input type="checkbox" checked={!!c.autoBuild} onChange={e => app.act(() => { c.autoBuild = e.target.checked; })} /> Bauplanung dem Ministerium überlassen</label>
+  return <><Row l="Freie Zivilfabriken für Bauvorhaben" r={fmt(free)} tip={'Zivilfabriken abzüglich des zivilen Bedarfs. Höchstens 15 arbeiten an einem Vorhaben.' + (labour(s, c.tag) > 1.02 ? `\nArbeitskräftemangel: Neue Fabriken und Werften kosten das ${fmt(labour(s, c.tag), 2)}-Fache.` : '')} /><label className="chk"><input type="checkbox" checked={!!c.autoBuild} onChange={e => app.act(() => { c.autoBuild = e.target.checked; })} /> Bauplanung dem Ministerium überlassen</label>
     <Sec t="Errichten"><div className="grid3">{BUILDINGS.filter(b => b !== 'synth' || c.techs.synth1).map(b => <button key={b} className={'pickb' + (B === b ? ' on' : '')} data-tip={`${BUILD[b].desc}\nKosten: ${fmt(BUILD[b].cost)}`} onClick={() => { app.buildMode = B === b ? null : b; app.tasks.add('bau'); app.bump(); }}>{BUILD[b].n}</button>)}</div>{B && <p className="hint">Klicke auf der Karte auf eigene Provinzen, um „{BUILD[B].n}“ einzuplanen.<Btn k="small" on={() => app.act(() => { const l = best(B); if (!l) return 'Kein geeigneter Bauplatz.'; c.build.push({ b: B, p: l, prog: 0 }); })}>Besten Platz wählen</Btn></p>}</Sec>
     <Sec t={`Warteschlange (${c.build.length})`}>{c.build.map((j, i) => { const cost = buildCost(s, j.b, j.p); let used = 0; for (let k = 0; k < i; k++) used += Math.min(15, Math.max(0, free - used)); const n = Math.max(0, Math.min(15, free - used)); const sp = n * 5 * (1 + mod(c, 'bau')) * (c.d.sat[0] * .3 + .7) * (.7 + s.prov[j.p].infra * .06); return <div key={i} className="job"><div><b>{BUILD[j.b].n}</b> in {W.P[j.p].name}<small>{sp > 0 ? `${n} Fabriken, noch ${fmt(Math.ceil((cost - j.prog) / sp))} Tage` : 'wartet auf freie Fabriken'}</small></div><Bar v={j.prog / cost} /><button className="mini" aria-label="Nach vorn" disabled={!i} onClick={() => app.act(() => { c.build.splice(i, 1); c.build.unshift(j); })}><ArrowUp size={14} /></button><button className="mini" aria-label="Streichen" onClick={() => app.act(() => { c.build.splice(i, 1); })}><Trash2 size={14} /></button></div>; })}{!c.build.length && <p className="muted">Keine Vorhaben. Deine freien Fabriken stehen still.</p>}</Sec></>;
 }

@@ -10,6 +10,7 @@ import { COUNTRIES } from '../src/data/countries';
 import { SPIRITS } from '../src/data/spirits';
 import { FX, parseFx, validCheck } from '../src/engine/effects';
 import { toDay } from '../src/engine/util';
+import { DIVS, EQUIPS, SHIPS } from '../src/engine/types';
 
 beforeAll(boot);
 const PROV = /\b[A-Z]{3}\.[a-z-]+\b/g;
@@ -33,7 +34,7 @@ describe.each(SCENARIOS.map(s => [s.id, s] as const))('Szenario %s', (_id, d) =>
     const fx = (x: string, where: string) => { for (const p of parseFx(x)) {
       expect(FX[p.cmd], where).toBeDefined(); if (p.tag) expect(COUNTRIES[p.tag], `${where} @${p.tag}`).toBeDefined(); for (const a of p.args) if (/^[A-Z]{3}\.[a-z-]+$/.test(a)) expect(W.ix[a], `${where} ${a}`).toBeDefined();
       if (['war', 'peace', 'release', 'annex', 'puppet', 'free', 'rel', 'guar', 'nap', 'join', 'embargo', 'goal', 'access', 'kapitulation'].includes(p.cmd)) expect(COUNTRIES[p.args[0]], `${where} ${p.cmd} ${p.args[0]}`).toBeDefined();
-      if (p.cmd === 'event') expect(ids.has(p.args[0]), `${where} → ${p.args[0]}`).toBe(true); if (p.cmd === 'spirit' || p.cmd === 'unspirit') expect(SPIRITS[p.args[0]], `${where} ${p.args[0]}`).toBeDefined(); if (p.cmd === 'take' || p.cmd === 'core') expect(W.resolve(p.args.join(' ')).length, `${where} ${p.args.join(' ')}`).toBeGreaterThan(0); } };
+      if (p.cmd === 'div') expect(DIVS as string[], `${where} ${p.args.join(' ')}`).toContain(p.args[0]); if (p.cmd === 'ship') expect(SHIPS as string[], `${where} ${p.args.join(' ')}`).toContain(p.args[0]); if (p.cmd === 'equip') expect(EQUIPS as string[], `${where} ${p.args.join(' ')}`).toContain(p.args[0]); if (p.cmd === 'event') expect(ids.has(p.args[0]), `${where} → ${p.args[0]}`).toBe(true); if (p.cmd === 'spirit' || p.cmd === 'unspirit') expect(SPIRITS[p.args[0]], `${where} ${p.args[0]}`).toBeDefined(); if (p.cmd === 'take' || p.cmd === 'core') expect(W.resolve(p.args.join(' ')).length, `${where} ${p.args.join(' ')}`).toBeGreaterThan(0); } };
     for (const e of d.events ?? []) { expect(() => validCheck(e.when), e.id).not.toThrow(); expect(e.opts.length, e.id).toBeGreaterThan(0); if (e.from) { expect(toDay(e.from), e.id).toBeGreaterThanOrEqual(toDay(d.start)); expect(toDay(e.from), e.id).toBeLessThan(toDay(d.end)); } for (const o of e.opts) { expect(() => validCheck(o.if)).not.toThrow(); fx(o.fx, e.id); } }
     for (const q of d.decisions ?? []) { fx(q.fx, q.id); expect(() => { validCheck(q.show); validCheck(q.req); }, q.id).not.toThrow(); }
     for (const t in d.agenda ?? {}) for (const f of d.agenda![t]) { fx(f.fx, `${t} ${f.id}`); expect(() => validCheck(f.if)).not.toThrow(); for (const r of [...(f.req ?? []), ...(f.any ?? []), ...(f.ex ?? [])]) expect(d.agenda![t].some(g => g.id === r), `${t} ${f.id} → ${r}`).toBe(true); }

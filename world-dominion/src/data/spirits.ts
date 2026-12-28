@@ -11,7 +11,7 @@ export const SPIRITS: Record<string, { n: string; d: string; m: Mods }> = {
   'maginot': { n: 'Maginot-Denken', d: 'Die Doktrin setzt auf Festungen und methodische Schlacht.', m: { abwehr: .08, tempo: -.1, angriff: -.05 } },
   'saeuberung': { n: 'Stalinistischer Terror', d: 'Verhaftungen, Schauprozesse und Lager. Der „Große Terror“ trifft auch die Führung der Roten Armee.', m: { angriff: -.18, abwehr: -.12, org: -.12, forschung: -.05, stab: -5 } },
   'fuenfjahresplan': { n: 'Fünfjahrpläne', d: 'Erzwungene Industrialisierung mit hohen menschlichen Kosten.', m: { bau: .18, fabrik: .05, wachstum: -.1, stab: -3 } },
-  'weites-land': { n: 'Weites Land', d: 'Raum und Winter zehren jeden Angreifer aus.', m: { abwehr: .08, rekruten: .05 } },
+  'weites-land': { n: 'Weites Land', d: 'Raum und Winter zehren jeden Angreifer aus.', m: { abwehr: .08, rekruten: .05, zaeh: .12 } },
   'mare-nostrum': { n: 'Mittelmeerträume', d: 'Der faschistische Anspruch auf Vorherrschaft im Mittelmeer übersteigt die wirtschaftliche Kraft.', m: { marine: .05, ws: 6, ruestung: -.08 } },
   'korporatismus': { n: 'Korporativer Staat', d: 'Verbände statt Gewerkschaften, Partei statt Parlament.', m: { stab: 6, forschung: -.03, einfluss: -.05 } },
   'heer-marine': { n: 'Rivalität von Heer und Marine', d: 'Beide Teilstreitkräfte verfolgen eigene Kriegspläne.', m: { pp: -.1, forschung: -.03 } },

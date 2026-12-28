@@ -169,7 +169,7 @@ export const AG36: Record<Tag, FocusDef[]> = {
     F('chi_mao', 'Koalition mit den Kommunisten', 80, 4, 2, 'chi_einheit', 'Zwei Todfeinde an einem Kabinettstisch.', 'rel PRC 50|faction Einheitsfront PRC|party kommunismus 8|ws 8', { ex: 'chi_ausrott', if: 'nowar PRC' }),
     F('chi_ausrott', 'Letzter Feldzug gegen Yan’an', 70, 5, 2, 'chi_einheit', 'Chiang will zu Ende bringen, was der Lange Marsch vereitelt hat.', 'goal PRC|ws -5', { ex: 'chi_mao' }),
     F('chi_dem', 'Fünfgewaltenverfassung', 90, 5, 3, '', 'Sun Yat-sens Traum: Die Vormundschaft der Partei endet.', 'ideo demokratie Republik Chiang_Kai-shek|stab 12|relall 15 demokratie|unspirit dunkles-jahrzehnt|diverge 12', { any: 'chi_mao chi_yun' }),
-    F('chi_lang', 'Raum gegen Zeit', 60, 0, 2, 'chi_sich', 'Der Feind siegt sich zu Tode, wenn wir nur nicht aufgeben.', 'ws 20|mod Abnutzungskrieg 2500 abwehr=.1,versorgung=.1|mp 300', { h: 5, if: 'anywar' }),
+    F('chi_lang', 'Raum gegen Zeit', 60, 0, 2, 'chi_sich', 'Der Feind siegt sich zu Tode, wenn wir nur nicht aufgeben.', 'ws 20|mod Abnutzungskrieg 2500 abwehr=.1,versorgung=.1,zaeh=.1|mp 300', { h: 5, if: 'anywar' }),
     F('chi_flieger', 'Freiwillige Flieger', 70, 1, 2, 'chi_berater', 'Oberst Chennault wirbt amerikanische Piloten an.', 'wing jag 120|rel USA 15', { h: 6 }),
     F('chi_gegen', 'Gegenoffensive', 70, 1, 3, 'chi_lang', 'Von der Verteidigung zum Angriff.', 'mod Gegenoffensive 700 angriff=.12|equip art 300', { h: 7, if: 'after 1940-01-01' }),
   ],

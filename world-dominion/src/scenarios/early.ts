@@ -2,9 +2,10 @@
 import type { ScenarioDef, EventDef } from './types';
 import { CORES19, GERMANS, cdefs } from './common';
 
-const RUS19 = `RUS: RUS UKR -UKR.lemberg -UKR.tarnopol -UKR.stanislau -UKR.karpatenukraine -UKR.czernowitz BLR EST LVA LTU -LTU.memelland MDA GEO ARM AZE KAZ
-POL: POL.warschau POL.masowien POL.bialystok POL.lodz POL.kalisch POL.kielce POL.lublin POL.tschenstochau
-FIN: FIN`;
+/** RUS steht zuletzt, damit die Szenarien weitere Gebiete anhängen können */
+const RUS19 = `POL: POL.warschau POL.masowien POL.bialystok POL.lodz POL.kalisch POL.kielce POL.lublin POL.tschenstochau
+FIN: FIN
+RUS: RUS UKR -UKR.lemberg -UKR.tarnopol -UKR.stanislau -UKR.karpatenukraine -UKR.czernowitz BLR EST LVA LTU -LTU.memelland MDA GEO ARM AZE KAZ`;
 const AUS19 = `AUS: AUT CZE HUN SVK SVN HRV ROU.klausenburg ROU.grosswardein ROU.szeklerland ROU.hermannstadt ROU.banat ROU.suedbukowina SRB.wojwodina UKR.lemberg UKR.tarnopol UKR.stanislau UKR.karpatenukraine UKR.czernowitz POL.krakau POL.przemysl POL.kattowitz ITA.suedtirol ITA.trentino ITA.triest ITA.friaul ITA.venetien`;
 const TUR19 = `TUR: TUR BIH MKD KOS ALB BGR GRC CYP SYR LBN ISR PSX JOR IRQ KWT SRB.nis SAU.hedschas SAU.asir SAU.tabuk
 ROM: ROU.bukarest ROU.ploiesti ROU.craiova ROU.dobrudscha ROU.galatz ROU.jassy

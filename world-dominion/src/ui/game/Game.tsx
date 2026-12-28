@@ -54,7 +54,7 @@ export function Game() {
   }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
   const P = app.ministry ? PANEL[app.ministry] : null; const doc = app.blocking();
   return <div className={'game' + (app.moveMode || app.buildMode ? ' aim' : '') + (app.ministry === 'agenda' ? ' hasw' : '')}><div className="map" ref={host} />{tip && !doc && <div className="mtip" style={{ left: Math.min(tip.x + 16, innerWidth - 250), top: tip.y + 18 }}>{tip.l.map(([a, b], i) => <div key={i} className={b === undefined ? 'h' : ''}>{a}{b !== undefined && <b>{b}</b>}</div>)}</div>}
-    <TopBar /><Rail />{P && !s.peace && <section className={'panel' + (app.ministry === 'agenda' ? ' w' : '')} key={app.ministry}>{app.ministry === 'agenda' ? <P /> : <PanelScroll><P /></PanelScroll>}</section>}{!s.peace && <Side />}{s.peace && !s.over && <PeacePanel />}<SearchBox /><MapBar /><Selection /><Toasts />{app.paused && !doc && !s.peace && <div className="paused" aria-hidden>Pause</div>}<Tutor />
+    <TopBar />{!s.peace && <Rail />}{P && !s.peace && <section className={'panel' + (app.ministry === 'agenda' ? ' w' : '')} key={app.ministry}>{app.ministry === 'agenda' ? <P /> : <PanelScroll><P /></PanelScroll>}</section>}{!s.peace && <Side />}{s.peace && !s.over && <PeacePanel />}<SearchBox /><MapBar />{!s.peace && <Selection />}<Toasts />{app.paused && !doc && !s.peace && <div className="paused" aria-hidden>Pause</div>}<Tutor />
     {doc && !s.over && !s.peace && <EventDoc p={doc} key={doc.id} />}{app.gameMenu && <GameMenu />}{app.help && <Help />}{s.over && <End />}{app.confirm && <ConfirmBox />}</div>;
 }
 function PanelScroll({ children }: { children: React.ReactNode }) { return <div className="scroll">{children}</div>; }

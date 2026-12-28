@@ -126,7 +126,7 @@ export function createDeal(s: GameState, from: Tag, to: Tag, r: number, amt: num
 }
 
 // ---------------------------------------------------------------- Bau
-export function slots(s: GameState, i: number) { const p = s.prov[i]; return 2 + Math.floor(Math.sqrt(p.pop / 1000) * 5) + Math.floor(p.infra / 2) + Math.floor(Math.max(0, year(s) - 1900) / 25); }
+export function slots(s: GameState, i: number) { const p = s.prov[i]; return Math.min(2 + Math.ceil(p.pop / 1000 * 6), 2 + Math.floor(Math.sqrt(p.pop / 1000) * 5) + Math.floor(p.infra / 2) + Math.floor(Math.max(0, year(s) - 1900) / 25)); }
 export function buildLevel(s: GameState, b: Building, i: number) { return s.prov[i][b]; }
 export function canBuild(s: GameState, t: Tag, b: Building, i: number): string | null {
   const p = s.prov[i], q = BUILD[b]; if (p.o !== t || p.c !== t) return 'Provinz gehört dir nicht oder ist besetzt.'; if (q.coast && !W.P[i].sea.length) return 'Nur an der Küste möglich.';
@@ -134,7 +134,9 @@ export function canBuild(s: GameState, t: Tag, b: Building, i: number): string |
   if (b === 'civ' || b === 'mil' || b === 'dock') { const used = p.civ + p.mil + p.dock + C(s, t).build.filter(j => j.p === i && (j.b === 'civ' || j.b === 'mil' || j.b === 'dock')).length; if (used >= slots(s, i)) return 'Keine freien Bauplätze (mehr Infrastruktur oder Bevölkerung nötig).'; }
   else if (p[b] + inQ >= q.max) return 'Höchste Ausbaustufe erreicht.'; if (b === 'synth' && !C(s, t).techs.synth1) return 'Benötigt „Kohlehydrierung“.'; if (b === 'mine' && !p.res.slice(0, 5).some(v => v > 0)) return 'Keine Rohstoffvorkommen in dieser Provinz.'; return null;
 }
-export const buildCost = (s: GameState, b: Building, i: number) => BUILD[b].cost * (b === 'fort' ? 1 + s.prov[i].fort * .35 : 1);
+/** Arbeitskräftemangel: Je mehr Fabriken auf einen Einwohner kommen, desto teurer wird jede weitere. */
+export function labour(s: GameState, t: Tag) { const d = C(s, t).d; return clamp((d.civ + d.mil + d.dock) / Math.max(.2, d.popM) / (2.5 * Math.max(1, eraScale(year(s)))), 1, 4); }
+export const buildCost = (s: GameState, b: Building, i: number) => BUILD[b].cost * (b === 'fort' ? 1 + s.prov[i].fort * .35 : b === 'civ' || b === 'mil' || b === 'dock' ? labour(s, s.prov[i].o) : 1);
 export function dailyBuild(s: GameState, c: Country) {
   let free = c.d.civFree; const sp = 5 * (1 + mod(c, 'bau')) * (c.d.sat[0] * .3 + .7); let i = 0;
   while (i < c.build.length && free > 0) { const j = c.build[i], p = s.prov[j.p]; if (p.o !== c.tag || p.c !== c.tag) { c.build.splice(i, 1); continue; } const n = Math.min(15, free); free -= n; j.prog += n * sp * (.7 + p.infra * .06); if (j.prog >= buildCost(s, j.b, j.p)) { p[j.b]++; c.build.splice(i, 1); if (c.tag === s.player) s.log.push({ day: s.day, type: 'ereignis', text: `${BUILD[j.b].n} in ${W.P[j.p].name} fertiggestellt.`, tags: [c.tag], imp: 0 }); continue; } i++; }

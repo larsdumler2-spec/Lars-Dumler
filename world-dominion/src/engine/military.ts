@@ -9,9 +9,14 @@ import { mainPort, seaRoute } from './economy';
 import { closedSea, zonePower } from './navy';
 
 // ---------------------------------------------------------------- Wegfindung
+/** Bahnverlegung: im eigenen Hinterland mit brauchbarem Netz, solange kein Feind an der Strecke steht */
+function byRail(s: GameState, o: Tag, from: number, to: number) {
+  const p = s.prov[from], q = s.prov[to]; if (year(s) < 1850 || p.infra < 2 || q.infra < 2) return false; const fr = friends(s, o); if (!fr.has(p.c) || !fr.has(q.c)) return false; const en = enemies(s, o); if (!en.size) return true;
+  for (const n of W.P[from].adj) if (en.has(s.prov[n].c)) return false; for (const n of W.P[to].adj) if (en.has(s.prov[n].c)) return false; return true;
+}
 export function stepDays(s: GameState, d: Division, to: number): number {
   const a = W.P[d.p], b = W.P[to], p = s.prov[to]; let sp = DIV[d.t].speed * (1 + mod(C(s, d.o), 'tempo')) * (.62 + p.infra * .06);
-  if (d.t === 'geb' && (b.t === 'gebirge' || b.t === 'huegel')) sp *= 1.35; if (atWar(s, d.o, p.c)) sp *= .55; if (d.sup < .5) sp *= .7;
+  if (d.t === 'geb' && (b.t === 'gebirge' || b.t === 'huegel')) sp *= 1.35; if (atWar(s, d.o, p.c)) sp *= .55; if (d.sup < .5) sp *= .7; if (byRail(s, d.o, d.p, to)) sp *= year(s) < 1925 ? 1.6 : 2.4;
   return clamp(W.dist(d.p, to) * .8 / sp * TER[b.t].move, 1, 45) * (a.adj.includes(to) ? 1 : 1.5);
 }
 /** Dijkstra über betretbare Provinzen. hostile=false: nur eigenes/verbündetes Gebiet. */
@@ -190,10 +195,10 @@ export function weeklyOccupation(s: GameState) {
 }
 /** Kapitulation prüfen: Verlust der Siegpunkte in Relation zum Durchhaltewillen */
 export function surrender(s: GameState, t: Tag): number { const c = C(s, t); if (!c.d.vp) return 1; let held = 0, tot = 0; for (const i of RT.owned[t] ?? []) { const p = s.prov[i]; const core = p.cores.includes(t) ? 1 : .25; tot += p.vp * core; if (p.c === t || friends(s, t).has(p.c)) held += p.vp * core; } return tot ? 1 - held / tot : 1; }
-export const surrenderLimit = (c: Country) => clamp(.45 + c.ws * .005, .45, .92);
+export const surrenderLimit = (c: Country) => clamp(.45 + c.ws * .005 + mod(c, 'zaeh'), .45, .96);
 export function checkCapitulation(s: GameState): Tag[] { const out: Tag[] = []; for (const w of s.wars) for (const t of [...w.att, ...w.def]) { const c = C(s, t); if (!c || c.cap0 || !alive(s, t)) continue; if (surrender(s, t) >= surrenderLimit(c)) out.push(t); } return [...new Set(out)]; }
 export function capitulate(s: GameState, t: Tag) {
-  const c = C(s, t); c.cap0 = true; c.goals = []; for (const d of RT.divs[t] ?? []) delete s.divs[d.id]; c.train = [];
+  const c = C(s, t); if (c.cap0) return; c.cap0 = true; c.goals = []; for (const d of RT.divs[t] ?? []) delete s.divs[d.id]; c.train = [];
   // restliche Provinzen an die stärkste gegnerische Macht in der Nähe
   const en = enemies(s, t); let best: Tag | null = null, bv = -1; for (const e of en) { const v = (RT.ctrl[e] ?? []).filter(i => s.prov[i].o === t).length * 10 + C(s, e).d.divs; if (v > bv && !C(s, e).cap0) { bv = v; best = e; } }
   if (best) for (const i of RT.ctrl[t] ?? []) { let who = best, m = 0; const cnt: Record<Tag, number> = {}; for (const n of W.P[i].adj) { const cc = s.prov[n].c; if (en.has(cc)) { cnt[cc] = (cnt[cc] ?? 0) + 1; if (cnt[cc] > m) { m = cnt[cc]; who = cc; } } } const mainland = W.P[i].iso === W.P[c.cap].iso || W.P[i].region === W.P[c.cap].region || m > 0; if (mainland || !factionOf(s, t)) s.prov[i].c = who; }

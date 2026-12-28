@@ -20,7 +20,7 @@ export const TERRAINS: Terrain[] = ['ebene', 'wald', 'huegel', 'gebirge', 'wuest
 export type ModKey =
   | 'fabrik' | 'ruestung' | 'werft' | 'bau' | 'forschung' | 'steuern' | 'rohstoffe' | 'nahrung' | 'konsum'
   | 'stab' | 'ws' | 'pp' | 'rekruten' | 'angriff' | 'abwehr' | 'org' | 'tempo' | 'durchbruch' | 'versorgung'
-  | 'infq' | 'artq' | 'pzq' | 'jagq' | 'bmbq' | 'marine' | 'uboot' | 'luft' | 'ausbildung' | 'widerstand' | 'wachstum' | 'handel' | 'einfluss' | 'landung' | 'kern';
+  | 'infq' | 'artq' | 'pzq' | 'jagq' | 'bmbq' | 'marine' | 'uboot' | 'luft' | 'ausbildung' | 'widerstand' | 'wachstum' | 'handel' | 'einfluss' | 'landung' | 'kern' | 'zaeh';
 export type Mods = Partial<Record<ModKey, number>>;
 
 export interface Province {
@@ -39,6 +39,7 @@ export interface Division {
   prog: number;                        // Fortschritt zum nächsten Schritt 0-1
   org: number; str: number; exp: number; sup: number;
   army: number;                        // 0 = keiner Armee zugeteilt
+  st?: number;                         // 1 = dauerhaft im Ausland stationiert
   sea?: number;                        // verbleibende Tage auf See
   ret?: boolean;                       // Rückzug
   dug: number;                         // Eingrabung 0-1
