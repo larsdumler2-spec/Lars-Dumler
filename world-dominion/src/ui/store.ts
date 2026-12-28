@@ -4,7 +4,7 @@ import type { Building, GameState, Tag } from '../engine/types';
 import type { ScenarioDef } from '../scenarios/types';
 import type { MapView } from '../map/view';
 import { RT, reindex, touch, alive, C } from '../engine/core';
-import { W, World, setWorld, type RawWorld } from '../engine/world';
+import { W, World, setEra, setWorld, type RawWorld } from '../engine/world';
 import { buildGeo, type Geo } from '../map/geometry';
 import { createGame, makeArmies, type NewGame } from '../engine/create';
 import { loadContent } from '../engine/politics';
@@ -16,6 +16,7 @@ import { profile, saveProfile, settings } from '../save/settings';
 import { putSave } from '../save/db';
 import { ymd } from '../engine/util';
 import { sfx } from './audio';
+import { expand, loadCustoms, storeCustoms, strip, type CustomDef } from '../scenarios/custom';
 
 export type Screen = 'laden' | 'menu' | 'neu' | 'szenarien' | 'spielstaende' | 'editor' | 'laender' | 'tutorial' | 'statistik' | 'einstellungen' | 'mitwirkende' | 'spiel';
 export type Ministry = 'agenda' | 'politik' | 'wirtschaft' | 'ruestung' | 'forschung' | 'diplomatie' | 'heer' | 'flotte' | 'chronik';
@@ -45,15 +46,17 @@ class App {
       const raw = (await import('../data/generated/world.json')).default as unknown as RawWorld; await wait(); setWorld(new World(raw)); this.loadText = 'Grenzen werden gezogen'; this.bump(); await wait(); this.geo = buildGeo(W);
       this.loadText = 'Gelände wird schraffiert'; this.bump(); const [r, n] = await Promise.all([import('../assets/map/relief.webp'), import('../assets/map/natur.webp')]); this.img.relief = await image(r.default); void image(n.default).then(i => { this.img.natur = i; if (this.view) { this.view.img = this.img; this.view.invalidate(); } }).catch(() => undefined);
       await Promise.all(['500 20px "Alegreya SC"', '600 20px "Alegreya SC"', '500 14px "Alegreya Sans"', '700 14px "Alegreya Sans"', 'italic 14px "Alegreya Variable"'].map(f => document.fonts.load(f).catch(() => [])));
-      this.go('menu');
+      this.customs = loadCustoms(); this.go('menu');
     } catch (e) { this.error = 'Die Kartendaten konnten nicht geladen werden. ' + (e instanceof Error ? e.message : ''); this.bump(); }
   }
   scen(id: string): ScenarioDef | undefined { return this.customs.find(c => c.id === id) ?? SCEN[id]; }
+  saveCustom(d: CustomDef): boolean { this.customs = [...this.customs.filter(c => c.id !== d.id), expand(d)]; const ok = storeCustoms(this.customs); this.bump(); return ok; }
+  dropCustom(id: string) { this.customs = this.customs.filter(c => c.id !== id); storeCustoms(this.customs); this.bump(); }
   newGame(def: ScenarioDef, o: NewGame, observer = false) {
-    const s = createGame(def, o); if (def.status === 'editor') s.custom = def; this.start(s, def, observer); if (!observer) makeArmies(s, s.player); const c = C(s, s.player); if (!observer) { c.autoTrade = true; } profile.started++; profile.perScenario[def.id] = (profile.perScenario[def.id] ?? 0) + 1; profile.perTag[s.player] = (profile.perTag[s.player] ?? 0) + 1; profile.lastPlayed = Date.now(); saveProfile(); this.bump();
+    const s = createGame(def, o); if (def.status === 'editor') s.custom = strip(def); this.start(s, def, observer); if (!observer) makeArmies(s, s.player); const c = C(s, s.player); if (!observer) { c.autoTrade = true; } profile.started++; profile.perScenario[def.id] = (profile.perScenario[def.id] ?? 0) + 1; profile.perTag[s.player] = (profile.perTag[s.player] ?? 0) + 1; profile.lastPlayed = Date.now(); saveProfile(); this.bump();
   }
-  loadGame(s: GameState): string | null { const def = (s.custom as ScenarioDef | undefined) ?? this.scen(s.scenario); if (!def) return 'Das Szenario dieses Spielstands ist nicht verfügbar.'; loadContent(def.agenda, def.events, def.decisions); if (s.custom && !this.customs.some(c => c.id === def.id)) this.customs.push(def); this.start(s, def, false); return null; }
-  private start(s: GameState, def: ScenarioDef, observer: boolean) { this.s = s; this.def = def; this.observer = observer; RT.supply = {}; RT.air = []; resetZones(); touch(); reindex(s); for (const t in s.countries) if (alive(s, t)) derive(s, t); this.sel.clear(); this.fleet = 0; this.side = null; this.ministry = null; this.paused = true; this.acc = 0; this.toasts = []; this.mode = 'politisch'; this.gameMenu = false; this.moveMode = false; this.buildMode = null; this.lastAuto = s.day; this.screen = 'spiel'; this.bump(); }
+  loadGame(s: GameState): string | null { const def = s.custom ? expand(s.custom as CustomDef) : this.scen(s.scenario); if (!def) return 'Das Szenario dieses Spielstands ist nicht verfügbar.'; loadContent(def.agenda, def.events, def.decisions); if (s.custom && !this.customs.some(c => c.id === def.id)) { this.customs.push(def); storeCustoms(this.customs); } this.start(s, def, false); return null; }
+  private start(s: GameState, def: ScenarioDef, observer: boolean) { setEra(def.year); this.s = s; this.def = def; this.observer = observer; RT.supply = {}; RT.air = []; resetZones(); touch(); reindex(s); for (const t in s.countries) if (alive(s, t)) derive(s, t); this.sel.clear(); this.fleet = 0; this.side = null; this.ministry = null; this.paused = true; this.acc = 0; this.toasts = []; this.mode = 'politisch'; this.gameMenu = false; this.moveMode = false; this.buildMode = null; this.lastAuto = s.day; this.screen = 'spiel'; this.bump(); }
   /** Unterbrochene Partie fortsetzen; Vorschauen anderer Szenarien können die Laufzeit-Indizes verändert haben. */
   resume() { const s = this.s, d = this.def; if (!s || !d) return; loadContent(d.agenda, d.events, d.decisions); resetZones(); touch(); reindex(s); for (const t in s.countries) if (alive(s, t)) derive(s, t); this.screen = 'spiel'; this.paused = true; this.bump(); }
   /** Blockierende Meldungen (Entscheidungen, Noten) halten die Zeit an. */

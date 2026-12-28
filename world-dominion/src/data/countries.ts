@@ -244,6 +244,10 @@ SWZ|Eswatini|swasiländisch|#a06a7a|SWZ.swasiland|h b m*3 b|SWZ
 MDG|Madagaskar|madagassisch|#a08a6a|MDG.tananarive|h r g+c0 w|MDG
 COM|Komoren|komorisch|#6aa07a|COM.komoren|p g+m w .3|COM
 MUS|Mauritius|mauritisch|#a05a8a|MUS.mauritius|h r b y g|MUS
+CYP|Zypern|zyprisch|#c9a066|CYP.zypern|p w+d o .2|CYP
+MTA|Malta|maltesisch|#b88a7a|MLT.malta|v w r|MLT
+HAW|Königreich Hawaii|hawaiisch|#7fb0a0|USA.hawaii|h w r b w r b w r+c b|USA.hawaii
+TPG|Taiping-Reich|taipinganisch|#c4925a|CHN.nanking|p y+d r .3|
 SEY|Seychellen|seychellisch|#5aa0b0|SYC.seychellen|h b y r w g|SYC`;
 export const COUNTRIES: Record<Tag, CReg> = {};
 T.trim().split('\n').forEach(l => { const [tag, name, adj, color, cap, flag, core] = l.split('|'); COUNTRIES[tag] = { tag, name, adj, color, cap, flag, core }; });

@@ -1,4 +1,5 @@
 /** Statische Weltdaten: Provinzen, Seezonen, Nachbarschaften, Operationsgebiete. */
+import { provNames } from '../data/provNames';
 import { TERRAINS, type Terrain } from './types';
 
 export interface RawWorld {
@@ -84,3 +85,5 @@ export function gc(la1: number, lo1: number, la2: number, lo2: number): number {
 }
 export let W: World;
 export function setWorld(w: World) { W = w; }
+/** Provinznamen auf das Startjahr eines Szenarios umstellen */
+export function setEra(y: number) { const n = provNames(y); W.P.forEach((p, i) => { p.name = n[p.key] ?? W.raw.prov[i].n; }); }

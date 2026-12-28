@@ -14,6 +14,8 @@ import { clamp, pick, rnd, toDay } from './util';
 void _D;
 
 // ---------------------------------------------------------------- Rüstung, Werften, Bau
+/** Staaten, deren Führung auch ohne großen Krieg nach Kernwaffen strebt */
+const NUKLEAR = new Set('USA SOV RUS ENG FRA PRC IND PAK ISR NKO'.split(' '));
 export function aiProduction(s: GameState, c: Country, init = false) {
   const av = Math.floor(c.d.mil), y = year(s); if (av < 1) { c.lines = c.lines.filter(l => l.f > 0); if (!c.lines.length) c.lines = [{ eq: 'inf', f: 0, eff: .5 }]; return; }
   const need = equipNeed(c, RT.divs[c.tag] ?? []), n = Math.max(3, c.d.divs), war = enemies(s, c.tag).size > 0; const w: Partial<Record<Equip, number>> = {};
@@ -54,7 +56,7 @@ export function aiAgenda(s: GameState, c: Country) {
   if (s.historical || rnd(s) < .35) { const h = l.filter(f => f.h !== undefined && (!f.hd || !s.historical || s.day >= toDay(f.hd))).sort((a, b) => a.h! - b.h!); if (h[0]) { startFocus(s, c.tag, h[0].id); return; } } const safe = s.historical ? l.filter(f => f.h === undefined && !BOLD.test(f.fx)) : l; if (safe.length) startFocus(s, c.tag, pick(s, safe).id);
 }
 export function aiPolitics(s: GameState, c: Country) {
-  const t = c.tag; aiAgenda(s, c); aiLaws(s, c); for (const d of CT.decisions) { if (d.ai === undefined || c.pp < d.cost + 20) continue; const st = decisionState(s, t, d); if (!st.ok || (d.ai !== 'free' && !check(s, t, d.ai))) continue; if (d.id === 'propaganda' && c.ws > 60) continue; if (d.id === 'ausgleich' && c.stab > 50) continue; if (d.id === 'atomprogramm' && c.d.gdp < 60000) continue; decide(s, t, d.id); break; }
+  const t = c.tag; aiAgenda(s, c); aiLaws(s, c); for (const d of CT.decisions) { if (d.ai === undefined || c.pp < d.cost + 20) continue; const st = decisionState(s, t, d); if (!st.ok || (d.ai !== 'free' && !check(s, t, d.ai))) continue; if (d.id === 'propaganda' && c.ws > 60) continue; if (d.id === 'ausgleich' && c.stab > 50) continue; if (d.id === 'atomprogramm' && (c.d.gdp < 60000 || !(NUKLEAR.has(t) || (s.tension > 75 && enemies(s, t).size && c.d.gdp > 120000)))) continue; decide(s, t, d.id); break; }
   if (c.stab < 30 && c.pp > 80) decide(s, t, 'ausgleich'); if (enemies(s, t).size && c.mp < 20 && c.pp > 90) decide(s, t, 'freiwillige'); if (c.pp > 260) { if (!s.historical && isMajor(s, t)) { const n = [...neighborsOf(s, t)].filter(x => !isMajor(s, x) && C(s, x) && !C(s, x).overlord && !atWar(s, t, x)); if (n.length) influence(s, t, pick(s, n)); } else c.pp -= 60; }
 }
 export function aiTrain(s: GameState, c: Country) {
@@ -116,6 +118,12 @@ export function runFront(s: GameState, t: Tag, divs: Division[], o: FrontOpt) {
 /** Keine Landfront erreichbar: Verlegung über See an die Front eines Verbündeten */
 function seaDeploy(s: GameState, t: Tag, D: Division[]) { const c = C(s, t); if (c.tr < 16) return; const fr = friends(s, t), en = enemies(s, t); let best = -1, bv = 0; for (let i = 0; i < s.prov.length; i++) { if (!fr.has(s.prov[i].c) || s.prov[i].c === t) continue; let v = 0; for (const n of W.P[i].adj) if (en.has(s.prov[n].c)) v += 1 + RT.at[n].length * .3; v /= 1 + W.dist(c.cap, i) / 5000; if (v > bv) { bv = v; best = i; } } if (best < 0) return; let k = 0; for (const d of D) { if (k >= 3) break; if (!d.path.length && d.org > .8 && rnd(s) < .4 && !orderMove(s, d, best)) k++; } }
 
+/** Selbstständig geführte Armeen der spielenden Person: Armeen mit gleichem Befehl und gleicher Front handeln gemeinsam. */
+export function autoArmies(s: GameState, t: Tag) {
+  const g = new Map<string, { stance: Stance; only: Tag | null; ids: Set<number> }>(); for (const a of Object.values(s.armies)) if (a.o === t && a.auto) { const k = a.stance + a.front; (g.get(k) ?? g.set(k, { stance: a.stance, only: a.front, ids: new Set() }).get(k)!).ids.add(a.id); }
+  if (!g.size) return; let foe = 0; for (const e of enemies(s, t)) if (borders(s, t, e)) foe += strength(s, e); const r = foe ? strength(s, t) / foe : 2;
+  for (const q of g.values()) runFront(s, t, (RT.divs[t] ?? []).filter(d => d.army !== null && q.ids.has(d.army)), { stance: q.stance, only: q.only, coast: true, sea: true, threshold: q.stance === 'angriff' ? (r > 1.6 ? 1 : 1.1) : r > 1.6 ? 1.12 : r > 1 ? 1.25 : 1.5 });
+}
 export function aiArmy(s: GameState, c: Country) {
   const t = c.tag, all = RT.divs[t] ?? []; if (!all.length) return; const war = enemies(s, t).size > 0; const field = all.filter(d => d.t !== 'gar' && !(c.flags.invP !== undefined && d.path.length && d.path[0] < 0));
   if (!war) { if (s.day % 14 < 7) peacePositions(s, t, field); return; }

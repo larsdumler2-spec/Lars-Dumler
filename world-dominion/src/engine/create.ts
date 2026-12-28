@@ -1,7 +1,7 @@
 /** Erzeugt aus einer Szenariodefinition einen vollständigen Spielzustand. */
 import type { Country, DivType, GameState, Ideo, Province, Tag, WarShip } from './types';
 import { DIVS, IDEOS } from './types';
-import { W } from './world';
+import { W, setEra } from './world';
 import { RT, C, alive, reindex, touch, isMajor, nid } from './core';
 import { clamp, lerpTable, rnd, toDay } from './util';
 import { INDUSTRY, RESOURCES, YEARS, popRow, pcRow } from '../data/demography';
@@ -35,7 +35,7 @@ function parseInd(y: number) { const w: Record<number, number> = {}; for (const 
 
 export interface NewGame { player: Tag; historical: boolean; difficulty: number; seed?: number }
 export function createGame(def: ScenarioDef, o: NewGame): GameState {
-  const y = def.year + .0, start = toDay(def.start); loadContent(def.agenda, def.events, def.decisions);
+  const y = def.year + .0, start = toDay(def.start); setEra(def.year); loadContent(def.agenda, def.events, def.decisions);
   const own = parseOwners(def.owners), ctl = def.ctrl ? parseOwners(def.ctrl) : []; const res = parseRes(y), ind = parseInd(y); const isoW: Record<string, number> = {}; for (const p of W.P) isoW[p.iso] = (isoW[p.iso] ?? 0) + p.w; const pcs = W.P.map(p => lt(pcRow(p.iso), y)), fr = lt(FRONT, y);
   const prov: Province[] = W.P.map((p, i) => {
     const pop = lt(popRow(p.iso), y) * 1000 * p.w / isoW[p.iso], den = pop * 1000 / Math.max(50, p.km), r = Math.min(1.1, pcs[i] / fr); const t = own[i] ?? '???';
@@ -78,11 +78,11 @@ function mkCountry(s: GameState, t: Tag, d: CDef | undefined, y: number): Countr
   const r = COUNTRIES[t], ideo: Ideo = d?.ideo ?? 'autoritaer', pop = Object.fromEntries(IDEOS.map(i => [i, d?.pop?.[i] ?? (i === ideo ? 58 : i === 'faschismus' ? (y > 1919 && y < 1950 ? 6 : 1) : i === 'kommunismus' ? (y > 1917 ? 8 : 2) : 12)])) as Record<Ideo, number>; normPop(pop);
   const ws = d?.ws ?? 25; const laws = { wehr: ideo === 'demokratie' ? 1 : 2, wirt: s.tension > 40 ? 1 : 0, handel: ideo === 'kommunismus' ? 3 : 1, steuer: 2, sozial: y < 1885 ? 0 : 1, bildung: y < 1870 ? 0 : 1, recht: ideo === 'demokratie' ? 0 : ideo === 'faschismus' || ideo === 'kommunismus' ? 2 : 1, besatzung: 1, ...d?.laws };
   const c: Country = { tag: t, name: d?.name ?? r.name, adj: d?.adj ?? r.adj, color: d?.color ?? r.color, flag: d?.flag ?? r.flag, ideo, gov: d?.gov ?? defaultGov(ideo, y), leader: d?.leader ?? '', cap: 0, startIdeo: ideo, pop, stab: d?.stab ?? 55, ws, pp: d?.pp ?? 80, money: 0, gdppc: 1000, laws, spirits: [...(d?.spirits ?? [])], timed: [], techs: {}, research: [], focusSlots: 0, agenda: [], cur: null, stock: { inf: 0, art: 0, mot: 0, pz: 0, jag: 0, bmb: 0 }, tr: 0, lines: [], docks: [], build: [], train: [], mp: 0, overlord: null, autonomy: 0, rel: {}, goals: [], flags: {}, cap0: false, autoTrade: true, nukes: d?.nukes ?? 0, nukeProg: 0, elections: ideo === 'demokratie' ? s.day + 200 + Math.floor(rnd(s) * 1260) : 0, d: { gdp: 1, civ: 0, mil: 0, dock: 0, civFree: 0, popM: 0, mpMax: 0, income: {}, expense: {}, balance: 0, prod: [0, 0, 0, 0, 0, 0], need: [0, 0, 0, 0, 0, 0], imp: [0, 0, 0, 0, 0, 0], exp: [0, 0, 0, 0, 0, 0], sat: [1, 1, 1, 1, 1, 1], convoyNeed: 0, convoyEff: 1, vp: 0, vpHeld: 0, mods: {}, divs: 0, occ: 0 } };
-  if (!c.leader) c.leader = genName(s, t); return c;
+  if (c.nukes) c.flags.kern = s.day; if (!c.leader) c.leader = genName(s, t); return c;
 }
 
 function placeFactories(s: GameState, t: Tag, d: CDef | undefined, ind: Record<number, number>, y: number, fr: number, pcs: number[]) {
-  const c = C(s, t), l = RT.owned[t]; let g = 0; for (const i of l) g += s.prov[i].pop * pcs[i] / 1000; const es = eraScale(y), rel = c.gdppc / fr; let n = g * .28 * .45 * .6 * es / (300 * clamp(c.gdppc / 4000, .35, 3)) * Math.min(1.25, rel ** (y > 1950 ? 1 : 1.3)); if (y > 1950) n *= 1.5; if (y < 1900) n *= .75;
+  const c = C(s, t), l = RT.owned[t].filter(i => s.prov[i].c === t); if (!l.length) return; let g = 0; for (const i of l) g += s.prov[i].pop * (y > 1950 ? pcs[i] ** .65 * fr ** .35 : pcs[i]) / 1000; const es = eraScale(y), rel = c.gdppc / fr; let n = g * .28 * .45 * .6 * es / (300 * clamp(c.gdppc / 4000, .35, 3)) * Math.min(1.25, rel ** (y > 1950 ? .8 : y < 1890 ? 2.2 : 1.3)); if (y > 1950) n *= 1.5; if (y < 1900) n *= .75;
   const coast = l.some(i => W.P[i].sea.length > 0); let [cv, ml, dk] = d?.f ?? [Math.max(1, Math.round(n * .64)), Math.round(n * .24), coast ? Math.round(n * .12 + (n > 1 ? .4 : 0)) : 0];
   const wt = (i: number, b: 'civ' | 'mil' | 'dock') => { const p = s.prov[i]; const core = p.cores.includes(t) ? 1 : c.overlord ? .5 : .05; const w = p.pop * (pcs[i] / c.gdppc) ** .8 * core; return b === 'dock' ? (p.hafen > 1 ? w * p.hafen * (1 + (ind[i] ?? .6)) : 0) : w * (ind[i] ? 1 + ind[i] : .6); };
   for (const [b, k] of [['dock', dk], ['mil', ml], ['civ', cv]] as const) { const W1 = l.map(i => wt(i, b)); const got = l.map(() => 0); for (let q = 0; q < k; q++) { let best = -1, bv = 0; for (let j = 0; j < l.length; j++) { const p = s.prov[l[j]]; if (p.civ + p.mil + p.dock >= slots(s, l[j]) + 1) continue; const v = W1[j] / (got[j] + .7); if (v > bv) { bv = v; best = j; } } if (best < 0) break; got[best]++; s.prov[l[best]][b]++; } }

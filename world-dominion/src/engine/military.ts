@@ -99,9 +99,11 @@ const terr = (d: Division, p: number, attack: boolean) => { const t = TER[W.P[p]
 function armySkill(s: GameState, d: Division) { const a = s.armies[d.army]; return a ? 1 + a.skill * .035 : 1; }
 /** Voraussichtliches Kräfteverhältnis für Anzeige und KI */
 export function estimate(s: GameState, o: Tag, divs: Division[], p: number): { att: number; def: number; ratio: number } {
-  const def = RT.at[p].filter(d => atWar(s, o, d.o)); const w = width(p, 1); const top = (a: number[]) => a.sort((x, y) => y - x).slice(0, w).reduce((x, y) => x + y, 0) + a.slice(w).reduce((x, y) => x + y, 0) * .25;
-  const A = top(divs.map(d => divPower(s, d, true) * terr(d, p, true))) * airMod(s, p, o), D = top(def.map(d => divPower(s, d, false) * terr(d, p, false))) * (1 + s.prov[p].fort * .12) * (def[0] ? airMod(s, p, def[0].o) : 1); return { att: A, def: D, ratio: D < .01 ? 99 : A / D };
+  const def = RT.at[p].filter(d => atWar(s, o, d.o)); const dirs = Math.max(1, new Set(divs.map(d => d.p)).size), w = width(p, dirs); const top = (a: number[]) => a.sort((x, y) => y - x).slice(0, w).reduce((x, y) => x + y, 0) + a.slice(w).reduce((x, y) => x + y, 0) * .25;
+  const A = top(divs.map(d => divPower(s, d, true) * terr(d, p, true))) * airMod(s, p, o) * flank(dirs), D = top(def.map(d => divPower(s, d, false) * terr(d, p, false))) * (1 + s.prov[p].fort * .12) * (def[0] ? airMod(s, p, def[0].o) : 1); return { att: A, def: D, ratio: D < .01 ? 99 : A / D };
 }
+/** Angriffe aus mehreren Richtungen: +9 % je weiterer Richtung, höchstens +36 % */
+export const flank = (dirs: number) => 1 + .09 * Math.min(4, dirs - 1);
 export const width = (p: number, dirs: number) => Math.max(3, Math.round((6 + dirs * 3) * TER[W.P[p].t].width));
 /** Luftlage: Zu-/Abschlag aus Jäger-Überlegenheit und Bodenunterstützung im Operationsgebiet */
 export function airMod(s: GameState, p: number, o: Tag): number {
@@ -118,7 +120,7 @@ export function capture(s: GameState, p: number, by: Tag) {
   pr.c = to; pr.wid = to === pr.o || pr.cores.includes(to) ? Math.min(pr.wid, 10) : Math.max(10, pr.wid * .6); pr.dmg = clamp(pr.dmg + .08, 0, .8);
   for (const w of s.wars) { const a = sideOf(w, by); if (a && sideOf(w, old) && sideOf(w, old) !== a) w.score[by] = (w.score[by] ?? 0) + 1 + pr.vp * .6; }
   if (by === s.player) s.stats.provWon++; touch(); reindex(s);
-  if (freed && surrender(s, freed) < .55) { C(s, freed).cap0 = false; log(s, 'krieg', `${C(s, freed).name} kehrt in den Krieg zurück.`, [freed, by], 2); }
+  if (freed && surrender(s, freed) < .35) { C(s, freed).cap0 = false; log(s, 'krieg', `${C(s, freed).name} kehrt in den Krieg zurück.`, [freed, by], 2); }
   // Luftgeschwader und Flotten im eroberten Hafen ausweichen lassen
   for (const k in s.fleets) { const f = s.fleets[k]; if (f.home === p && !fr.has(f.o)) { const h = mainPort(s, f.o); if (h >= 0) { f.home = h; } else { delete s.fleets[k]; } } }
 }
@@ -143,7 +145,7 @@ export function dailyMilitary(s: GameState) {
   for (const k in atk) {
     const p = +k, A = atk[p].filter(d => d.org > .12), dirs = new Set(A.map(d => d.p)).size; if (!A.length) { atk[p].forEach(d => { d.path = []; d.prog = 0; }); continue; } const D = RT.at[p].filter(x => !x.ret && A.some(a => atWar(s, a.o, x.o))); if (!D.length) continue;
     const w = width(p, dirs), pw = (l: Division[], at: boolean) => l.map(d => ({ d, v: divPower(s, d, at) * terr(d, p, at) * armySkill(s, d) * (at && W.strait.has(d.p + '-' + p) ? .65 : 1) })).sort((a, b) => b.v - a.v).slice(0, w);
-    const a = pw(A, true), d = pw(D, false), river = 1; let PA = a.reduce((x, y) => x + y.v, 0) * airMod(s, p, A[0].o) * river, PD = d.reduce((x, y) => x + y.v, 0) * airMod(s, p, D[0].o) * (1 + s.prov[p].fort * .12); const luck = .88 + rnd(s) * .24; PA *= luck; const r = clamp(PA / Math.max(.05, PD), .08, 12);
+    const a = pw(A, true), d = pw(D, false); let PA = a.reduce((x, y) => x + y.v, 0) * airMod(s, p, A[0].o) * flank(dirs), PD = d.reduce((x, y) => x + y.v, 0) * airMod(s, p, D[0].o) * (1 + s.prov[p].fort * .12); const luck = .88 + rnd(s) * .24; PA *= luck; const r = clamp(PA / Math.max(.05, PD), .08, 12);
     const la = clamp(.044 * r ** -.8, .006, .16), ld = clamp(.062 * r ** .95, .006, .3);
     for (const { d: x } of a) { const hard = 1 - DIV[x.t].hard * .35; x.org = Math.max(0, x.org - la); const l = la * .13 * hard * x.str; x.str -= l; loseMen(s, x.o, DIV[x.t].men * l); x.exp = Math.min(1, x.exp + .0022); fighting.add(x.id); }
     for (const { d: x } of d) { x.org = Math.max(0, x.org - ld); const l = ld * .1 * x.str; x.str -= l; loseMen(s, x.o, DIV[x.t].men * l); x.exp = Math.min(1, x.exp + .0018); x.dug = Math.max(0, x.dug - .015); fighting.add(x.id); }
@@ -155,6 +157,7 @@ export function dailyMilitary(s: GameState) {
   // 3) Bewegung und Erholung
   for (const k in s.divs) {
     const d = s.divs[k]; if (d.sea) continue; const c = C(s, d.o); const f = fighting.has(d.id);
+    if (d.ret && !d.path.length) { if (atWar(s, d.o, s.prov[d.p].c)) { retreat(s, d); if (!s.divs[k]) continue; } else d.ret = false; }
     if (d.path.length && !(f && RT.at[d.p].includes(d) && nb[d.path[0]])) {
       const n = d.path[0];
       if (n < 0) { const to = -n - 1; if (c.tr < 4) { d.path = []; } else { d.sea = seaDays(s, d.o, d.p, to); d.dug = 0; const l = RT.at[d.p]; const i = l.indexOf(d); if (i >= 0) l.splice(i, 1); continue; } }

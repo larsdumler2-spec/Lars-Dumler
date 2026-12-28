@@ -6,7 +6,7 @@ import { dailyBuild, dailyProduction, derive, monthly, raids, runTrade } from '.
 import { capitulate, checkCapitulation, dailyMilitary, dailyTraining, reinforce, runSupply, weeklyOccupation } from './military';
 import { dailyAir, dailyNavy, wingsFromStock } from './navy';
 import { answerEvent, dailyAgenda, dailyEvents, dailyResearch, monthlyPolitics, monthlyRandom } from './politics';
-import { aiAir, aiArmy, aiBuild, aiDiplomacy, aiDocks, aiNavy, aiProduction, aiResearch, aiWeekly, runFront } from './ai';
+import { aiAir, aiArmy, aiBuild, aiDiplomacy, aiDocks, aiNavy, aiProduction, aiResearch, aiWeekly, autoArmies } from './ai';
 import { applyProposal, checkWarEnd, declareWar, joinWar, leaveFaction, type Proposal } from './diplomacy';
 import { WS } from '../data/rules';
 
@@ -21,7 +21,7 @@ export function tick(s: GameState) {
   }
   if (RT.dirty) reindex(s);
   // Heeresführung
-  for (let k = 0; k < tags.length; k++) { const t = tags[k], c = s.countries[t]; if (!c || c.cap0 || !alive(s, t)) continue; if (t !== s.player) { if ((s.day + k) % (enemies(s, t).size ? 2 : 7) === 0) aiArmy(s, c); } else if (s.day % 2 === 0) for (const a of Object.values(s.armies)) if (a.o === t && a.auto) runFront(s, t, (RT.divs[t] ?? []).filter(d => d.army === a.id), { stance: a.stance, only: a.front }); }
+  for (let k = 0; k < tags.length; k++) { const t = tags[k], c = s.countries[t]; if (!c || c.cap0 || !alive(s, t)) continue; if (t !== s.player) { if ((s.day + k) % (enemies(s, t).size ? 2 : 7) === 0) aiArmy(s, c); } else if (s.day % 2 === 0) autoArmies(s, t); }
   dailyNavy(s); dailyAir(s); if (s.day % 3 === 0) runSupply(s); dailyMilitary(s);
   if (wk === 0) weeklyOccupation(s); if (wk === 3 && s.wars.length) raids(s);
   // Kapitulationen und Friedensschlüsse
