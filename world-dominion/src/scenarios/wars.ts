@@ -6,9 +6,11 @@ import { C36, CORES36, LATENT36, OWN36 } from './s1936/world';
 import { DEC36, EV36 } from './s1936/events';
 import { S1936 } from './s1936';
 
-const REICH = 'DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen DNK.nordschleswig';
-const RUS14 = `RUS: RUS UKR -UKR.lemberg -UKR.tarnopol -UKR.stanislau -UKR.karpatenukraine -UKR.czernowitz BLR EST LVA LTU -LTU.memelland MDA GEO ARM AZE KAZ KGZ TKM TJK UZB TUR.kars -RUS.koenigsberg -RUS.kurilen -RUS.suedsachalin POL.warschau POL.masowien POL.bialystok POL.lodz POL.kalisch POL.kielce POL.lublin POL.tschenstochau
-FIN: FIN`;
+const REICH = 'DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen POL.kattowitz RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen DNK.nordschleswig';
+const RUS14 = `RUS: RUS UKR -UKR.lemberg -UKR.tarnopol -UKR.stanislau -UKR.karpatenukraine -UKR.czernowitz BLR EST LVA LTU -LTU.memelland MDA GEO ARM AZE KAZ KGZ TKM TJK.pamir UZB.taschkent UZB.samarkand UZB.fergana TUR.kars -RUS.koenigsberg -RUS.kurilen -RUS.suedsachalin POL.warschau POL.masowien POL.bialystok POL.lodz POL.kalisch POL.kielce POL.lublin POL.tschenstochau
+FIN: FIN
+BUC: UZB.buchara TJK.stalinabad
+CHV: UZB.karakalpakien`;
 const ASIA14 = `RAJ: IND -IND.goa PAK BGD MMR
 NEP: NPL
 BHU: BTN
@@ -39,7 +41,7 @@ SWE: SWE
 NOR: NOR
 SPR: ESP
 POR: PRT MAC IND.goa TLS
-ENG: GBR IRL GIB MLT CYP JAM BHS TTO BRB BLZ GUY BMU FLK IOT LKA MDV HKG SGP YEM.aden YEM.hadramaut MYS BRN BHR QAT ARE KWT CAN.neufundland CAN.labrador`;
+ENG: GBR IRL GIB MLT CYP JAM BHS TTO BRB BLZ GUY BMU FLK IOT LKA MDV HKG SGP YEM.aden YEM.hadramaut MYS BRN BHR ARE KWT CAN.neufundland CAN.labrador`;
 const COMMON14 = `
 HOL dem|Konstitutionelle Monarchie|Wilhelmina|st 76;d inf:8 gar:4;n BB:7 CA:8 DD:26 SS:6;slots 3;sp neutralitaet
 LUX mon|Großherzogtum||d gar:1;sp neutralitaet
@@ -101,7 +103,7 @@ export const S1914: ScenarioDef = {
   owners: `GER: ${REICH} CHN.qingdao
 ${AUS19} BIH -ITA.venetien -ITA.friaul
 ${RUS14}
-TUR: TUR -TUR.kars SYR LBN ISR PSX JOR IRQ SAU.hedschas SAU.asir SAU.tabuk YEM.sanaa
+TUR: TUR -TUR.kars SYR LBN ISR PSX JOR IRQ SAU.hedschas SAU.asir SAU.tabuk QAT YEM.sanaa
 ROM: ROU.bukarest ROU.ploiesti ROU.craiova ROU.dobrudscha ROU.galatz ROU.jassy BGR.sueddobrudscha
 BUL: BGR -BGR.sueddobrudscha GRC.westthrakien
 SER: SRB.belgrad SRB.zentralserbien SRB.nis KOS MKD
@@ -119,10 +121,12 @@ ${AF14}
 FRA: MAR.casablanca MAR.fes MAR.marrakesch MAR.agadir
 SPR: MAR.spanisch-marokko
 ${PACK}
+AST: PNG.papua
 SAF: ZAF`,
   cores: `${CORES19}\n-IND: IND PAK BGD\nGER: ${REICH}\nCHI: CHN MNG\nSER: SRB BIH\nBUL: MKD`,
   latent: ['POL', 'LIT', 'LAT', 'EST', 'UKR', 'BLR', 'GEO', 'ARM', 'AZB', 'CZE', 'HUN', 'AUT', 'YUG', 'IRE', 'SYR', 'IRQ', 'HEJ', 'JOR', 'ISR', 'IND', 'PHI', 'KOR', 'VIN', 'WHI', 'ICE'].filter(t => t !== 'ICE'),
   c: cdefs(`${COMMON14}
+BUC,CHV mon|Protektorat||tech -25;d inf:1;over RUS:1;slots 1
 GER mon|Kaiserreich|Wilhelm II.|st 72;ws 48;f 46/22/12;d inf:76 kav:11 gar:6;n BB:34 CA:43 DD:140 SS:28;a 120/40;tr 280;slots 5;sp schlieffen;law wehr:2;x Das stärkste Heer der Welt steht zwischen zwei Fronten. Der Krieg lässt sich noch verhindern, oder in sechs Wochen gewinnen, wie der Generalstab glaubt.
 AUS mon|Doppelmonarchie|Franz Joseph I.|name Österreich-Ungarn;adj österreichisch-ungarisch;flag h r w g+a k;st 44;ws 40;f 18/9/3;d inf:46 kav:9 geb:4;n BB:12 CA:9 DD:60 SS:6;a 30/10;slots 4;sp vielvoelker;law wehr:2;x Fünfzig Millionen Menschen, elf Völker, ein greiser Kaiser. Serbien bestrafen, ohne das Reich zu verlieren?
 FRA dem|Dritte Republik|Raymond Poincaré|st 58;ws 48;f 24/13/7;d inf:68 kav:10 gar:12;n BB:22 CA:28 DD:80 SS:50;a 110/30;tr 230;slots 4;sp siegesopfer;law wehr:3;x Elsass-Lothringen ist nicht vergessen. Mit Russland und England an der Seite scheint die Stunde gekommen, aber zu welchem Preis?
@@ -154,6 +158,11 @@ MEX aut|Revolutionäre Wirren|Victoriano Huerta|st 14;d inf:8 kav:3;slots 1`.rep
 
 // ------------------------------------------------------------------ 1919
 const E19: EventDef[] = [
+  { id: 'oberschlesien21', tag: 'GER', from: '1921-10-20', when: 'owns POL.kattowitz|exists POL|nowar POL', title: 'Teilung Oberschlesiens', text: 'Bei der Abstimmung im März wählten sechzig Prozent Deutschland, das Industrierevier im Osten aber oft Polen. Drei Aufstände später entscheidet der Völkerbundsrat: Kattowitz soll polnisch werden.', news: 'Der Osten Oberschlesiens mit Kattowitz fällt an Polen.', opts: [{ n: 'Die Teilung hinnehmen', hist: true, ai: 6, fx: 'give POL POL.kattowitz|stab -4|rel POL -15' }, { n: 'Freikorps an die Grenze', ai: 1, fx: 'ws 8|rel POL -40|rel FRA -30|rel ENG -15|tension 6' }] },
+  { id: 'memel23', tag: 'LIT', from: '1923-01-10', when: '@FRA owns LTU.memelland|nowar FRA', title: 'Handstreich in Memel', text: 'Seit 1920 verwaltet Frankreich das Memelland für den Völkerbund. Frankreichs Truppen stehen an der Ruhr, der Augenblick ist günstig.', news: 'Litauen besetzt das Memelland. Die Mächte finden sich damit ab.', opts: [{ n: 'Einmarschieren', hist: true, ai: 6, fx: 'take LTU.memelland|rel GER -20|rel FRA -10|stab 4' }, { n: 'Auf den Völkerbund warten', ai: 1, fx: 'rel FRA 15|rel GER 10|diverge 2' }] },
+  { id: 'burgenland21', tag: 'HUN', from: '1921-12-05', when: 'owns AUT.burgenland|exists AUT', title: 'Das Burgenland', text: 'Der Friedensvertrag spricht Deutsch-Westungarn Österreich zu. Freischärler haben den Übergang monatelang verhindert. In Ödenburg wird abgestimmt.', news: 'Das Burgenland kommt zu Österreich, Ödenburg bleibt bei Ungarn.', opts: [{ n: 'Übergeben', hist: true, ai: 6, fx: 'give AUT AUT.burgenland|rel AUT 15' }, { n: 'Behalten', ai: 1, fx: 'rel AUT -35|rel ITA -10|relall -3' }] },
+  { id: 'shandong22', tag: 'JAP', from: '1922-02-04', when: 'owns CHN.qingdao|exists CHI|nowar CHI', title: 'Rückgabe von Tsingtau', text: 'In Washington drängen die USA und China auf die Rückgabe des 1914 eroberten Pachtgebiets.', news: 'Japan gibt Tsingtau an China zurück.', opts: [{ n: 'Zurückgeben', hist: true, ai: 6, fx: 'give CHI CHN.qingdao|rel CHI 20|rel USA 15' }, { n: 'Bleiben', ai: 1, fx: 'rel CHI -30|rel USA -20|tension 3' }] },
+  { id: 'fiume24', tag: 'ITA', from: '1924-01-27', when: '@YUG owns HRV.fiume|nowar YUG', title: 'Vertrag von Rom', text: 'Seit D’Annunzios Freischaren ist der Streit um Fiume nicht zur Ruhe gekommen. Belgrad ist bereit, die Hafenstadt aufzugeben, und behält das Umland.', news: 'Fiume wird italienisch.', opts: [{ n: 'Fiume angliedern', hist: true, ai: 6, fx: 'take HRV.fiume|rel YUG 10|stab 3' }, { n: 'Fiume bleibt Freistaat unter Belgrads Schutz', ai: 1, fx: 'rel YUG 30|stab -3|diverge 3' }] },
   { id: 'weimar19', tag: 'GER', from: '1919-08-11', title: 'Die Weimarer Verfassung', text: 'Frauen wählen gleichberechtigt, der Achtstundentag gilt, Grundrechte stehen schwarz auf weiß. Artikel 48 aber gibt dem Präsidenten Notstandsvollmachten.', news: 'Die Weimarer Verfassung tritt in Kraft.', opts: [{ n: 'Unterzeichnen', hist: true, ai: 6, fx: 'stab 6|party demokratie 8' }, { n: 'Artikel 48 streichen', ai: 1, fx: 'stab 2|party demokratie 12|diverge 8' }] },
   { id: 'kapp', tag: 'GER', from: '1920-03-13', w: 4, title: 'Putsch in Berlin', text: 'Freikorps marschieren durch das Brandenburger Tor. Die Reichswehr will nicht auf Kameraden schießen.', news: 'Rechte Putschisten besetzen Berlin. Ein Generalstreik legt Deutschland lahm.', opts: [{ n: 'Generalstreik ausrufen', hist: true, ai: 6, fx: 'stab -5|party demokratie 5|money -3' }, { n: 'Die Verschwörer amnestieren', ai: 1, fx: 'party autoritaer 12|stab -8' }] },
   { id: 'prohibition', tag: 'USA', from: '1920-03-19', title: 'Der Senat lehnt den Völkerbund ab', text: 'Wilsons Lebenswerk scheitert an fehlenden Stimmen. Amerika zieht sich zurück.', news: 'Die USA treten dem Völkerbund nicht bei.', opts: [{ n: 'Rückzug nach Westen', hist: true, ai: 5, fx: 'spirit isolation|ws -15' }, { n: 'Mit Vorbehalten beitreten', ai: 1, fx: 'relall 15 demokratie|guar FRA BEL POL|diverge 15' }] },
@@ -175,9 +184,12 @@ export const S1919: ScenarioDef = {
   text: 'Der Vertrag von Versailles ist unterschrieben, aber von Finnland bis Anatolien wird weitergekämpft. Vier Kaiserreiche sind verschwunden, neue Staaten suchen ihre Grenzen und in Russland ringen Rot und Weiß um ein Sechstel der Erde.',
   points: ['Russischer Bürgerkrieg und polnischer Unabhängigkeitskampf', 'Neue Staaten zwischen Ostsee und Balkan', 'Türkischer Befreiungskrieg'],
   owners: `${OWN36}
-FRA: DEU.saargebiet SYR LBN TUR.hatay TUR.adana
+FRA: DEU.saargebiet SYR LBN TUR.hatay TUR.adana LTU.memelland
+JAP: CHN.qingdao
+HUN: AUT.burgenland
+YUG: HRV.fiume
 GER: DEU -DEU.saargebiet POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein RUS.koenigsberg
-ENG: IRL IRQ LTU.memelland TUR.konstantinopel
+ENG: IRL IRQ TUR.konstantinopel
 POL: POL.pomerellen POL.bromberg POL.posen POL.kalisch POL.tschenstochau POL.krakau POL.przemysl POL.lublin POL.kielce POL.lodz POL.warschau POL.masowien POL.bialystok UKR.lemberg UKR.tarnopol UKR.stanislau BLR.brest-litowsk BLR.grodno LTU.wilna
 GER: POL.kattowitz
 SOV: UKR.kiew UKR.tschernihiw UKR.poltawa BLR.minsk BLR.nowogrodek
@@ -274,6 +286,7 @@ ENG dem|Parlamentarische Monarchie|Ramsay MacDonald|st 64;ws 12
 SOV kom|Union der Sozialistischen Sowjetrepubliken|Josef Stalin|st 48;f 28/20/4;d inf:60 kav:14 pz:2;sp fuenfjahresplan weites-land
 JAP aut|Kaiserreich unter Einfluss des Militärs|Saitō Makoto|st 56;ws 44;f 16/14/11
 AUT aut|Kanzlerregierung ohne Parlament|Engelbert Dollfuß|st 38
+IRN mon|||name Persien;adj persisch
 SPR dem|Zweite Republik|Manuel Azaña|st 42
 POL aut|Sanacja-Regierung|Józef Piłsudski|st 60
 CZE dem|Parlamentarische Republik|Tomáš G. Masaryk|st 62
@@ -318,7 +331,8 @@ JAP aut|Kaiserreich unter Einfluss des Militärs|Hiranuma Kiichirō|st 60;ws 66;
 USA dem|Präsidialrepublik|Franklin D. Roosevelt|st 66;ws 14;f 132/14/16;d inf:11 kav:2 pz:1 gar:4;n BB:15 CA:36 DD:180 SS:95 CV:5;a 600/600;sp isolation neuer-deal
 POL aut|Sanacja-Regierung|Ignacy Mościcki|st 66;ws 80;f 10/9/1;d inf:36 kav:11 pz:1 gar:2;n DD:4 SS:5;a 300/200;law wehr:3
 CHI aut|Nationalregierung der Kuomintang|Chiang Kai-shek|cap CHN.chongqing;st 52;ws 82;f 8/7/0;d inf:88 kav:4 gar:6;n DD:0;a 140/70;law wehr:3 wirt:2;exp .25;sp dunkles-jahrzehnt verteidigungskrieg
-PRC kom|Räteregierung|Mao Zedong|st 72;ws 85;d inf:10;exp .4
+PRC kom|Räteregierung|Mao Zedong|name Kommunistische Basisgebiete;adj rotchinesisch;st 72;ws 85;d inf:10;exp .4
+SIA aut|Militärisch gestützte Monarchie|Plaek Phibunsongkhram|name Thailand;adj thailändisch
 SLK fas|Slowakischer Staat|Jozef Tiso|over GER:2;st 52;d inf:3;slots 1
 SPN fas|Franco-Diktatur|Francisco Franco|name Spanien;adj spanisch;flag h r g r;st 48;ws 12;f 7/4/2;d inf:24 kav:2;n CA:6 DD:18 SS:5;slots 2;sp ausgeblutet
 HUN aut|Königreich mit Reichsverweser|Miklós Horthy|st 58;ws 38;d inf:10 kav:2 mot:1
@@ -342,6 +356,8 @@ SPR dem|Exilregierung||`)),
 
 // ------------------------------------------------------------------ 1945
 const E45: EventDef[] = [
+  { id: 'libyen51', tag: 'ENG', from: '1951-12-24', when: 'owns LBY.tripolis', title: 'Unabhängigkeit Libyens', text: 'Die Vereinten Nationen haben beschlossen, dass die frühere italienische Kolonie ein eigener Staat wird. Briten räumen Tripolitanien und die Kyrenaika, Franzosen den Fessan.', news: 'Libyen wird unter König Idris unabhängig.', opts: [{ n: 'Entlassen', hist: true, ai: 6, fx: 'release LBA|@FRA give LBA LBY.fessan LBY.ghadames|rel LBA 30' }, { n: 'Die Treuhand verlängern', ai: 1, fx: 'relall -8|esk 1|diverge 5' }] },
+  { id: 'somalia60', tag: 'ENG', from: '1960-07-01', when: 'owns SOM.mogadischu', title: 'Unabhängigkeit Somalias', text: 'Der Norden stand unter britischer, der Süden seit 1950 unter italienischer Treuhand, im Spiel vereinfacht unter britischer Verwaltung. Beide Teile wollen einen gemeinsamen Staat.', news: 'Somalia wird unabhängig.', opts: [{ n: 'Entlassen', hist: true, ai: 6, fx: 'release SOM|rel SOM 25' }, { n: 'Hinhalten', ai: 1, fx: 'relall -5|diverge 3' }] },
   { id: 'nuernberg', tag: 'USA', from: '1945-11-20', sober: true, title: 'Der Nürnberger Prozess', text: 'Zum ersten Mal müssen sich Führer eines Staates vor einem internationalen Gericht verantworten: für Angriffskrieg, Kriegsverbrechen und Verbrechen gegen die Menschlichkeit. Der Mord an sechs Millionen Juden wird vor aller Welt bewiesen.', news: 'In Nürnberg stehen die Hauptkriegsverbrecher vor Gericht.', opts: [{ n: 'Recht statt Rache', hist: true, ai: 6, fx: 'relall 6|stab 3' }] },
   { id: 'fulton', tag: 'ENG', from: '1946-03-05', title: 'Der Eiserne Vorhang', text: 'Von Stettin bis Triest sei ein Eiserner Vorhang niedergegangen, sagt Churchill in Fulton. Die Kriegskoalition ist Geschichte.', news: 'Churchill warnt vor einem Eisernen Vorhang quer durch Europa.', opts: [{ n: 'Klare Worte', hist: true, ai: 5, fx: 'rel SOV -25|rel USA 15|tension 6' }, { n: 'Gespräch mit Moskau suchen', ai: 1, fx: 'rel SOV 15|diverge 6' }] },
   { id: 'indien47', tag: 'ENG', from: '1947-08-15', w: 6, title: 'Unabhängigkeit und Teilung', text: 'Um Mitternacht wird Indien frei und zugleich geteilt. Millionen fliehen über neue Grenzen, Hunderttausende werden ermordet.', news: 'Indien und Pakistan werden unabhängig. Die Teilung kostet Hunderttausende das Leben.', opts: [{ n: 'Zwei Staaten entlassen', hist: true, ai: 6, fx: '@RAJ release PAK|@RAJ release IND|@RAJ release BRM|release LKA|stab 2|event kaschmir IND 60' }, { n: 'Ein ungeteiltes Indien', ai: 1, fx: 'free RAJ|@RAJ name Indische_Union|@RAJ ideo demokratie Bundesrepublik Jawaharlal_Nehru|diverge 12' }] },
@@ -357,7 +373,7 @@ const E45: EventDef[] = [
   { id: 'mandschurei47', tag: 'PRC', from: '1947-06-30', to: '1949-06-01', when: 'war CHI', title: 'Über den Gelben Fluss', text: 'Landreform und Disziplin bringen Maos Truppen Zulauf, Inflation und Korruption zersetzen das Heer Chiangs. Ganze Divisionen laufen über.', news: 'In China geht die Volksbefreiungsarmee zum Angriff über.', opts: [{ n: 'Strategische Gegenoffensive', hist: true, ai: 6, fx: 'mod Volksbefreiungsarmee 900 angriff=.25,versorgung=.2|div inf 8|@CHI mod Zerfallende_Moral 900 org=-.15,abwehr=-.1,angriff=-.2|@CHI stab -15' }] },
   { id: 'haag49', tag: 'HOL', from: '1949-12-27', when: 'war INO', title: 'Konferenz am Runden Tisch', text: 'Zwei Militäraktionen haben die Republik nicht besiegt. Washington droht, die Marshallhilfe zu streichen.', news: 'Die Niederlande erkennen die Unabhängigkeit Indonesiens an.', opts: [{ n: 'Indonesien anerkennen', hist: true, ai: 6, fx: 'peace INO|@INO annex INS|@INO name Indonesien|stab 3|relall 5' }, { n: 'Weiterkämpfen', ai: 1, fx: 'ws -10|rel USA -25|stab -6' }] },
   { id: 'dienbienphu', tag: 'FRA', from: '1954-05-07', when: 'war VIN', w: 5, title: 'Điện Biên Phủ', text: 'Nach 56 Tagen fällt die Festung im Talkessel. In Genf liegt die Landkarte bereit: Teilung am 17. Breitengrad.', news: 'Frankreich verliert den Indochinakrieg. Vietnam wird geteilt.', opts: [{ n: 'Abzug und Teilung', hist: true, ai: 6, fx: 'peace VIN|@IDC release VIS|@IDC release LAO|@IDC release KHM|ws -8' }, { n: 'Amerika um Hilfe bitten', ai: 1, fx: 'rel USA 10|stab -10' }] },
-  { id: 'mao49', tag: 'PRC', from: '1948-09-01', to: '1952-01-01', when: 'war CHI|holds CHN.peking CHN.nanking', w: 6, title: 'Auf dem Tor des Himmlischen Friedens', text: 'Mao Zedong ruft die Volksrepublik aus. Chiang flieht mit Goldreserven und zwei Millionen Menschen nach Taiwan.', news: 'Die Volksrepublik China wird ausgerufen.', opts: [{ n: 'Das Festland ist unser', hist: true, ai: 6, fx: 'peace CHI|take CHN|capital CHN.peking|stab 12' }] },
+  { id: 'mao49', tag: 'PRC', from: '1948-09-01', to: '1952-01-01', when: 'war CHI|holds CHN.peking CHN.nanking', w: 6, title: 'Auf dem Tor des Himmlischen Friedens', text: 'Mao Zedong ruft die Volksrepublik aus. Chiang flieht mit Goldreserven und zwei Millionen Menschen nach Taiwan.', news: 'Die Volksrepublik China wird ausgerufen.', opts: [{ n: 'Das Festland ist unser', hist: true, ai: 6, fx: 'name Volksrepublik_China|peace CHI|take CHN|capital CHN.peking|stab 12' }] },
   { id: 'korea50', tag: 'NKO', from: '1950-06-25', w: 7, when: 'exists SKO|nowar SKO', title: 'Über den 38. Breitengrad', text: 'Kim Il-sung hat Stalins Erlaubnis. Seoul könnte in drei Tagen fallen.', news: 'Nordkorea überfällt den Süden.', opts: [{ n: 'Angreifen', hist: true, ai: 6, fx: 'war SKO Koreakrieg|event korea_us USA 2|tension 12|esk 8' }, { n: 'Friedliche Vereinigung anbieten', ai: 1, fx: 'rel SKO 20|diverge 8' }] },
   { id: 'korea_us', tag: 'USA', call: true, title: 'Polizeiaktion', text: 'Im Sicherheitsrat fehlt der sowjetische Vertreter. Der Weg für ein UN-Mandat ist frei.', news: 'Die USA greifen in Korea ein.', opts: [{ n: 'Südkorea verteidigen', hist: true, ai: 6, fx: 'war NKO|div inf 4 KOR.seoul|esk 5' }, { n: 'Korea aufgeben', ai: 1, fx: 'relall -8 demokratie|stab -4' }] },
 ];
@@ -379,24 +395,24 @@ FIN: FIN
 CZE: CZE SVK
 HUN: HUN
 YUG: SRB KOS MNE MKD BIH HRV SVN
-ITA: ITA LBY SOM
+ITA: ITA
 GRE: GRC
-ENG: ERI
+ENG: ERI SOM LBY
 ETH: ETH
 SYR: SYR
 LBN: LBN
-FRA: IDC
+FRA: LBY.fessan LBY.ghadames
 IDC: VNM LAO KHM
 VIN: VNM.hanoi VNM.haiphong VNM.tonkin-west VNM.vinh
-USA: PHL MNP FSM PLW MHL
 JAP: JPN
+USA: PHL MNP FSM PLW MHL JPN.okinawa
 CHI: CHN TWN
 PRC: CHN.yan-an CHN.datong CHN.jinan CHN.shijiazhuang CHN.jehol CHN.chahar CHN.harbin CHN.jiamusi CHN.qiqihar
 TIB: CHN.lhasa CHN.chamdo CHN.ngari
 NKO: PRK
 SKO: KOR
 INO: IDN.mitteljava IDN.ostjava IDN.padang IDN.medan IDN.palembang
-TUR: TUR.hatay`.replace('FRA: IDC\n', ''),
+TUR: TUR.hatay`,
   cores: `-GER: POL.danzig\nCHI: CHN TWN\n-RUS: RUS\nSOV: BLR UKR EST LVA LTU MDA RUS\n-POL: BLR UKR LTU\nPOL: POL\nMEX: MEX\n-SOV: EST LVA LTU\nSKO: PRK\nNKO: KOR`,
   latent: [...LATENT36.filter(t => !['FRG', 'GDR', 'LBN', 'VIN', 'INO', 'KOR'].includes(t)), 'EST', 'LAT', 'LIT', 'VIS', 'PHI', 'CYP', 'MTA', 'PAL', 'SDS', 'GIN', 'BGD'],
   c: on36(`USA dem|Präsidialrepublik|Harry S. Truman|st 82;ws 48;f 230/70/60;d inf:46 mar:5 pz:12 mot:14 gar:6;n BB:22 CA:70 DD:360 SS:200 CV:40;a 4500/4500;tr 2600;sp supermacht;nk 2;exp .5;law wirt:2 wehr:3 bildung:2;at mot 4 DEU.oberbayern,pz 3 DEU.rhein-main,inf 4 DEU.franken,inf 6 JPN.tokio,inf 3 JPN.osaka,inf 2 KOR.seoul;x Die halbe Weltproduktion und die einzige Atommacht. Baue die freie Welt auf, oder ziehe dich wieder zurück.
@@ -423,7 +439,7 @@ BEL dem|Parlamentarische Monarchie|Achille Van Acker|st 54;d inf:5
 NOR dem|Parlamentarische Monarchie|Einar Gerhardsen|st 72
 DEN dem|Parlamentarische Monarchie|Vilhelm Buhl|st 72
 CHI aut|Nationalregierung der Kuomintang|Chiang Kai-shek|st 34;ws 38;f 13/8/1;d inf:80 mot:2 kav:3 gar:8;n DD:14;a 300/160;sp dunkles-jahrzehnt ausgeblutet kriegsherren;exp .2;q .6;law wehr:2;x Den Krieg gewonnen, das Land verarmt. Im Norden warten Maos Armeen.
-PRC kom|Räteregierung|Mao Zedong|st 78;ws 88;f 6/6/0;d inf:78 kav:3;exp .6;q .8;law wehr:3;slots 2;sp verteidigungskrieg;x Bauernarmeen, Landreform und ein Ziel: ganz China.
+PRC kom|Räteregierung|Mao Zedong|name Kommunistische Basisgebiete;adj rotchinesisch;st 78;ws 88;f 6/6/0;d inf:78 kav:3;exp .6;q .8;law wehr:3;slots 2;sp verteidigungskrieg;x Bauernarmeen, Landreform und ein Ziel: ganz China.
 NKO kom|Sowjetische Zivilverwaltung|Kim Il-sung|st 54;ws 50;d inf:8 pz:1;over SOV:2;slots 1
 SKO aut|US-Militärregierung|Syngman Rhee|st 32;ws 26;d inf:4;over USA:1;slots 1
 VIN kom|Demokratische Republik|Hồ Chí Minh|name Demokratische Republik Vietnam;adj vietnamesisch;st 66;ws 92;d inf:16;exp .45;q .6;slots 1;sp verteidigungskrieg;x Unabhängigkeit ausgerufen, von niemandem anerkannt. Frankreich will zurück.

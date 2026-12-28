@@ -197,7 +197,7 @@ for d, s in records('ne_10m_ports'):
 # --- Ausgabe -----------------------------------------------------------------
 TER = ['ebene', 'wald', 'huegel', 'gebirge', 'wueste', 'dschungel', 'sumpf', 'tundra', 'stadt']
 SUMPF = {'BLR.brest-litowsk', 'UKR.rowno', 'SDS.malakal', 'BLR.gomel', 'USA.louisiana', 'IRQ.basra'}
-STADT = {'DEU.berlin-west', 'DEU.berlin-mitte', 'DEU.hamburg', 'DEU.ruhrgebiet', 'GBR.london', 'FRA.paris', 'AUT.wien', 'USA.new-york-city', 'CHN.shanghai', 'JPN.tokio', 'SGP.singapur', 'HKG.hongkong', 'TUR.konstantinopel', 'MAC.macau', 'MLT.malta', 'GIB.gibraltar', 'POL.danzig', 'IND.delhi'}
+STADT = {'DEU.bremen', 'DEU.berlin-west', 'DEU.berlin-mitte', 'DEU.hamburg', 'DEU.ruhrgebiet', 'GBR.london', 'FRA.paris', 'AUT.wien', 'USA.new-york-city', 'CHN.shanghai', 'JPN.tokio', 'SGP.singapur', 'HKG.hongkong', 'TUR.konstantinopel', 'MAC.macau', 'MLT.malta', 'GIB.gibraltar', 'POL.danzig', 'IND.delhi'}
 prov = []
 for i, p in enumerate(P):
     g = p['geom']; big = max(shapely.get_parts(g), key=lambda q: q.area)

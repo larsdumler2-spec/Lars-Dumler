@@ -3,12 +3,16 @@
 #   Name @Stadt|@lon,lat ...   Saatpunkte: Verwaltungseinheiten fallen an den nächsten Saatpunkt;
 #                              liegen mehrere in EINER Einheit, wird sie entlang der Saatpunkte geteilt.
 #   Name =Einheit,Einheit      feste Zuordnung ganzer Einheiten    %Region = alle Einheiten der Region
+#   Name [kurz]                abweichende Kennung (Spielstände und Szenarien verweisen darauf)
+#   "+ Name"                   nachträglich abgeteilte Provinz, wird hinten angehängt (siehe SPLIT in src/engine/world.ts)
 #   "adm"                      jede nicht genannte Einheit wird eine eigene Provinz
 == DEU
 Schleswig @9.44,54.70 @9.05,54.48 @9.56,54.51
 Holstein @10.13,54.20 @10.68,53.87 @9.51,53.93
 Hamburg =Hamburg
-Oldenburg-Bremen @8.21,53.14 @7.48,53.47 @7.7,52.75 =Bremen
+Oldenburg [oldenburg-bremen] @8.21,53.14 @8.05,52.82 @8.1,53.5
++ Bremen =Bremen
++ Osnabrück-Emden [osnabrueck] @7.48,53.47 @7.3,52.7 @8.05,52.28
 Hannover @9.73,52.37 @9.6,53.4 @10.4,53.25 @9.2,52.6
 Braunschweig @10.52,52.27 @9.93,51.53
 Rheinland @6.96,50.94 @6.08,50.78 @6.43,51.19
@@ -79,10 +83,12 @@ Kaschau =Košický
 Zips =Prešov
 == AUT
 Wien =Wien
-Niederösterreich =Niederösterreich,Burgenland
+Niederösterreich =Niederösterreich
++ Burgenland =Burgenland
 Oberösterreich =Oberösterreich
 Salzburg =Salzburg
-Tirol =Tirol,Vorarlberg
+Tirol =Tirol
++ Vorarlberg =Vorarlberg
 Kärnten =Kärnten
 Steiermark =Steiermark
 == CHE LIE
@@ -313,7 +319,8 @@ Mostar @17.81,43.34 @18.34,42.71
 Agram =Grad Zagreb,Zagrebacka,Krapinsko-Zagorska,Varaždinska,Medimurska,Karlovacka,Sisacko-Moslavacka,Koprivničko-Križevačka,Bjelovarsko-bilogorska
 Slawonien =Viroviticko-Podravska,Osjecko-Baranjska,Brodsko-Posavska,Vukovarsko-Srijemska
 Dalmatien =Splitsko-Dalmatinska,Dubrovacko-Neretvanska,Šibensko-Kninska,Zadarska
-Fiume =Primorsko-Goranska,Licko-Senjska
+Fiume @14.40,45.42 @14.46,45.34 @14.40,44.95 @14.47,44.53
++ Kroatisches Küstenland [kuestenland] @14.66,45.30 @14.62,45.05 @14.76,44.76 @14.85,45.35 =Licko-Senjska
 Istrien =Istarska
 == SVN
 Laibach @14.51,46.06 @14.36,46.24 @15.17,45.8 @14.7,45.65
@@ -466,7 +473,8 @@ Westgrönland @-51.7,64.2 @-52,70
 Ostgrönland @-38,66 @-25,72 @-68,77
 == GEO
 Tiflis @44.8,41.7 @42.7,42.25 @45.5,41.9
-Abchasien @41.0,43.0 @41.64,41.65 @41.9,42.5
+Abchasien @41.0,43.0 @41.9,42.5
++ Batum =Ajaria
 == ARM
 Eriwan @44.5,40.18
 == AZE
@@ -626,7 +634,8 @@ Kachin =Kachin
 Shan-Staaten =Shan,Kayah
 Tenasserim =Mon,Kayin,Tanintharyi
 == MYS
-Nordmalaya =Perlis,Kedah,Pulau Pinang,Perak,Kelantan,Terengganu
+Nordmalaya =Perlis,Kedah,Kelantan,Terengganu
++ Perak-Penang [perak] =Perak,Pulau Pinang
 Kuala Lumpur =Selangor,Kuala Lumpur,Putrajaya,Negeri Sembilan,Pahang
 Johor =Johor,Melaka
 Sarawak =Sarawak
@@ -983,9 +992,14 @@ Seychellen @55.5,-4.6
 Diego Garcia @72.4,-7.3
 == USA
 adm
-Neuengland =Maine,New Hampshire,Vermont
-Massachusetts =Massachusetts,Connecticut,Rhode Island
-Chesapeake =Maryland,Delaware,District of Columbia
+Maine [neuengland] =Maine
++ New Hampshire =New Hampshire
++ Vermont =Vermont
+Massachusetts =Massachusetts
++ Connecticut =Connecticut
++ Rhode Island =Rhode Island
+Maryland [chesapeake] =Maryland,District of Columbia
++ Delaware =Delaware
 Upstate New York @-76.1,43.05 @-78.8,42.9 @-74.2,44.0 @-73.9,42.7
 New York City @-73.95,40.75 @-72.8,40.9 @-73.8,41.2
 Nordkalifornien @-122.4,37.77 @-121.5,38.6 @-122.4,40.6 @-119.8,36.75
@@ -1006,7 +1020,9 @@ Südontario @-79.38,43.65 @-75.7,45.42 @-83.05,42.3 @-81.0,46.5
 Nordontario @-89.25,48.38 @-85,51 @-93,51 @-81.3,48.5
 Südquébec @-73.57,45.5 @-71.2,46.8 @-68.5,48.45 @-76,46.8 @-72,48.5
 Nordquébec @-77,53 @-66.4,50.2 @-68.4,58.1 @-74,56 @-76,59
-Seeprovinzen =New Brunswick,Nova Scotia,Prince Edward Island
+Neubraunschweig [seeprovinzen] =New Brunswick
++ Neuschottland =Nova Scotia
++ Prinz-Edward-Insel =Prince Edward Island
 Neufundland @-52.7,47.56 @-57.9,48.95 @-55.5,49.5
 Labrador @-60.3,53.3 @-61.7,56.5
 Yukon =Yukon
@@ -1128,8 +1144,11 @@ Falklandinseln @-58,-51.7
 == BRA
 adm
 Goiás =Goiás,Distrito Federal
-Nordosten =Rio Grande do Norte,Paraíba
-Pernambuco =Pernambuco,Alagoas,Sergipe
+Rio Grande do Norte [nordosten] =Rio Grande do Norte
++ Paraíba =Paraíba
+Pernambuco =Pernambuco
++ Alagoas =Alagoas
++ Sergipe =Sergipe
 Westamazonas @-66,-3.5 @-68,-6 @-67,0
 Manaus @-60,-3.1 @-60,-6 @-58,-3
 Nordpará @-48.5,-1.45 @-52,-1 @-54.7,-2.44 @-49.6,-3

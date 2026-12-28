@@ -1,7 +1,7 @@
 /** Erzeugt aus einer Szenariodefinition einen vollständigen Spielzustand. */
 import type { Country, DivType, GameState, Ideo, Province, Tag, WarShip } from './types';
 import { DIVS, IDEOS } from './types';
-import { W, setEra } from './world';
+import { SPLIT, W, setEra } from './world';
 import { RT, C, alive, reindex, touch, isMajor, nid } from './core';
 import { clamp, lerpTable, rnd, toDay } from './util';
 import { INDUSTRY, RESOURCES, YEARS, popRow, pcRow } from '../data/demography';
@@ -24,7 +24,13 @@ const FRONT = [1500, 2700, 4600, 5200, 8800, 18000, 38000];
 const MIL: [RegExp, number][] = [[/^(BRA|MEX|ARG|CHL|PER|BOL|COL|VEN|ECU|PRY|URY|GTM|HND|SLV|NIC|CRI|PAN|CUB|HTI|DOM)$/, .28], [/^(NPL|BTN|AFG|SAU|YEM|OMN|ETH|LBR)$/, .6], [/^(AUT|HUN|CHE|FIN|SWE|NOR|GRC|BGR|ROU|SRB|POL|CZE|TUR|ISR|BEL|NLD|ALB)$/, 1], [/^(IND|PAK|BGD|IDN|CHN|NGA|COD|TZA|KEN|PHL|VNM)$/, .1]];
 
 /** Zeilen "TAG: Ausdruck" → Provinz→Staat; spätere Zeilen überschreiben frühere. */
-export function parseOwners(x: string): (Tag | undefined)[] { const o: (Tag | undefined)[] = Array(W.P.length).fill(undefined); for (const l of x.split('\n')) { const m = l.trim(); if (!m || m[0] === '#') continue; const k = m.indexOf(':'); const tag = m.slice(0, k).trim(); for (const i of W.resolve(m.slice(k + 1))) o[i] = tag; } return o; }
+export function parseOwners(x: string): (Tag | undefined)[] { const o: (Tag | undefined)[] = Array(W.P.length).fill(undefined); for (const l of x.split('\n')) { const m = l.trim(); if (!m || m[0] === '#') continue; const k = m.indexOf(':'); const tag = m.slice(0, k).trim(); for (const i of W.resolve(m.slice(k + 1))) o[i] = tag; } for (const k in SPLIT) o[W.ix[k]] ??= o[W.ix[SPLIT[k]]]; return o; }
+/** Spielstände aus der Zeit vor der Teilung einzelner Provinzen ergänzen: Die neue Provinz erbt Zugehörigkeit und Bevölkerungsanteil ihres Ursprungs. */
+export function migrate(s: GameState): GameState {
+  const n0 = s.prov.length; if (n0 >= W.P.length) return s; const kids: Record<number, number[]> = {}; for (let i = n0; i < W.P.length; i++) (kids[W.ix[SPLIT[W.P[i].key]]] ??= []).push(i);
+  for (const k in kids) { const p = s.prov[+k], l = kids[k], tot = l.reduce((a, i) => a + W.P[i].w, W.P[+k].w); for (const i of l) { const f = W.P[i].w / tot; s.prov[i] = { ...structuredClone(p), pop: p.pop * f, civ: 0, mil: 0, dock: 0, synth: 0, mine: 0, uni: 0, fort: 0, hafen: W.P[i].port ? Math.max(1, p.hafen - 2) : 0, res: [0, 0, 0, 0, 0, p.res[5] * f], vp: Math.round(p.vp * f) }; } const f = W.P[+k].w / tot; p.pop *= f; p.res[5] *= f; p.vp = Math.ceil(p.vp * f); }
+  for (const k in s.divs) { const d = s.divs[k]; let a = d.p; if (d.path.some(q => { if (q < 0) { a = -q - 1; return false; } const ok = W.P[a].adj.includes(q); a = q; return !ok; })) { d.path = []; d.prog = 0; } } return s;
+}
 const lt = (row: number[], y: number) => lerpTable(YEARS, row, y);
 
 function parseRes(y: number): number[][] {

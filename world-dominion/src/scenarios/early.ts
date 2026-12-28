@@ -5,10 +5,10 @@ import { CORES19, GERMANS, cdefs } from './common';
 /** RUS steht zuletzt, damit die Szenarien weitere Gebiete anhängen können */
 const RUS19 = `POL: POL.warschau POL.masowien POL.bialystok POL.lodz POL.kalisch POL.kielce POL.lublin POL.tschenstochau
 FIN: FIN
-RUS: RUS UKR -UKR.lemberg -UKR.tarnopol -UKR.stanislau -UKR.karpatenukraine -UKR.czernowitz BLR EST LVA LTU -LTU.memelland MDA GEO ARM AZE KAZ`;
-const AUS19 = `AUS: AUT CZE HUN SVK SVN HRV ROU.klausenburg ROU.grosswardein ROU.szeklerland ROU.hermannstadt ROU.banat ROU.suedbukowina SRB.wojwodina UKR.lemberg UKR.tarnopol UKR.stanislau UKR.karpatenukraine UKR.czernowitz POL.krakau POL.przemysl POL.kattowitz ITA.suedtirol ITA.trentino ITA.triest ITA.friaul ITA.venetien`;
-const TUR19 = `TUR: TUR BIH MKD KOS ALB BGR GRC CYP SYR LBN ISR PSX JOR IRQ KWT SRB.nis SAU.hedschas SAU.asir SAU.tabuk
-ROM: ROU.bukarest ROU.ploiesti ROU.craiova ROU.dobrudscha ROU.galatz ROU.jassy
+RUS: RUS UKR -UKR.lemberg -UKR.tarnopol -UKR.stanislau -UKR.karpatenukraine -UKR.czernowitz BLR EST LVA LTU -LTU.memelland MDA GEO ARM AZE KAZ -RUS.koenigsberg`;
+const AUS19 = `AUS: AUT CZE HUN SVK SVN HRV ROU.klausenburg ROU.grosswardein ROU.szeklerland ROU.hermannstadt ROU.banat ROU.suedbukowina SRB.wojwodina UKR.lemberg UKR.tarnopol UKR.stanislau UKR.karpatenukraine UKR.czernowitz POL.krakau POL.przemysl ITA.suedtirol ITA.trentino ITA.triest ITA.friaul ITA.venetien`;
+const TUR19 = `TUR: TUR BIH MKD KOS ALB BGR GRC CYP SYR LBN ISR PSX JOR IRQ KWT SRB.nis ROU.dobrudscha GEO.batum SAU.hedschas SAU.asir SAU.tabuk
+ROM: ROU.bukarest ROU.ploiesti ROU.craiova ROU.galatz ROU.jassy
 SER: SRB.belgrad SRB.zentralserbien
 MTN: MNE
 EGY: EGY
@@ -31,6 +31,14 @@ CHL: CHL
 ARG: ARG
 URU: URY
 BRA: BRA`;
+/** Südamerika vor dem Salpeterkrieg (1879 bis 1884): Peru und Bolivien reichen weiter nach Süden, Bolivien ans Meer */
+const LAT00 = LAT19.replace('BOL: BOL', 'BOL: BOL BRA.acre').replace('BRA: BRA', 'BRA: BRA -BRA.acre');
+const LAT60 = LAT00.replace('PEU: PER', 'PEU: PER CHL.tarapaca').replace('BOL: BOL', 'BOL: BOL CHL.antofagasta').replace('CHL: CHL', 'CHL: CHL -CHL.tarapaca -CHL.antofagasta');
+const CORE60 = '\nPEU: CHL.tarapaca\nBOL: CHL.antofagasta BRA.acre\n-CHL: CHL.tarapaca CHL.antofagasta\n-BRA: BRA.acre';
+const SALPETER: EventDef[] = [
+  { id: 'salpeter79', tag: 'CHL', from: '1879-04-05', when: 'exists BOL PEU|@BOL owns CHL.antofagasta|nowar BOL PEU', title: 'Salpeterkrieg', text: 'Bolivien besteuert chilenische Salpeterfirmen in Antofagasta, Peru hat einen geheimen Beistandspakt geschlossen. Es geht um Dünger, Schießpulver und die trockenste Wüste der Erde.', news: 'Chile erklärt Bolivien und Peru den Krieg.', opts: [{ n: 'In Antofagasta landen', hist: true, ai: 6, fx: 'war BOL Salpeterkrieg|war PEU|mod Seeherrschaft_im_Pazifik 1500 angriff=.25,landung=.25,marine=.2' }, { n: 'Ein Schiedsgericht anrufen', ai: 1, fx: 'rel BOL 15|rel PEU 15|stab 2|diverge 4' }] },
+  { id: 'ancon83', tag: 'CHL', from: '1883-10-20', when: 'war PEU|ki PEU BOL', title: 'Vertrag von Ancón', text: 'Lima ist gefallen, in den Anden wird weitergekämpft. Der Friede soll die Salpeterprovinzen an Chile bringen und Bolivien vom Meer abschneiden.', news: 'Der Salpeterkrieg endet. Bolivien verliert den Zugang zum Meer.', opts: [{ n: 'Frieden mit Gebietsgewinn', hist: true, ai: 6, fx: 'peace PEU|peace BOL|take CHL.tarapaca CHL.antofagasta|stab 4' }, { n: 'Bolivien einen Hafen lassen', ai: 1, fx: 'peace PEU|peace BOL|take CHL.tarapaca|rel BOL 25|diverge 5' }] },
+];
 /** Nicht kolonisierte Großräume Afrikas; stark vereinfachte Sammelnamen */
 const AFR19 = `MAR: MAR
 ETH: ETH ERI
@@ -81,6 +89,7 @@ PNG: PNG IDN.west-neuguinea IDN.vogelkop
 HAW: USA.hawaii`;
 const PACC = `
 FJI,WSM,TON,SLB,KIR,PLW mon|Häuptlingstümer||tech -40;d gar:1;slots 1
+KIR mon|||name Gilbertinseln;adj gilbertesisch
 PNG mon|Unverbundene Gemeinschaften||name Neuguinea;tech -60;d gar:1;slots 1
 HAW mon|Königreich||tech -20;d gar:1;slots 1`;
 /** Länderzeilen ohne die genannten Staaten */
@@ -91,6 +100,10 @@ const NAMES = 'Kleinere Staaten und abhängige Gebiete tragen erzeugte Namen fü
 
 // ------------------------------------------------------------------ 1815
 const E15: EventDef[] = [
+  { id: 'florida19', tag: 'SPR', from: '1819-02-22', when: 'owns USA.florida|exists USA', title: 'Florida wird verkauft', text: 'Madrid kann die Halbinsel nicht mehr halten. Washington bietet an, Forderungen gegen Spanien zu übernehmen.', news: 'Spanien tritt Florida an die Vereinigten Staaten ab.', opts: [{ n: 'Abtreten', hist: true, ai: 6, fx: 'give USA USA.florida|rel USA 25|money 1' }, { n: 'Behalten', ai: 1, fx: 'rel USA -25|ws 5' }] },
+  { id: 'oregon46', tag: 'USA', from: '1846-06-15', when: '@ENG owns USA.oregon|nowar ENG', title: 'Der Oregon-Vertrag', text: 'Seit 1818 beanspruchen Briten und Amerikaner das Oregon-Gebiet gemeinsam. „Vierundfünfzig vierzig oder Krieg“, rufen die einen. Der 49. Breitengrad liegt näher.', news: 'Großbritannien und die USA teilen das Oregon-Gebiet am 49. Breitengrad.', opts: [{ n: 'Teilung am 49. Breitengrad', hist: true, ai: 6, fx: 'take USA.washington USA.oregon USA.idaho|rel ENG 15' }, { n: 'Alles fordern', ai: 1, fx: 'rel ENG -35|goal ENG|tension 4' }] },
+  { id: 'mexiko46', tag: 'USA', from: '1846-05-13', when: 'exists MEX|@MEX owns USA.nordkalifornien|nowar MEX', title: 'Krieg mit Mexiko', text: 'Der Präsident will Kalifornien und hat Truppen in umstrittenes Gebiet geschickt. Nun ist geschossen worden. Der Abgeordnete Lincoln fragt, auf wessen Boden eigentlich.', news: 'Die USA erklären Mexiko den Krieg.', opts: [{ n: 'Den Krieg erklären', hist: true, ai: 6, fx: 'war MEX Mexikanisch-Amerikanischer_Krieg|mod Feldzug_nach_Mexiko 700 angriff=.3,versorgung=.2' }, { n: 'Verhandeln', ai: 1, fx: 'rel MEX 15|stab 2|diverge 4' }] },
+  { id: 'guadalupe48', tag: 'USA', from: '1848-02-02', when: 'war MEX|ki MEX', title: 'Vertrag von Guadalupe Hidalgo', text: 'Mexiko-Stadt ist besetzt oder erschöpft. Der Norden des Landes soll den Besitzer wechseln, gegen fünfzehn Millionen Dollar.', news: 'Mexiko verliert seinen gesamten Norden an die USA.', opts: [{ n: 'Den Vertrag schließen', hist: true, ai: 6, fx: 'peace MEX|take USA.nordkalifornien USA.suedkalifornien USA.arizona USA.new-mexico USA.nevada USA.utah USA.westtexas USA.osttexas USA.colorado|rel MEX -30' }, { n: 'Alte Grenze anerkennen', ai: 1, fx: 'peace MEX|rel MEX 30|diverge 6' }] },
   { id: 'heilige_allianz', tag: 'RUS', from: '1815-09-26', title: 'Heilige Allianz', text: 'Zar Alexander schlägt den Monarchen von Österreich und Preußen einen Bund vor. Er soll Revolutionen im Keim ersticken.', news: 'Russland, Österreich und Preußen schließen die Heilige Allianz.', opts: [{ n: 'Den Bund schließen', hist: true, ai: 5, fx: 'faction Heilige_Allianz AUS PRE|stab 4|relall 6 monarchie' }, { n: 'Freie Hand behalten', ai: 1, fx: 'pp 60|rel AUS -10' }] },
   { id: 'wartburg', tag: 'PRE', from: '1817-10-18', title: 'Studenten auf der Wartburg', text: 'Studenten fordern Einheit und Verfassung. Einige verbrennen Bücher, die sie für undeutsch halten.', news: 'Auf der Wartburg fordern Studenten ein geeintes Deutschland.', opts: [{ n: 'Die Bewegung überwachen', hist: true, ai: 4, fx: 'stab 3|party demokratie 3' }, { n: 'Die versprochene Verfassung gewähren', ai: 1, fx: 'party demokratie 14|stab -6|relall 5 demokratie|diverge 6' }] },
   { id: 'sanmartin', tag: 'ARG', from: '1816-07-09', title: 'Unabhängigkeit am Río de la Plata', text: 'Der Kongress von Tucumán erklärt die Trennung von Spanien. San Martín sammelt ein Heer am Fuß der Anden.', news: 'Die Vereinigten Provinzen am Río de la Plata erklären ihre Unabhängigkeit.', opts: [{ n: 'Unabhängigkeit', hist: true, ai: 5, fx: 'ws 15|stab 6|div inf 2|rel SPR -40' }, { n: 'Ausgleich mit Madrid suchen', ai: 1, fx: 'rel SPR 30|stab -5' }] },
@@ -124,36 +137,38 @@ SWE: SWE
 NOR: NOR
 SPR: ESP CUB PRI PHL MEX USA.nordkalifornien USA.suedkalifornien USA.arizona USA.new-mexico USA.nevada USA.utah USA.westtexas USA.osttexas USA.colorado USA.florida COL PAN VEN ECU PER CHL GTM HND SLV NIC CRI DOM GNQ GUM MNP
 POR: PRT BRA AGO.luanda AGO.benguela AGO.cabinda MOZ.lourenco-marques MOZ.beira GNB CPV STP MAC IND.goa TLS
-ENG: GBR IRL GIB MLT GRC.ionische-inseln CAN USA.washington USA.oregon JAM BHS TTO BRB BLZ GUY BMU FLK SLE GHA.accra SEN.dakar GMB ZAF.westkap ZAF.ostkap ZAF.nordkap MUS SYC IOT LKA MDV AUS NZL
-RAJ: IND.kalkutta IND.bihar IND.jharkhand IND.orissa IND.assam IND.lucknow IND.agra IND.delhi IND.madras IND.andhra IND.bombay IND.kerala IND.maisur IND.andamanen BGD MYS.nordmalaya
+ENG: GBR IRL GIB MLT GRC.ionische-inseln CAN USA.washington USA.oregon USA.idaho JAM BHS TTO BRB BLZ GUY BMU FLK SLE GHA.accra SEN.dakar GMB ZAF.westkap ZAF.ostkap ZAF.nordkap MUS SYC IOT LKA MDV AUS NZL
+RAJ: IND.kalkutta IND.bihar IND.jharkhand IND.orissa IND.assam IND.lucknow IND.agra IND.delhi IND.madras IND.andhra IND.bombay IND.kerala IND.maisur IND.andamanen BGD
 MRA: IND.nagpur IND.zentralprovinzen IND.gujarat IND.hyderabad IND.jaipur IND.jodhpur
 PUN: PAK.lahore PAK.multan IND.ostpunjab
 AFG: AFG PAK.peschawar PAK.belutschistan PAK.mekran PAK.sind PAK.asad-kaschmir PAK.gilgit IND.kaschmir
 NEP: NPL IND.sikkim
 BHU: BTN
 BRM: MMR IND.manipur
-SIA: THA LAO KHM.battambang
+SIA: THA LAO KHM.battambang MYS.nordmalaya
 VIN: VNM KHM.phnom-penh
-MAL: MYS.kuala-lumpur MYS.johor MYS.sarawak MYS.nordborneo SGP
+MAL: MYS.perak MYS.kuala-lumpur MYS.johor MYS.sarawak MYS.nordborneo SGP
 BRN: BRN
 IRN: IRN ARM AZE.nachitschewan BHR
 NED: SAU.nadschd SAU.al-hasa QAT
 RAS: SAU.dschabal-schammar
 YEM: YEM
-QNG: CHN MNG TWN HKG RUS.amur RUS.chabarowsk RUS.nikolajewsk RUS.wladiwostok RUS.tannu-tuwa KAZ.alma-ata
+QNG: CHN MNG TWN HKG RUS.amur RUS.chabarowsk RUS.nikolajewsk RUS.wladiwostok RUS.nordsachalin RUS.tannu-tuwa KAZ.alma-ata
 KOR: KOR PRK
-JAP: JPN RUS.suedsachalin RUS.nordsachalin RUS.kurilen
+JAP: JPN RUS.suedsachalin RUS.kurilen
 KOK: UZB.taschkent UZB.fergana KGZ KAZ.tschimkent KAZ.ksyl-orda TJK.pamir
 BUC: UZB.samarkand UZB.buchara TJK.stalinabad
 CHV: UZB.karakalpakien TKM
-USA: USA.neuengland USA.massachusetts USA.chesapeake USA.upstate-new-york USA.new-york-city USA.ohio USA.pennsylvania USA.virginia USA.north-carolina USA.south-carolina USA.georgia USA.alabama USA.mississippi USA.louisiana USA.tennessee USA.kentucky USA.west-virginia USA.new-jersey USA.indiana USA.illinois USA.michigan USA.wisconsin USA.missouri USA.arkansas USA.iowa USA.minnesota USA.north-dakota USA.south-dakota USA.nebraska USA.kansas USA.oklahoma USA.montana USA.wyoming USA.idaho UMI
+USA: USA.neuengland USA.new-hampshire USA.vermont USA.massachusetts USA.connecticut USA.rhode-island USA.chesapeake USA.delaware USA.upstate-new-york USA.new-york-city USA.ohio USA.pennsylvania USA.virginia USA.north-carolina USA.south-carolina USA.georgia USA.alabama USA.mississippi USA.louisiana USA.tennessee USA.kentucky USA.west-virginia USA.new-jersey USA.indiana USA.illinois USA.michigan USA.wisconsin USA.missouri USA.arkansas USA.iowa USA.minnesota USA.north-dakota USA.south-dakota USA.nebraska USA.kansas USA.oklahoma USA.montana USA.wyoming USA.idaho UMI
 HAI: HTI
-ARG: ARG BOL URY
+ARG: ARG BOL URY CHL.antofagasta
+SPR: BRA.acre
 PAR: PRY
-${AFR19.replace('MLI: MLI BFA GIN.kankan MRT SEN GMB', 'MLI: MLI BFA GIN.kankan MRT').replace('UGA: UGA', 'UGA: UGA')}
+${AFR19.replace('MLI: MLI BFA GIN.kankan MRT SEN GMB', 'MLI: MLI BFA GIN.kankan MRT')}
+MDG: FRA.mayotte
 ${PAC19}
 ENG: SEN.dakar GMB`,
-  cores: CORES19 + '\n-IND: IND PAK BGD',
+  cores: CORES19 + '\n-IND: IND PAK BGD\nPEU: CHL.tarapaca BRA.acre\n-CHL: CHL.tarapaca CHL.antofagasta\n-BRA: BRA.acre',
   latent: ['GRE', 'BEL', 'MEX', 'COL', 'VEN', 'ECU', 'PEU', 'BOL', 'CHL', 'BRA', 'GUA', 'IRE', 'ITA', 'GER', 'BUL', 'HUN', 'CZE', 'UKR', 'URU', 'CUB', 'PHI', 'DOM', 'IND', 'LBY'].filter(t => t !== 'LBY'),
   c: cdefs(`${AFRC}${PACC}${DEUTSCH(';sp zollverein')}
 ENG dem|Parlamentarische Monarchie|Georg III.|st 66;ws 40;d inf:14 kav:3 gar:8;n BB:70 CA:90 DD:120;tr 240;slots 5;sp empire;x Herrin der Meere und erste Industrienation. Deine Flotte reicht überallhin, dein Heer ist klein. Irland und das Elend der Fabrikstädte bleiben ungelöst.
@@ -182,6 +197,9 @@ SER mon|Fürstentum|Miloš Obrenović|st 46;d inf:2;over TUR:1
 ROM mon|Donaufürstentümer||name Walachei und Moldau;st 46;d inf:1;over TUR:1
 MTN mon|Fürstbistum||d inf:1
 ALG,TUN,LBA mon|Regentschaft||d inf:3;n DD:5;over TUR:3;slots 1;tech -15
+ALG mon|||name Regentschaft Algier
+TUN mon|||name Regentschaft Tunis
+LBA mon|||name Regentschaft Tripolis
 QNG mon|Kaiserreich der Qing|Jiaqing|st 58;ws 25;d inf:36 kav:14 gar:10;n DD:12;slots 1;tech -30;sp boxer;x Das bevölkerungsreichste Land der Erde hält sich für die Mitte der Welt. Vor Kanton warten Europas Händler, mit Opium im Laderaum.
 JAP mon|Tokugawa-Shogunat|Tokugawa Ienari|st 70;ws 25;d inf:12;slots 1;tech -25;sp neutralitaet;x Seit zwei Jahrhunderten abgeschlossen. Wie lange noch?
 KOR mon|Königreich Joseon||tech -30;d inf:4;slots 1
@@ -209,6 +227,8 @@ HAI dem|Republik|Alexandre Pétion|d inf:2;slots 1`),
 
 // ------------------------------------------------------------------ 1860
 const E60: EventDef[] = [
+  { id: 'alaska67', tag: 'RUS', from: '1867-03-30', when: 'owns USA.alaska|exists USA|nowar USA', title: 'Alaska steht zum Verkauf', text: 'Die Pelze sind weniger geworden, und im Kriegsfall wäre die Kolonie nicht zu halten. Washington bietet 7,2 Millionen Dollar. Die Menschen, die dort leben, fragt niemand.', news: 'Russland verkauft Alaska an die Vereinigten Staaten.', opts: [{ n: 'Verkaufen', hist: true, ai: 6, fx: 'give USA USA.alaska USA.westalaska|money 3|rel USA 25' }, { n: 'Behalten', ai: 1, fx: 'rel USA -5|diverge 3' }] },
+  ...SALPETER,
   { id: 'savoyen60', tag: 'SAR', from: '1860-03-24', title: 'Der Preis der Hilfe', text: 'Napoleon III. verlangt für seine Waffenhilfe Savoyen und Nizza. Dafür duldet er den Anschluss Mittelitaliens.', news: 'Sardinien-Piemont tritt Savoyen und Nizza ab und gewinnt Mittelitalien.', opts: [{ n: 'Tauschen', hist: true, ai: 5, fx: '@FRA take FRA.savoyen FRA.nizza|annex TOS core|annex MOD core|take ITA.romagna|rel FRA 20|rel AUS -20' }, { n: 'Kein Fußbreit', ai: 1, fx: 'rel FRA -40|ws 10' }] },
   { id: 'garibaldi60', tag: 'SAR', from: '1860-05-11', when: 'exists SIC', title: 'Der Zug der Tausend', text: 'Garibaldi landet mit tausend Freiwilligen auf Sizilien. Offiziell weiß Turin von nichts.', news: 'Garibaldi erobert Sizilien. Das Königreich beider Sizilien bricht zusammen.', opts: [{ n: 'Garibaldi unterstützen', hist: true, ai: 5, fx: 'annex SIC core|take ITA.marken-umbrien|name Königreich_Italien|tension 5|ws 12|stab 5' }, { n: 'Ihn aufhalten', ai: 1, fx: 'rel SIC 20|stab -8|rel FRA 10' }] },
   { id: 'sezession', tag: 'USA', from: '1861-04-12', w: 10, title: 'Schüsse auf Fort Sumter', text: 'Nach der Wahl Abraham Lincolns haben elf Südstaaten die Union verlassen, um die Sklaverei zu erhalten. Nun schießen ihre Kanonen.', news: 'In den USA beginnt der Bürgerkrieg um Union und Sklaverei.', opts: [{ n: 'Die Union verteidigen', hist: true, ai: 6, fx: 'civilwar CSA USA.virginia USA.north-carolina USA.south-carolina USA.georgia USA.florida USA.alabama USA.mississippi USA.louisiana USA.arkansas USA.tennessee USA.osttexas USA.westtexas|leader Abraham_Lincoln|@CSA leader Jefferson_Davis|@CSA div inf 14|@CSA div kav 3|@CSA equip inf 12000|@CSA mod Verteidigung_der_Heimat 1400 abwehr=.45,zaeh=.25|mod Unerfahrene_Armee 640 angriff=-.3|div inf 14|law wehr 3|ws 30|tension 5' }, { n: 'Freikauf und schrittweise Abschaffung', ai: 1, fx: 'money -10|stab -12|party demokratie 5|diverge 15|relall 8' }] },
@@ -246,8 +266,8 @@ SWE: SWE
 NOR: NOR
 SPR: ESP CUB PRI PHL GNQ GUM MNP
 POR: PRT AGO.luanda AGO.benguela AGO.cabinda MOZ.lourenco-marques MOZ.beira GNB CPV STP MAC IND.goa TLS
-ENG: GBR IRL GIB MLT GRC.ionische-inseln JAM BHS TTO BRB BLZ GUY BMU FLK SLE GHA.accra GMB NGA.lagos MUS SYC IOT LKA MDV HKG SGP YEM.aden MYS.nordmalaya
-CAN: CAN
+ENG: GBR IRL GIB MLT GRC.ionische-inseln JAM BHS TTO BRB BLZ GUY BMU FLK SLE GHA.accra GMB NGA.lagos MUS SYC IOT LKA MDV HKG SGP YEM.aden CAN.neufundland CAN.labrador
+CAN: CAN -CAN.neufundland -CAN.labrador
 AST: AUS
 NZL: NZL
 SAF: ZAF.westkap ZAF.ostkap ZAF.nordkap ZAF.natal
@@ -256,9 +276,9 @@ NEP: NPL
 BHU: BTN
 AFG: AFG
 BRM: MMR.mandalay MMR.kachin MMR.shan-staaten
-SIA: THA LAO KHM
+SIA: THA LAO KHM MYS.nordmalaya
 VIN: VNM
-MAL: MYS.kuala-lumpur MYS.johor MYS.sarawak MYS.nordborneo
+MAL: MYS.perak MYS.kuala-lumpur MYS.johor MYS.sarawak MYS.nordborneo
 BRN: BRN
 IRN: IRN
 NED: SAU.nadschd SAU.al-hasa QAT BHR
@@ -273,7 +293,7 @@ BUC: UZB.samarkand UZB.buchara TJK.stalinabad
 CHV: UZB.karakalpakien TKM
 USA: USA -USA.alaska -USA.westalaska -USA.hawaii UMI
 MEX: MEX
-${LAT19}
+${LAT60}
 ${AFR19}
 FRA: SEN.dakar GAB
 ENG: GMB NGA.lagos
@@ -285,7 +305,7 @@ EGY: SDN.khartum SDN.nordsudan SDN.port-sudan SDN.kordofan
 SUD: SDN.darfur SDS
 ${PAC19}
 FRA: NCL PYF`,
-  cores: CORES19 + '\n-IND: IND PAK BGD',
+  cores: CORES19 + '\n-IND: IND PAK BGD' + CORE60,
   latent: ['ITA', 'GER', 'CSA', 'IRE', 'BUL', 'HUN', 'CZE', 'UKR', 'CUB', 'PHI', 'IND', 'LIT', 'LAT', 'EST'],
   c: cdefs(`${AFRC}${PACC}${DEUTSCH()}
 ENG dem|Parlamentarische Monarchie|Lord Palmerston|st 72;ws 30;d inf:14 kav:2 gar:8;n BB:50 CA:70 DD:90;tr 380;slots 5;sp empire;x Werkstatt der Welt und unbestrittene Seemacht. Dein Reich ist riesig, dein Heer klein.
@@ -316,6 +336,7 @@ SER mon|Fürstentum||st 54;d inf:3;over TUR:3
 MTN mon|Fürstentum||d inf:1
 EGY mon|Osmanisches Vizekönigreich|Said Pascha|st 50;d inf:5;n DD:4;over TUR:3;slots 1;x Am Suezkanal wird gegraben. Baumwolle bringt Geld, Schulden bringen Abhängigkeit.
 TUN,LBA mon|Regentschaft||d inf:2;over TUR:3;slots 1;tech -15
+LBA mon|Provinzverwaltung||name Tripolitanien;adj tripolitanisch
 CAN dem|Britisch-Nordamerika||name Britisch-Nordamerika;st 66;d inf:2;over ENG:2;slots 1
 AST dem|Britische Kolonien||name Australische Kolonien;st 68;d inf:1;over ENG:2;slots 1
 NZL dem|Britische Kolonie||st 50;d inf:1;over ENG:2;slots 1
@@ -332,6 +353,7 @@ BRM mon|Königreich Konbaung|Mindon|tech -20;d inf:4;slots 1
 IRN mon|Kadscharen-Monarchie|Naser ad-Din Schah|name Persien;adj persisch;tech -20;d inf:7 kav:3;slots 1
 AFG mon|Emirat|Dost Mohammed|tech -20;d inf:4 kav:3;slots 1
 MAL,NED,RAS,YEM,OMA,BRN,BHU mon|||tech -25;d inf:1;slots 1
+MAL mon|Sultanate||name Malaiische Sultanate;adj malaiisch
 NEP mon|Königreich||tech -15;d inf:3;slots 1
 KOK,BUC,CHV mon|Khanat||tech -30;d inf:1 kav:3;slots 1
 MEX dem|Republik|Benito Juárez|st 30;ws 40;d inf:6 kav:1;slots 2
@@ -345,11 +367,12 @@ ARG,CHL,PEU,BOL,PAR,URU,COL,VEN,ECU,GUA,HON,ELS,NIC,COS,HAI,DOM aut|Republik||sl
 
 // ------------------------------------------------------------------ 1871
 const E71: EventDef[] = [
+  ...SALPETER,
   { id: 'dreikaiser', tag: 'GER', from: '1873-10-22', title: 'Dreikaiserabkommen', text: 'Bismarck will Frankreich isolieren und Österreich und Russland zugleich an sich binden.', news: 'Deutschland, Österreich-Ungarn und Russland schließen das Dreikaiserabkommen.', opts: [{ n: 'Abkommen schließen', hist: true, ai: 5, fx: 'nap RUS 1500|nap AUS 3000|rel RUS 20|rel AUS 25' }, { n: 'Auf England setzen', ai: 1, fx: 'rel ENG 30|rel RUS -15|diverge 5' }] },
   { id: 'gruenderkrach', tag: 'GER', from: '1873-05-09', title: 'Gründerkrach', text: 'Auf den Rausch der Aktiengründungen folgt der Absturz. Banken schließen, Arbeiter werden entlassen.', news: 'Börsenkrach in Wien und Berlin: Eine lange Wirtschaftskrise beginnt.', opts: [{ n: 'Schutzzölle vorbereiten', hist: true, ai: 4, fx: 'unspirit gruenderjahre|law handel 2|stab -4' }, { n: 'Staatliche Eisenbahnaufträge', ai: 1, fx: 'money -4|civ 2|stab 2' }] },
   { id: 'balkan75', tag: 'TUR', from: '1875-07-09', title: 'Aufstand auf dem Balkan', text: 'In der Herzegowina, dann in Bulgarien erheben sich christliche Bauern. Die Niederschlagung ist grausam, Europa empört.', news: 'Bosnien und Bulgarien erheben sich gegen die osmanische Herrschaft.', opts: [{ n: 'Aufstände niederschlagen', hist: true, ai: 5, fx: 'stab -8|relall -10|ws 8' }, { n: 'Verfassung und Gleichheit', ai: 1, fx: 'party demokratie 12|stab -4|relall 8|diverge 6' }] },
   { id: 'russtuerk', tag: 'RUS', from: '1877-04-24', w: 6, when: 'exists TUR|nowar TUR', title: 'Krieg für die Slawen?', text: 'Die Öffentlichkeit fordert Hilfe für die Balkanvölker. Der Weg nach Konstantinopel scheint offen.', news: 'Russland erklärt dem Osmanischen Reich den Krieg.', opts: [{ n: 'Krieg erklären', hist: true, ai: 5, fx: 'war TUR Russisch-Osmanischer_Krieg|@ROM war TUR|@SER war TUR|@MTN war TUR|tension 8' }, { n: 'Konferenz in Konstantinopel', ai: 1, fx: 'rel TUR 10|rel ENG 10|stab -4' }] },
-  { id: 'berlin78', tag: 'GER', from: '1878-06-13', w: 6, title: 'Berliner Kongress', text: 'Der „ehrliche Makler“ lädt nach Berlin. Rumänien, Serbien und Montenegro werden unabhängig, Bulgarien entsteht, Österreich besetzt Bosnien.', news: 'Der Berliner Kongress ordnet den Balkan neu.', opts: [{ n: 'Den Frieden vermitteln', hist: true, ai: 6, fx: '@RUS peace TUR|@TUR release BUL 2|@AUS take BIH|@RUS take TUR.kars|@ENG take CYP|free ROM|free SER|tension -8|rel RUS -15|rel AUS 20|pp 60' }, { n: 'Sich heraushalten', ai: 1, fx: 'rel RUS 15|tension 5' }] },
+  { id: 'berlin78', tag: 'GER', from: '1878-06-13', w: 6, title: 'Berliner Kongress', text: 'Der „ehrliche Makler“ lädt nach Berlin. Rumänien, Serbien und Montenegro werden unabhängig, Bulgarien entsteht, Österreich besetzt Bosnien.', news: 'Der Berliner Kongress ordnet den Balkan neu.', opts: [{ n: 'Den Frieden vermitteln', hist: true, ai: 6, fx: '@RUS peace TUR|@TUR release BUL 2|@AUS take BIH|@RUS take TUR.kars GEO.batum UKR.budschak|@ROM take ROU.dobrudscha|@ENG take CYP|free ROM|free SER|tension -8|rel RUS -15|rel AUS 20|pp 60' }, { n: 'Sich heraushalten', ai: 1, fx: 'rel RUS 15|tension 5' }] },
   { id: 'zweibund', tag: 'GER', from: '1879-10-07', title: 'Zweibund', text: 'Der Bruch mit Russland rückt näher. In Wien ist man zu einem festen Bündnis bereit.', news: 'Deutschland und Österreich-Ungarn schließen den Zweibund.', opts: [{ n: 'Bündnis mit Wien', hist: true, ai: 6, fx: 'faction Zweibund AUS|rel RUS -20' }, { n: 'Rückversicherung mit Petersburg', ai: 1, fx: 'faction Bund_der_Kaiser RUS|rel AUS -30|diverge 8' }] },
   { id: 'aegypten82', tag: 'ENG', from: '1882-07-11', w: 4, when: 'exists EGY', title: 'Bomben auf Alexandria', text: 'Oberst Urabi fordert „Ägypten den Ägyptern“. London fürchtet um Suezkanal und Kredite.', news: 'Großbritannien besetzt Ägypten.', opts: [{ n: 'Ägypten besetzen', hist: true, ai: 5, fx: 'puppet EGY 1|rel FRA -20|rel TUR -30' }, { n: 'Mit Urabi verhandeln', ai: 1, fx: 'rel EGY 30|diverge 5' }] },
   { id: 'dreibund', tag: 'ITA', from: '1882-05-20', title: 'Dreibund', text: 'Frankreich hat Italien in Tunis ausgestochen. Nun bietet Berlin ein Bündnis an, ausgerechnet an der Seite Österreichs.', news: 'Italien tritt dem Dreibund bei.', opts: [{ n: 'Beitreten', hist: true, ai: 5, fx: 'join GER|rel FRA -25' }, { n: 'Neutral bleiben', ai: 1, fx: 'rel FRA 15' }] },
@@ -359,9 +382,9 @@ export const S1871: ScenarioDef = {
   id: '1871', year: 1871, start: '1871-06-01', end: '1899-12-31', title: '1871', sub: 'Das Zeitalter Bismarcks', status: 'grund', tension: 10,
   text: 'Das Deutsche Reich ist gegründet, Frankreich gedemütigt, Rom Hauptstadt Italiens. Bismarck spinnt ein Netz von Bündnissen, um den Frieden zu sichern. Zugleich beginnt der Wettlauf um Kolonien, der Millionen Menschen ihre Freiheit kosten wird.',
   points: ['Bündnissystem Bismarcks', 'Balkankrise und Berliner Kongress', 'Meiji-Japan und die Aufteilung Afrikas'],
-  owners: `GER: DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen DNK.nordschleswig
+  owners: `GER: DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen POL.kattowitz RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen DNK.nordschleswig
 ${AUS19} -ITA.venetien -ITA.friaul
-${RUS19} UZB.taschkent UZB.samarkand KGZ -RUS.tannu-tuwa -RUS.suedsachalin -RUS.kurilen
+${RUS19.replace('POL: ', 'RUS: ')} UZB.taschkent UZB.samarkand KGZ -RUS.tannu-tuwa -RUS.suedsachalin -RUS.kurilen
 RUS: RUS.krim RUS.suedsachalin
 ${TUR19}
 RUS: MDA
@@ -378,8 +401,8 @@ SWE: SWE
 NOR: NOR
 SPR: ESP CUB PRI PHL GNQ GUM MNP PLW FSM
 POR: PRT AGO.luanda AGO.benguela AGO.cabinda MOZ.lourenco-marques MOZ.beira GNB CPV STP MAC IND.goa TLS
-ENG: GBR IRL GIB MLT JAM BHS TTO BRB BLZ GUY BMU FLK SLE GHA.accra GMB NGA.lagos MUS SYC IOT LKA MDV HKG SGP YEM.aden MYS.nordmalaya BHR LSO
-CAN: CAN
+ENG: GBR IRL GIB MLT JAM BHS TTO BRB BLZ GUY BMU FLK SLE GHA.accra GMB NGA.lagos MUS SYC IOT LKA MDV HKG SGP YEM.aden BHR LSO CAN.neufundland CAN.labrador
+CAN: CAN -CAN.neufundland -CAN.labrador
 AST: AUS
 NZL: NZL
 SAF: ZAF.westkap ZAF.ostkap ZAF.nordkap ZAF.natal
@@ -388,9 +411,9 @@ NEP: NPL
 BHU: BTN
 AFG: AFG
 BRM: MMR.mandalay MMR.kachin MMR.shan-staaten
-SIA: THA LAO KHM.battambang
+SIA: THA LAO KHM.battambang MYS.nordmalaya
 VIN: VNM.hanoi VNM.haiphong VNM.tonkin-west VNM.vinh VNM.hue VNM.qui-nhon VNM.hochland
-MAL: MYS.kuala-lumpur MYS.johor MYS.sarawak MYS.nordborneo
+MAL: MYS.perak MYS.kuala-lumpur MYS.johor MYS.sarawak MYS.nordborneo
 BRN: BRN
 IRN: IRN
 NED: SAU.nadschd QAT
@@ -405,7 +428,7 @@ BUC: UZB.buchara TJK.stalinabad
 CHV: UZB.karakalpakien TKM
 USA: USA -USA.hawaii UMI
 MEX: MEX
-${LAT19}
+${LAT60}
 ${AFR19}
 FRA: SEN GAB
 ENG: GMB NGA.lagos LSO
@@ -417,8 +440,8 @@ ${PAC19}
 FRA: NCL PYF
 SPR: PLW FSM
 HOL: IDN.vogelkop`,
-  cores: CORES19 + '\n-IND: IND PAK BGD\nGER: DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen',
-  latent: ['BUL', 'BOS', 'IRE', 'HUN', 'CZE', 'UKR', 'CUB', 'PHI', 'IND', 'LIT', 'LAT', 'EST'],
+  cores: CORES19 + CORE60 + '\n-IND: IND PAK BGD\nGER: DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen POL.kattowitz RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen',
+  latent: ['POL', 'BUL', 'BOS', 'IRE', 'HUN', 'CZE', 'UKR', 'CUB', 'PHI', 'IND', 'LIT', 'LAT', 'EST'],
   c: cdefs(`${ohne(AFRC, 'SUD LES')}${ohne(PACC, 'PLW')}
 GER mon|Kaiserreich|Wilhelm I., Kanzler Bismarck|st 74;ws 40;d inf:36 kav:9 gar:2;n BB:4 CA:4 DD:8;slots 5;sp gruenderjahre;x Das neue Reich ist die stärkste Landmacht des Kontinents. Sichere den Frieden wie Bismarck, oder greife nach Weltgeltung.
 FRA dem|Dritte Republik|Adolphe Thiers|st 36;ws 45;d inf:30 kav:7 gar:6;n BB:20 CA:26 DD:30;tr 160;slots 4;sp siegesopfer;x Krieg verloren, Kaiser gestürzt, die Pariser Kommune in Blut erstickt. Die junge Republik muss sich finden, und denkt an Elsass-Lothringen.
@@ -440,13 +463,13 @@ SWE mon|Königreich|Karl XV.|st 68;d inf:6;n CA:3 DD:8;slots 2
 NOR dem|Königreich in Personalunion||st 70;d inf:2;over SWE:3
 SUI dem|Bundesrepublik||st 76;sp milizheer neutralitaet;d inf:6;slots 3
 GRE dem|Konstitutionelle Monarchie|Georg I.|st 50;d inf:3;n DD:4;slots 1
-POL mon|Weichselland||name Weichselland;st 28;d gar:1;over RUS:0
 FIN mon|Großfürstentum||name Großfürstentum Finnland;d inf:1;over RUS:2
 ROM mon|Fürstentum|Karl I.|st 58;d inf:4;over TUR:3;slots 1
 SER mon|Fürstentum|Milan I.|st 54;d inf:3;over TUR:3;slots 1
 MTN mon|Fürstentum||d inf:1
 EGY mon|Osmanisches Vizekönigreich|Ismail Pascha|st 48;d inf:6;n DD:5;over TUR:3;slots 2
 TUN,LBA mon|Regentschaft||d inf:2;over TUR:3;slots 1;tech -15
+LBA mon|Provinzverwaltung||name Tripolitanien;adj tripolitanisch
 CAN dem|Dominion|John A. Macdonald|st 70;d inf:2;over ENG:3;slots 1
 AST dem|Britische Kolonien||name Australische Kolonien;st 70;d inf:1;over ENG:2;slots 1
 NZL dem|Britische Kolonie||st 58;d inf:1;over ENG:2;slots 1
@@ -460,6 +483,7 @@ BRM mon|Königreich Konbaung|Mindon|tech -20;d inf:4;slots 1
 IRN mon|Kadscharen-Monarchie|Naser ad-Din Schah|name Persien;adj persisch;tech -20;d inf:7 kav:3;slots 1
 AFG mon|Emirat|Schir Ali|tech -20;d inf:4 kav:3;slots 1
 MAL,NED,RAS,YEM,OMA,BRN,BHU mon|||tech -25;d inf:1;slots 1
+MAL mon|Sultanate||name Malaiische Sultanate;adj malaiisch
 NEP mon|Königreich||tech -15;d inf:3;slots 1
 BUC,CHV,KOK mon|Khanat||tech -30;d inf:1 kav:2;over RUS:1;slots 1
 MEX dem|Republik|Benito Juárez|st 46;d inf:5 kav:1;slots 2
@@ -482,11 +506,13 @@ LIB: LBR
 ETH: ETH
 MAR: MAR -MAR.westsahara
 MAN14:`.replace('\nMAN14:', '');
-const PACK = `ENG: FJI SLB TON KIR PNG.papua PNG.bougainville
-GER: PNG.kaiser-wilhelms-land PNG.bismarck-archipel MHL NRU FSM PLW MNP WSM
+const PACK = `ENG: FJI SLB TON KIR PNG.papua
+GER: PNG.kaiser-wilhelms-land PNG.bismarck-archipel PNG.bougainville MHL NRU FSM PLW MNP WSM
 FRA: VUT
 HOL: IDN`;
 const E00: EventDef[] = [
+  { id: 'acre03', tag: 'BRA', from: '1903-11-17', when: '@BOL owns BRA.acre|nowar BOL', title: 'Vertrag von Petrópolis', text: 'Kautschukzapfer aus Brasilien haben im bolivianischen Acre eine eigene Republik ausgerufen. Rio bietet Geld und eine Eisenbahn.', news: 'Bolivien tritt das Acre-Gebiet an Brasilien ab.', opts: [{ n: 'Acre kaufen', hist: true, ai: 6, fx: 'take BRA.acre|money -1|rel BOL 5' }, { n: 'Die alte Grenze achten', ai: 1, fx: 'rel BOL 25|diverge 2' }] },
+  { id: 'malaya09', tag: 'ENG', from: '1909-03-10', when: '@SIA owns MYS.nordmalaya|nowar SIA', title: 'Vertrag von Bangkok', text: 'Siam tritt Kedah, Kelantan, Terengganu und Perlis ab. Dafür verzichtet London auf Sonderrechte und leiht Geld für eine Bahn.', news: 'Vier malaiische Sultanate kommen unter britische Herrschaft.', opts: [{ n: 'Unterzeichnen', hist: true, ai: 6, fx: 'take MYS.nordmalaya|rel SIA 10' }, { n: 'Siam in Ruhe lassen', ai: 1, fx: 'rel SIA 25|diverge 2' }] },
   { id: 'boxer00', tag: 'QNG', from: '1900-06-21', w: 6, title: 'Belagerung der Gesandtschaften', text: 'Die Boxer, ein Geheimbund gegen Fremde und Christen, belagern das Pekinger Gesandtschaftsviertel. Der Hof schwankt, auf wessen Seite er sich stellt.', news: 'In Peking werden die Gesandtschaften belagert. Acht Mächte schicken Truppen, die plündern und morden.', opts: [{ n: 'Den Mächten den Krieg erklären', hist: true, ai: 5, fx: 'stab -15|money -8|relall -15|mod Boxerprotokoll 3650 steuern=-.1,einfluss=-.15' }, { n: 'Die Boxer entwaffnen', ai: 1, fx: 'stab -10|relall 12|diverge 6' }] },
   { id: 'buren02', tag: 'ENG', from: '1902-05-31', when: 'war ORJ|ki ORJ', title: 'Frieden von Vereeniging', text: 'Konzentrationslager für Frauen und Kinder haben Zehntausende das Leben gekostet, darunter viele Schwarze. Die Buren geben auf.', news: 'Der Burenkrieg endet mit der Eingliederung der Republiken.', opts: [{ n: 'Republiken eingliedern', hist: true, ai: 6, fx: 'kapitulation ORJ|relall -5' }, { n: 'Unabhängigkeit anerkennen', ai: 1, fx: 'peace ORJ|relall 6|diverge 6' }] },
   { id: 'anglojap', tag: 'ENG', from: '1902-01-30', title: 'Bündnis mit Japan', text: 'Zum ersten Mal seit Langem denkt London an ein Bündnis. Ziel ist es, Russland in Ostasien einzudämmen.', news: 'Großbritannien und Japan verbünden sich.', opts: [{ n: 'Unterzeichnen', hist: true, ai: 5, fx: 'unspirit splendid|guar JAP|rel JAP 40|rel RUS -20' }, { n: 'Glänzend isoliert bleiben', ai: 1, fx: 'pp 50' }] },
@@ -503,13 +529,13 @@ export const S1900: ScenarioDef = {
   id: '1900', year: 1900, start: '1900-06-01', end: '1918-12-31', title: '1900', sub: 'Hochmut der Imperien', status: 'grund', tension: 16,
   text: 'Weltausstellung in Paris, Burenkrieg am Kap, Boxeraufstand in Peking. Eine Handvoll Mächte beherrscht den größten Teil der Erde. Neue Großmächte wie Deutschland, Japan und die USA drängen nach vorn, und die Bündnisse beginnen sich zu verhärten.',
   points: ['Kolonialreiche auf dem Höhepunkt', 'Burenkrieg und Boxeraufstand', 'Russisch-Japanischer Krieg und Entente'],
-  owners: `GER: DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen DNK.nordschleswig CHN.qingdao
+  owners: `GER: DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen POL.kattowitz RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen DNK.nordschleswig CHN.qingdao
 ${AUS19} BIH -ITA.venetien -ITA.friaul
 RUS: RUS UKR -UKR.lemberg -UKR.tarnopol -UKR.stanislau -UKR.karpatenukraine -UKR.czernowitz BLR EST LVA LTU -LTU.memelland MDA GEO ARM AZE KAZ KGZ TKM TJK.pamir UZB.taschkent UZB.samarkand UZB.fergana TUR.kars CHN.kwantung -RUS.koenigsberg -RUS.kurilen -RUS.tannu-tuwa POL.warschau POL.masowien POL.bialystok POL.lodz POL.kalisch POL.kielce POL.lublin POL.tschenstochau
 FIN: FIN
 BUC: UZB.buchara TJK.stalinabad
 CHV: UZB.karakalpakien
-TUR: TUR -TUR.kars MKD KOS ALB SYR LBN ISR PSX JOR IRQ GRC.epirus GRC.westmakedonien GRC.thessaloniki GRC.westthrakien GRC.kreta GRC.aegaeische-inseln GRC.dodekanes SAU.hedschas SAU.asir SAU.tabuk SAU.al-hasa YEM.sanaa LBY
+TUR: TUR -TUR.kars MKD KOS ALB SYR LBN ISR PSX JOR IRQ GRC.epirus GRC.westmakedonien GRC.thessaloniki GRC.westthrakien GRC.kreta GRC.aegaeische-inseln GRC.dodekanes SAU.hedschas SAU.asir SAU.tabuk SAU.al-hasa QAT YEM.sanaa LBY
 ROM: ROU.bukarest ROU.ploiesti ROU.craiova ROU.dobrudscha ROU.galatz ROU.jassy
 BUL: BGR -BGR.pirin
 TUR: BGR.pirin
@@ -527,8 +553,8 @@ SWE: SWE
 NOR: NOR
 SPR: ESP
 POR: PRT MAC IND.goa TLS
-ENG: GBR IRL GIB MLT CYP JAM BHS TTO BRB BLZ GUY BMU FLK IOT LKA MDV HKG SGP YEM.aden YEM.hadramaut MYS BRN BHR QAT ARE KWT
-CAN: CAN
+ENG: GBR IRL GIB MLT CYP JAM BHS TTO BRB BLZ GUY BMU FLK IOT LKA MDV HKG SGP YEM.aden YEM.hadramaut MYS -MYS.nordmalaya BRN BHR ARE KWT CAN.neufundland CAN.labrador
+CAN: CAN -CAN.neufundland -CAN.labrador
 AST: AUS
 NZL: NZL
 SAF: ZAF.westkap ZAF.ostkap ZAF.nordkap ZAF.natal
@@ -536,7 +562,7 @@ RAJ: IND -IND.goa PAK BGD MMR
 NEP: NPL
 BHU: BTN
 AFG: AFG
-SIA: THA KHM.battambang
+SIA: THA KHM.battambang MYS.nordmalaya
 IDC: VNM LAO KHM.phnom-penh
 IRN: IRN
 OMA: OMN
@@ -547,12 +573,12 @@ JAP: JPN TWN RUS.kurilen
 USA: USA PRI GUM UMI PHL
 CUB: CUB
 MEX: MEX
-${LAT19}
+${LAT00}
 ${AF14}
 EGY: EGY
 ORJ: ZAF.oranje-freistaat ZAF.johannesburg ZAF.nordtransvaal ZAF.osttransvaal
 ${PACK}`,
-  cores: CORES19 + '\n-IND: IND PAK BGD\nGER: DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen',
+  cores: CORES19 + '\nBOL: BRA.acre\n-BRA: BRA.acre\n-IND: IND PAK BGD\nGER: DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen POL.kattowitz RUS.koenigsberg LTU.memelland FRA.elsass FRA.lothringen',
   latent: ['POL', 'BOS', 'ALB', 'IRE', 'HUN', 'CZE', 'UKR', 'PHI', 'IND', 'LIT', 'LAT', 'EST', 'PAN', 'GEO', 'ARM', 'AZB', 'MGL', 'TIB', 'SYR', 'IRQ', 'HEJ'],
   c: cdefs(`
 GER mon|Kaiserreich|Wilhelm II.|st 70;ws 38;d inf:46 kav:11 gar:3;n BB:18 CA:20 DD:40;tr 180;slots 5;sp gruenderjahre;x Wirtschaftswunder und Weltmachtträume. Der Kaiser baut eine Flotte und verärgert London. Muss es zum großen Krieg kommen?

@@ -7,7 +7,7 @@ import type { Tag } from '../engine/types';
 export interface CReg { tag: Tag; name: string; adj: string; color: string; cap: string; flag: string; core: string }
 const T = `
 GER|Deutsches Reich|deutsch|#6a7472|DEU.berlin-mitte|h k w r|DEU POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein RUS.koenigsberg
-PRE|Preußen|preußisch|#5d7487|DEU.berlin-mitte|h k*1 w*4 k*1+a k|DEU.brandenburg DEU.niederlausitz DEU.berlin-west DEU.berlin-mitte DEU.vorpommern DEU.magdeburg DEU.halle DEU.rheinland DEU.ruhrgebiet DEU.westfalen DEU.koblenz-trier DEU.saargebiet POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig RUS.koenigsberg
+PRE|Preußen|preußisch|#5d7487|DEU.berlin-mitte|h k*1 w*4 k*1+a k|DEU.brandenburg DEU.niederlausitz DEU.berlin-west DEU.berlin-mitte DEU.vorpommern DEU.magdeburg DEU.halle DEU.rheinland DEU.ruhrgebiet DEU.westfalen DEU.koblenz-trier DEU.saargebiet POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.kattowitz LTU.memelland RUS.koenigsberg
 BAY|Bayern|bayerisch|#7fa3c0|DEU.oberbayern|h w l|DEU.oberbayern DEU.bayerisch-schwaben DEU.franken DEU.unterfranken DEU.ostbayern DEU.pfalz
 SAC|Sachsen|sächsisch|#7c9a72|DEU.dresden|h w g|DEU.dresden DEU.leipzig
 WUE|Württemberg|württembergisch|#a07c5d|DEU.wuerttemberg|h k r|DEU.wuerttemberg DEU.oberschwaben
@@ -16,7 +16,7 @@ BAD|Baden|badisch|#c08f4e|DEU.nordbaden|h y r y|DEU.nordbaden DEU.suedbaden
 HES|Hessische Staaten|hessisch|#a66f62|DEU.rhein-main|h r w r|DEU.kurhessen DEU.rhein-main
 MEK|Mecklenburg|mecklenburgisch|#8c93b0|DEU.mecklenburg|h b w r|DEU.mecklenburg
 THU|Thüringische Staaten|thüringisch|#94a08a|DEU.thueringen|h w r|DEU.thueringen
-OLB|Oldenburg und Hansestädte|hanseatisch|#a78396|DEU.oldenburg-bremen|h w r w|DEU.oldenburg-bremen DEU.hamburg
+OLB|Oldenburg und Hansestädte|hanseatisch|#a78396|DEU.oldenburg-bremen|h w r w|DEU.oldenburg-bremen DEU.bremen DEU.hamburg
 FRG|Bundesrepublik Deutschland|deutsch|#74807c|DEU.koblenz-trier|h k r y|DEU
 GDR|Deutsche Demokratische Republik|ostdeutsch|#a86a58|DEU.berlin-mitte|h k r y+a y|DEU.brandenburg DEU.niederlausitz DEU.berlin-mitte DEU.mecklenburg DEU.vorpommern DEU.magdeburg DEU.halle DEU.leipzig DEU.dresden DEU.thueringen
 AUS|Kaisertum Österreich|österreichisch|#c9b98a|AUT.wien|h k y+a k|AUT CZE HRV SVN HUN SVK ITA.trentino ITA.suedtirol ITA.triest

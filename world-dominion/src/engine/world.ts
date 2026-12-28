@@ -36,6 +36,9 @@ function regionOf(iso: string, lon: number, lat: number, key: string): number {
   return RMAP[iso] ?? 26;
 }
 
+/** Nachträglich abgeteilte Provinzen und ihre Ursprungsprovinz. Ältere Spielstände und eigene Szenarien kennen nur den Ursprung. */
+export const SPLIT: Record<string, string> = { 'DEU.bremen': 'DEU.oldenburg-bremen', 'DEU.osnabrueck': 'DEU.oldenburg-bremen', 'AUT.burgenland': 'AUT.niederoesterreich', 'AUT.vorarlberg': 'AUT.tirol', 'HRV.kuestenland': 'HRV.fiume', 'GEO.batum': 'GEO.abchasien', 'MYS.perak': 'MYS.nordmalaya', 'USA.new-hampshire': 'USA.neuengland', 'USA.vermont': 'USA.neuengland', 'USA.connecticut': 'USA.massachusetts', 'USA.rhode-island': 'USA.massachusetts', 'USA.delaware': 'USA.chesapeake', 'CAN.neuschottland': 'CAN.seeprovinzen', 'CAN.prinz-edward-insel': 'CAN.seeprovinzen', 'BRA.paraiba': 'BRA.nordosten', 'BRA.alagoas': 'BRA.pernambuco', 'BRA.sergipe': 'BRA.pernambuco' };
+
 export class World {
   P: PStatic[]; ix: Record<string, number> = {}; iso: Record<string, number[]> = {};
   regP: number[][] = REGIONS.map(() => []); regC: [number, number][] = [];

@@ -3,10 +3,11 @@ import type { EventDef, ScenarioDef } from './types';
 import { MODERN, cdefs } from './common';
 
 const NAMES = 'Staatsoberhäupter kleinerer Länder tragen erzeugte, nicht historische Namen.';
-const LATE_CORES = 'MEX: MEX\n-RUS: RUS.koenigsberg\nRUS: RUS\n-QNG: CHN\n-POL: LTU BLR UKR\n-GER: POL RUS\nPOL: POL\n-CHI: MNG';
+const LATE_CORES = 'MEX: MEX\n-RUS: RUS.koenigsberg\nRUS: RUS\n-RUS: RUS.krim\nUKR: UKR RUS.krim\n-QNG: CHN\n-POL: LTU BLR UKR\n-GER: POL RUS\nPOL: POL\n-CHI: MNG';
 
 // ------------------------------------------------------------------ 1962
 const E62: EventDef[] = [
+  { id: 'okinawa72', tag: 'USA', from: '1972-05-15', when: 'owns JPN.okinawa|exists JAP|nowar JAP', title: 'Okinawa kehrt heim', text: 'Seit 1945 verwalten die Vereinigten Staaten die Ryukyu-Inseln. Die Stützpunkte sollen bleiben, die Verwaltung geht an Tokio.', news: 'Okinawa gehört wieder zu Japan.', opts: [{ n: 'Zurückgeben', hist: true, ai: 6, fx: 'give JAP JPN.okinawa|rel JAP 25' }, { n: 'Verwaltung behalten', ai: 1, fx: 'rel JAP -30|relall -3' }] },
   { id: 'kubakrise', tag: 'USA', from: '1962-10-16', w: 12, title: 'Dreizehn Tage', text: 'Luftbilder zeigen sowjetische Raketen auf Kuba, 150 Kilometer vor Florida. Die Generäle fordern Luftangriffe. Niemand im Raum weiß, dass auf der Insel bereits einsatzbereite Atomsprengköpfe liegen.', news: 'Kennedy verkündet: Auf Kuba stehen sowjetische Atomraketen.', opts: [{ n: 'Seeblockade, genannt „Quarantäne“', hist: true, ai: 6, fx: 'esk 25|tension 12|event kuba_sov SOV 8|embargo CUB' }, { n: 'Luftschlag und Invasion', ai: 0, fx: 'esk 60|war CUB Kubakrieg|tension 30|diverge 25' }, { n: 'Stiller Tausch: Kuba gegen Türkei', ai: 1, fx: 'esk -10|rel SOV 15|rel TUR -20|stab -5|diverge 8' }] },
   { id: 'kuba_sov', tag: 'SOV', call: true, w: 10, title: 'Zwei Briefe aus Moskau', text: 'Ein U-Boot-Offizier hat die Zustimmung zum Abschuss eines Atomtorpedos verweigert. Über Kuba ist eine U-2 abgeschossen worden. Chruschtschow und Kennedy sehen beide in den Abgrund.', news: 'Moskau zieht seine Raketen aus Kuba ab. Die Welt atmet auf.', opts: [{ n: 'Raketen abziehen, Zusagen einfordern', hist: true, ai: 8, fx: 'esk -25|tension -12|rel USA 10|@USA guar CUB|stab -3' }, { n: 'Die Blockade durchbrechen', ai: 0, fx: 'esk 45|tension 20|diverge 25' }] },
   { id: 'elysee', tag: 'FRA', from: '1963-01-22', title: 'Élysée-Vertrag', text: 'Zwei alte Männer, die drei Kriege erlebt haben, umarmen sich.', news: 'Frankreich und die Bundesrepublik schließen einen Freundschaftsvertrag.', opts: [{ n: 'Unterzeichnen', hist: true, ai: 6, fx: 'rel FRG 40|stab 3' }, { n: 'Lieber mit London', ai: 1, fx: 'rel ENG 25|rel FRG -10' }] },
@@ -44,7 +45,7 @@ POR: PRT AGO MOZ GNB CPV STP MAC TLS
 SPR: ESP GNQ MAR.westsahara
 HOL: NLD CUW SUR
 AST: AUS PNG NRU
-USA: USA PRI GUM UMI MNP FSM PLW MHL
+USA: USA PRI GUM UMI MNP FSM PLW MHL JPN.okinawa
 SAF: ZAF NAM
 SUD: SDN SDS`.replace('YES: YEM.aden YEM.hadramaut\n', ''),
   cores: LATE_CORES + '\nSOV: RUS UKR BLR GEO ARM AZE KAZ UZB TKM KGZ TJK MDA\nJOR: JOR PSX.westjordanland\nSKO: PRK\nNKO: KOR\nVIS: VNM', ctrl: '',
@@ -78,7 +79,7 @@ NKO kom|Volksrepublik|Kim Il-sung|st 70;ws 60;f 5/5/0;d inf:22 pz:2;a 180/60;slo
 VIN kom|Demokratische Republik|Hồ Chí Minh|st 70;ws 88;f 3/2/0;d inf:22;a 30/5;slots 2;exp .4
 VIS aut|Präsidialdiktatur|Ngô Đình Diệm|st 26;ws 30;f 2/1/0;d inf:12 mot:1;a 40/20;slots 1
 LAO,KHM mon|Königreich||st 40;d inf:2
-SIA aut|Militärregierung|Sarit Thanarat|d inf:7;slots 2
+SIA aut|Militärregierung|Sarit Thanarat|name Thailand;adj thailändisch;d inf:7;slots 2
 BRM aut|Militärregierung|Ne Win|d inf:7
 MAL dem|Konstitutionelle Monarchie|Tunku Abdul Rahman|name Malaya;st 60;d inf:3;slots 2
 INO aut|Gelenkte Demokratie|Sukarno|st 44;ws 48;d inf:20 mar:1;n CA:1 DD:22 SS:12;a 90/40;slots 2
@@ -118,7 +119,9 @@ NIC,ELS,PAR,DOM aut|Diktatur||st 46;slots 1
 HAI aut|Diktatur|François Duvalier|st 40;slots 1
 SEN,CIV,MDG,CMR,GAB,COG,CAF,TCD,NER,BFA,BEN,TGO,MWT,UGA,SOM,SLE,LIB,SUD,RWA,BDI aut|Präsidialrepublik||st 42;slots 1
 GIN,MLI aut|Volksrepublik||st 44;slots 1
-LUX,ISL,CYP,JAM,TTO,WSM dem|||st 72;slots 1`),
+LUX,ISL,CYP,JAM,TTO,WSM dem|||st 72;slots 1
+BEN aut|||name Dahomey;adj dahomeisch
+BFA aut|||name Obervolta;adj obervoltaisch`),
   factions: [{ n: 'NATO', m: ['USA', 'ENG', 'FRA', 'FRG', 'ITA', 'CAN', 'BEL', 'HOL', 'LUX', 'DEN', 'NOR', 'ISL', 'POR', 'GRE', 'TUR'], color: '#3f6fa3' }, { n: 'Warschauer Pakt', m: ['SOV', 'GDR', 'POL', 'CZE', 'HUN', 'ROM', 'BUL'], color: '#8d3b34' }], wars: [],
   pacts: [['garantie', 'SOV', 'CUB'], ['garantie', 'USA', 'JAP'], ['garantie', 'USA', 'SKO'], ['garantie', 'USA', 'CHI'], ['garantie', 'USA', 'VIS'], ['garantie', 'USA', 'PHI'], ['garantie', 'USA', 'AST'], ['garantie', 'USA', 'NZL'], ['garantie', 'USA', 'IRN'], ['garantie', 'USA', 'SIA'], ['garantie', 'SOV', 'NKO'], ['garantie', 'PRC', 'NKO'], ['garantie', 'SOV', 'PRC'], ['garantie', 'ENG', 'MAL'], ['garantie', 'USA', 'ISR'], ['nap', 'SOV', 'FIN', 9000], ['embargo', 'USA', 'CUB'], ['embargo', 'USA', 'PRC']],
   rel: [['USA', 'SOV', -65], ['USA', 'CUB', -90], ['USA', 'PRC', -75], ['USA', 'ENG', 75], ['USA', 'FRG', 65], ['USA', 'FRA', 45], ['USA', 'JAP', 60], ['SOV', 'CUB', 70], ['SOV', 'PRC', -25], ['SOV', 'FRG', -55], ['FRG', 'GDR', -70], ['FRG', 'FRA', 35], ['PRC', 'CHI', -95], ['PRC', 'IND', -65], ['IND', 'PAK', -60], ['IND', 'SOV', 40], ['ISR', 'EGY', -85], ['ISR', 'SYR', -85], ['ISR', 'JOR', -60], ['SKO', 'NKO', -95], ['VIS', 'VIN', -90], ['GRE', 'TUR', -20], ['EGY', 'SOV', 40], ['EGY', 'SAU', -45], ['SOV', 'YUG', 15], ['INO', 'MAL', -40]],
@@ -223,7 +226,10 @@ CHL dem|Präsidialrepublik|Patricio Aylwin|st 66;slots 2
 CAN dem|Parlamentarische Monarchie|Brian Mulroney|st 70;f 44/5/3;d mot:3;n DD:22 SS:3;a 160/40;slots 5
 AST dem|Parlamentarische Monarchie|Bob Hawke|st 78;f 30/4/2;d inf:3 mot:1;slots 4
 NZL dem|Parlamentarische Monarchie|Jim Bolger|st 82;slots 2
-MGL dem|Republik im Übergang||st 44;d inf:2`),
+MGL dem|Republik im Übergang||st 44;d inf:2
+LKA dem|Präsidialrepublik|Ranasinghe Premadasa|name Sri Lanka;adj sri-lankisch;st 24;d inf:3
+ZIM aut|Präsidialrepublik|Robert Mugabe|name Simbabwe;adj simbabwisch;st 40;d inf:2
+SWZ mon|||name Swasiland`),
   factions: [{ n: 'NATO', m: ['USA', 'ENG', 'FRA', 'FRG', 'ITA', 'CAN', 'SPR', 'BEL', 'HOL', 'LUX', 'DEN', 'NOR', 'ISL', 'POR', 'GRE', 'TUR'], color: '#3f6fa3' }], wars: [{ n: 'Überfall auf Kuwait', att: ['IRQ'], def: ['KUW'] }],
   pacts: [['garantie', 'USA', 'SAU'], ['garantie', 'USA', 'JAP'], ['garantie', 'USA', 'SKO'], ['garantie', 'USA', 'ISR'], ['garantie', 'USA', 'CHI'], ['garantie', 'USA', 'AST'], ['garantie', 'USA', 'PHI'], ['garantie', 'PRC', 'NKO'], ['garantie', 'SOV', 'CUB'], ['embargo', 'USA', 'CUB'], ['embargo', 'USA', 'IRQ']],
   rel: [['USA', 'SOV', 20], ['USA', 'IRQ', -80], ['USA', 'ENG', 75], ['USA', 'FRG', 70], ['FRG', 'SOV', 45], ['FRG', 'FRA', 70], ['FRG', 'POL', 35], ['PRC', 'USA', 5], ['PRC', 'CHI', -45], ['IND', 'PAK', -60], ['ISR', 'SYR', -80], ['ISR', 'IRQ', -90], ['ISR', 'EGY', 20], ['IRN', 'IRQ', -70], ['IRN', 'USA', -80], ['SKO', 'NKO', -80], ['CUB', 'USA', -80], ['GRE', 'TUR', -40], ['SAU', 'IRQ', -80]],
@@ -245,7 +251,7 @@ export const S2027: ScenarioDef = {
   fict: 'Dieses Szenario ist eine frei erfundene Simulation und keine Vorhersage. Alle Staats- und Regierungschefs tragen erfundene Namen, alle Ereignisse sind Fiktion. Truppen- und Wirtschaftszahlen sind Spielwerte.',
   text: 'Eine erfundene nahe Zukunft: Mehrere Machtzentren ringen um Einfluss, Lieferketten und Rohstoffe. Künstliche Intelligenz verändert die Arbeit, das Klima die Landkarte der Ernten. Wohin die Reise geht, entscheidest du.',
   points: ['Ausdrücklich fiktiv, ohne reale Personen', 'Multipolare Welt mit Atomwaffen und Lieferketten', 'Technik, Klima und Demografie als Spielfelder'],
-  owners: MODERN + '\nMAR: MAR\nRUS: RUS.krim UKR.luhansk UKR.stalino', cores: LATE_CORES + '\nUKR: UKR RUS.krim\n-RUS: RUS.krim\nSKO: PRK\nNKO: KOR\nPRC: TWN\nPAL: PSX',
+  owners: MODERN + '\nMAR: MAR', ctrl: 'RUS: RUS.krim UKR.luhansk UKR.stalino', cores: LATE_CORES + '\nSKO: PRK\nNKO: KOR\nPRC: TWN\nPAL: PSX',
   latent: 'TIB KUR'.split(' ').filter(t => t !== 'KUR'),
   c: cdefs(`USA dem|Präsidialrepublik||st 52;ws 22;f 200/50/20;d inf:4 mar:3 pz:9 mot:13;n CA:14 DD:78 SS:66 CV:11;a 2300/1300;tr 420;nk 300;sp supermacht digital;slots 7;x Noch immer die stärkste Militärmacht, im Inneren tief gespalten.
 PRC kom|Volksrepublik||st 66;ws 32;f 330/90/60;d inf:30 mot:28 pz:16 mar:4;n CA:10 DD:110 SS:64 CV:3;a 2200/900;tr 620;nk 90;sp digital alterung;slots 7;law wehr:2 recht:2 handel:1 bildung:2;x Werkbank und Labor der Welt. Die Bevölkerung altert, der Ehrgeiz wächst.
@@ -271,6 +277,8 @@ CHI dem|Präsidialrepublik||name Republik China (Taiwan);adj taiwanisch;cap TWN.
 IND dem|Parlamentarische Republik||st 58;ws 34;f 120/30/10;d inf:30 pz:6 mot:4 geb:5;n DD:36 SS:18 CV:2;a 560/220;nk 34;sp digital;slots 6;x Bevölkerungsreichstes Land der Erde, umworben von allen Blöcken.
 PAK aut|Parlamentarische Republik||st 32;ws 42;d inf:18 pz:4;a 300/90;nk 34;slots 3
 BGD,LKA,NEP,BHU,MDV dem|||st 42;slots 2
+LKA dem|||name Sri Lanka;adj sri-lankisch
+ZIM aut|||name Simbabwe;adj simbabwisch
 INO dem|Präsidialrepublik||st 60;f 56/8/6;d inf:14 mot:1;slots 4
 VIN kom|Sozialistische Republik||name Vietnam;st 68;d inf:20 pz:2;slots 3
 SIA dem|Konstitutionelle Monarchie||name Thailand;adj thailändisch;d inf:8 pz:1;slots 3

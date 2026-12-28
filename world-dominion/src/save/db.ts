@@ -1,6 +1,7 @@
 /** Spielstände in IndexedDB. Ohne IndexedDB (z. B. gesperrter Speicher) wird im Arbeitsspeicher gesichert und der Export als Datei angeboten. */
 import type { GameState } from '../engine/types';
 import { VERSION } from '../data/rules';
+import { migrate } from '../engine/create';
 import { offerFile } from './file';
 export interface SaveMeta { id: string; name: string; time: number; auto: boolean; scenario: string; player: string; country: string; flag: string; day: number; provs: number; size: number }
 interface Row extends SaveMeta { data: string }
@@ -22,7 +23,7 @@ export function parseSave(text: string): GameState {
   let s: GameState; try { s = JSON.parse(text); } catch { throw new Error('Die Datei ist kein gültiger Spielstand.'); }
   if (!s || typeof s !== 'object' || !Array.isArray(s.prov) || !s.countries || !s.player || typeof s.day !== 'number') throw new Error('Die Datei ist kein Spielstand von World Dominion.');
   if (s.v !== VERSION) throw new Error(`Der Spielstand stammt aus Version ${s.v}. Diese Ausgabe liest Version ${VERSION}.`);
-  if (!s.countries[s.player]) throw new Error('Der Spielstand ist beschädigt: Das gespielte Land fehlt.'); return s;
+  if (!s.countries[s.player]) throw new Error('Der Spielstand ist beschädigt: Das gespielte Land fehlt.'); return migrate(s);
 }
 export const exportSave = (s: GameState, name: string) => offerFile(name, 'wdsave', s);
 export const fileText = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(new Error('Datei konnte nicht gelesen werden.')); r.readAsText(f); });

@@ -201,16 +201,16 @@ PLW: PLW
 MHL: MHL
 NRU: NRU`;
 export const GERMANS = `
-PRE: DEU.brandenburg DEU.niederlausitz DEU.berlin-west DEU.berlin-mitte DEU.vorpommern DEU.magdeburg DEU.halle DEU.rheinland DEU.ruhrgebiet DEU.westfalen DEU.koblenz-trier DEU.saargebiet POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen RUS.koenigsberg LTU.memelland
+PRE: DEU.brandenburg DEU.niederlausitz DEU.berlin-west DEU.berlin-mitte DEU.vorpommern DEU.magdeburg DEU.halle DEU.rheinland DEU.ruhrgebiet DEU.westfalen DEU.koblenz-trier DEU.saargebiet POL.stettin POL.hinterpommern POL.neumark POL.breslau POL.oppeln POL.allenstein POL.danzig POL.pomerellen POL.bromberg POL.posen POL.kattowitz RUS.koenigsberg LTU.memelland
 BAY: DEU.oberbayern DEU.bayerisch-schwaben DEU.franken DEU.unterfranken DEU.ostbayern DEU.pfalz
 SAC: DEU.dresden DEU.leipzig
 WUE: DEU.wuerttemberg DEU.oberschwaben
-HAN: DEU.hannover DEU.braunschweig
+HAN: DEU.hannover DEU.osnabrueck DEU.braunschweig
 BAD: DEU.nordbaden DEU.suedbaden
 HES: DEU.kurhessen DEU.rhein-main
 MEK: DEU.mecklenburg
 THU: DEU.thueringen
-OLB: DEU.oldenburg-bremen DEU.hamburg`;
+OLB: DEU.oldenburg-bremen DEU.bremen DEU.hamburg`;
 /** Nationale Kerngebiete, die nicht zum jeweiligen Anspruch der Epoche passen */
 export const CORES19 = `MEX: MEX
 -FRG: DEU

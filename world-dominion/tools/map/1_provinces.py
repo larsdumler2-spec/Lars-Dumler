@@ -14,8 +14,9 @@ for ln in open(os.path.join(os.path.dirname(__file__), 'provinces.txt'), encodin
     if ln.startswith('== '): cur = dict(isos=ln[3:].split(), adm=False, provs=[], skip=[]); blocks.append(cur); continue
     if ln.startswith('-- '): cur['skip'] += ln[3:].split(','); continue
     if ln.strip() == 'adm': cur['adm'] = True; continue
-    m = re.match(r'^([^@=%]+)', ln); name = m.group(1).strip(); rest = ln[m.end():]
-    p = dict(name=name, seeds=[], units=[], regions=[])
+    m = re.match(r'^(\+ )?([^@=%]+)', ln); name = m.group(2).strip(); rest = ln[m.end():]
+    k = re.search(r'\[(.+)\]', name); name = re.sub(r'\s*\[.+\]', '', name)
+    p = dict(name=name, slug=k.group(1) if k else slug(name), late=bool(m.group(1)), seeds=[], units=[], regions=[])
     for tok in re.findall(r'([@=%])([^@=%]+)', rest):
         v = tok[1].strip()
         if tok[0] == '@': p['seeds'].append(v)
@@ -87,9 +88,9 @@ def process(b):
     prov_g = {}
     keys = []
     for p in b['provs']:
-        key = f"{b['isos'][0]}.{slug(p['name'])}"; p['key'] = key; keys.append(key); prov_g[key] = []
+        key = f"{b['isos'][0]}.{p['slug']}"; p['key'] = key; keys.append(key); prov_g[key] = []
         assert key not in out, key
-        out[key] = dict(key=key, iso=b['isos'][0], name=p['name'])
+        out[key] = dict(key=key, iso=b['isos'][0], name=p['name'], late=p['late'])
         sd = []
         for v in p['seeds']:
             if re.match(r'^-?[\d.]+,-?[\d.]+$', v): sd.append(tuple(map(float, v.split(','))))
@@ -154,7 +155,8 @@ for o, p in res: out.update(o); problems += p
 used = {i for b in blocks for i in b['isos']}
 print('nicht verwendete ISO:', sorted(set(adm) - used))
 order = {b['isos'][0]: i for i, b in enumerate(blocks)}
-out = dict(sorted(out.items(), key=lambda kv: order[kv[1]['iso']]))
+# Nachträglich abgeteilte Provinzen stehen ganz hinten, damit die Nummern in alten Spielständen gültig bleiben
+out = dict(sorted(out.items(), key=lambda kv: (kv[1].pop('late', False), order[kv[1]['iso']])))
 print(len(out), 'Provinzen;', len(problems), 'Probleme'); print('\n'.join(problems))
 def proj(g, key):
     p = shapely.transform(g, lambda a: np.array([project(x, y) for x, y in a]).round(1))

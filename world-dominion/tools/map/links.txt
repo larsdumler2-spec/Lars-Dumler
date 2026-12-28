@@ -20,3 +20,4 @@ BHR.bahrain SAU.al-hasa
 RUS.nordsachalin RUS.nikolajewsk
 GIB.gibraltar ESP.sevilla
 JOR.maan SAU.tabuk
+CAN.prinz-edward-insel CAN.seeprovinzen
