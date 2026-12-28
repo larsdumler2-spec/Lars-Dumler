@@ -1,0 +1,8 @@
+# Seezonen-Verbindung über Kanal/Meerenge, kontrolliert durch Provinz
+Levantisches Meer|Rotes Meer|EGY.sueskanal|Sueskanal
+Westliche Karibik|Panama-See|PAN.panama|Panamakanal
+Ägäis|Marmarameer|TUR.ostthrakien|Dardanellen
+Marmarameer|Westliches Schwarzes Meer|TUR.konstantinopel|Bosporus
+Südliche Nordsee|Westliche Ostsee|DEU.holstein|Kiel-Kanal
+Skagerrak und Kattegat|Westliche Ostsee|DNK.seeland|Dänische Meerengen
+Straße von Gibraltar|Alborán-Meer|GIB.gibraltar|Straße von Gibraltar

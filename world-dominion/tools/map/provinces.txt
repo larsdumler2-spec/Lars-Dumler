@@ -1,0 +1,1182 @@
+# Provinzdefinition von "World Dominion – History Rewritten"
+# Aufbau:  "== ISO [ISO2 ...]"  eröffnet einen Block (moderner Staat, nur als Datenquelle).
+#   Name @Stadt|@lon,lat ...   Saatpunkte: Verwaltungseinheiten fallen an den nächsten Saatpunkt;
+#                              liegen mehrere in EINER Einheit, wird sie entlang der Saatpunkte geteilt.
+#   Name =Einheit,Einheit      feste Zuordnung ganzer Einheiten    %Region = alle Einheiten der Region
+#   "adm"                      jede nicht genannte Einheit wird eine eigene Provinz
+== DEU
+Schleswig @9.44,54.70 @9.05,54.48 @9.56,54.51
+Holstein @10.13,54.20 @10.68,53.87 @9.51,53.93
+Hamburg =Hamburg
+Oldenburg-Bremen @8.21,53.14 @7.48,53.47 @7.7,52.75 =Bremen
+Hannover @9.73,52.37 @9.6,53.4 @10.4,53.25 @9.2,52.6
+Braunschweig @10.52,52.27 @9.93,51.53
+Rheinland @6.96,50.94 @6.08,50.78 @6.43,51.19
+Ruhrgebiet @7.01,51.45 @7.47,51.51 @6.76,51.43
+Westfalen @7.63,51.96 @8.53,52.02 @8.75,51.72 @8.02,51.2
+Kurhessen @9.48,51.32 @9.68,50.55 @8.9,51.1
+Rhein-Main @8.68,50.11 @8.65,49.87 @8.24,50.3 @8.67,50.58
+Koblenz-Trier @7.59,50.36 @6.64,49.75 @7.3,50.0
+Pfalz @7.77,49.44 @8.3,49.6 @8.2,49.95
+Saargebiet =Saarland
+Nordbaden @8.40,49.01 @8.6,49.42 @9.3,49.5
+Südbaden @7.85,47.99 @8.2,48.5 @8.9,47.8
+Württemberg @9.18,48.78 @9.6,49.1 @9.05,48.52 @8.6,48.3
+Oberschwaben @9.99,48.40 @9.6,47.85
+Oberbayern @11.58,48.14 @12.3,47.85 @11.2,47.6 @11.43,48.76
+Bayerisch-Schwaben @10.89,48.37 @10.32,47.73 @10.5,48.75
+Franken @11.08,49.45 @11.58,49.94 @10.89,49.9
+Unterfranken @9.93,49.79 @9.15,49.97 @10.23,50.1
+Ostbayern @12.1,49.02 @13.4,48.65 @12.16,49.68
+Thüringen =Thüringen
+Leipzig @12.37,51.34 @12.9,50.75 @12.3,50.55
+Dresden @13.74,51.05 @14.4,51.18
+Magdeburg @11.63,52.13 @11.6,52.7
+Halle @11.97,51.48 @11.3,51.5
+Brandenburg @13.06,52.4 @13.8,52.85 @12.4,52.9 @14.2,52.4
+Niederlausitz @14.33,51.76 @13.5,51.7
+Berlin-West @13.28,52.52 @13.33,52.45 @13.25,52.58
+Berlin-Mitte @13.45,52.53 @13.55,52.45 @13.52,52.58
+Mecklenburg @11.41,53.63 @12.14,54.09 @12.9,53.45
+Vorpommern @13.09,54.31 @13.38,54.09 @13.8,53.8
+== POL
+Stettin @14.55,53.43 @15.0,53.3 @15.3,53.75
+Hinterpommern @16.18,54.19 @16.7,53.71 @17.03,54.46 @17.75,54.54 @17.49,54.17
+Danzig @18.65,54.35 @19.12,54.22
+Pomerellen @18.5,54.56 @17.98,54.12 @18.53,53.97 @17.56,53.70
+Allenstein @20.48,53.78 @19.4,54.16 @22.3,53.83 @19.04,54.03 @18.93,53.73
+Bromberg =Kuyavian-Pomeranian
+Posen @16.93,52.41 @16.6,51.85 @17.6,52.53
+Kalisch @18.09,51.76 @18.26,52.22
+Neumark =Lubusz
+Breslau =Lower Silesian
+Oppeln @18.67,50.29 @18.90,50.36 @18.22,50.09 =Opole
+Kattowitz @19.02,50.25 @18.55,50.10 @18.95,49.98
+Tschenstochau @19.12,50.80 @19.15,50.36 @19.4,50.5
+Krakau @19.04,49.80 =Lesser Poland
+Przemysl =Subcarpathian
+Lublin =Lublin
+Kielce =Świętokrzyskie
+Lodz =Łódź
+Warschau @21.01,52.23 @21.15,51.40 @22.29,52.17
+Masowien @19.70,52.55 @21.57,53.08 @20.4,52.88
+Bialystok =Podlachian
+== CZE
+Prag =Prague,Středočeský
+Karlsbad =Karlovarský
+Aussig =Ústecký
+Reichenberg =Liberecký
+Pilsen =Plzeňský
+Budweis =Jihočeský
+Königgrätz =Královéhradecký,Pardubický
+Brünn =Jihomoravský,Vysočina
+Olmütz =Olomoucký,Zlínský
+Ostrau =Moravskoslezský
+== SVK
+Pressburg =Bratislavský,Trnavský,Nitriansky
+Neusohl =Trenciansky,Žilinský,Banskobystrický
+Kaschau =Košický
+Zips =Prešov
+== AUT
+Wien =Wien
+Niederösterreich =Niederösterreich,Burgenland
+Oberösterreich =Oberösterreich
+Salzburg =Salzburg
+Tirol =Tirol,Vorarlberg
+Kärnten =Kärnten
+Steiermark =Steiermark
+== CHE LIE
+Zürich @Zürich @9.38,47.42
+Bern @Bern @7.59,47.56 @8.3,47.05
+Romandie @6.63,46.52 @7.36,46.23 @6.93,46.99
+Graubünden @9.53,46.85 @8.95,46.19
+== BEL
+Flandern =West Flanders,East Flanders
+Brabant =Brussels,Flemish Brabant,Walloon Brabant,Antwerp,Limburg
+Wallonien =Hainaut,Namur
+Lüttich =Liege,Luxembourg
+== LUX
+Luxemburg @6.13,49.61
+== NLD
+Holland =Noord-Holland,Zuid-Holland,Utrecht,Flevoland,Zeeland
+Groningen =Groningen,Friesland,Drenthe
+Gelderland =Gelderland,Overijssel
+Nordbrabant =Noord-Brabant,Limburg
+Curaçao =Bonaire
+-- St. Eustatius,Saba
+== DNK
+Nordschleswig @9.42,55.05 @9.49,55.25 @8.86,54.98 @9.79,54.93
+Jütland @8.45,55.52 @9.47,55.52 =Midtjylland,Nordjylland
+Seeland @10.39,55.35 =Sjaælland,Hovedstaden
+== FRO
+Färöer @-6.77,62.0
+== NOR
+Oslo =Oslo,Akershus,Østfold,Buskerud,Vestfold
+Hedmark =Hedmark,Oppland
+Südnorwegen =Telemark,Aust-Agder,Vest-Agder,Rogaland
+Bergen =Hordaland,Sogn og Fjordane,Møre og Romsdal
+Trondheim =Nord-Trøndelag,Sør-Trøndelag
+Narvik =Nordland
+Finnmark =Troms,Finnmark
+Spitzbergen =Svalbard
+-- Bouvet Island
+== SWE
+Stockholm =Stockholm,Uppsala,Södermanland,Västmanland
+Göteborg =Västra Götaland,Halland
+Schonen =Skåne,Blekinge
+Småland =Jönköping,Kalmar,Kronoberg,Östergötland
+Gotland =Gotland
+Dalarna =Dalarna,Värmland,Orebro
+Norrland =Gävleborg,Västernorrland,Jämtland
+Västerbotten =Västerbotten
+Norrbotten =Norrbotten
+== FIN ALD
+Helsinki =Uusimaa,Päijät-Häme,Tavastia Proper
+Turku =Finland Proper,Satakunta
+Tampere =Pirkanmaa,Central Finland
+Vaasa =Ostrobothnia,Southern Ostrobothnia,Central Ostrobothnia
+Oulu =Northern Ostrobothnia,Kainuu
+Kuopio =Northern Savonia,Southern Savonia,North Karelia
+Südkarelien =South Karelia,Kymenlaakso
+Finnisch-Lappland =Lapland
+== EST
+Reval @Tallinn @26.4,59.35
+Dorpat @26.72,58.38 @28.0,59.3
+Ösel @24.5,58.38 @22.5,58.25 @23.6,58.95
+== LVA
+Riga @Riga @25.27,57.3
+Kurland @21.0,56.5 @21.57,57.39 @22.8,56.9
+Lettgallen @26.54,55.87 @27.33,56.5
+== LTU
+Kaunas =Kauno,Alytaus,Marijampoles
+Memelland =Klaipedos
+Schaulen =Šiauliai,Telšiai,Panevezio,Taurages,Utenos
+Wilna =Vilniaus
+== BLR
+Grodno =Grodno
+Nowogrodek @26.85,54.31 @26.7,53.35 @26.01,53.13 @27.69,55.14 @27.04,55.64 @26.9,54.9
+Brest-Litowsk @23.68,52.1 @26.1,52.12 @25.3,52.55
+Minsk @27.56,53.9 @27.55,52.95 @28.5,54.25 @29.2,53.6 =City of Minsk
+Witebsk @30.2,55.19 @28.77,55.48 @29.0,54.75
+Mogiljow =Mogilev
+Gomel =Gomel
+== UKR
+Lemberg =L'viv
+Tarnopol =Ternopil'
+Stanislau =Ivano-Frankivs'k
+Luzk =Volyn
+Rowno =Rivne
+Karpatenukraine =Transcarpathia
+Czernowitz =Chernivtsi
+Budschak @28.83,45.4 @30.35,46.12 @29.6,45.85 @29.2,46.1
+Odessa @30.73,46.5 @30.3,47.0 @29.6,47.6 @30.5,47.7 =Mykolayiv
+Winnyzja =Vinnytsya
+Podolien =Khmel'nyts'kyy
+Schytomyr =Zhytomyr
+Kiew =Kiev,Kiev City
+Tschernihiw =Chernihiv,Sumy
+Poltawa =Poltava
+Charkow =Kharkiv
+Stalino =Donets'k
+Luhansk =Luhans'k
+Dnepropetrowsk =Dnipropetrovs'k
+Saporoschje =Zaporizhzhya
+Cherson =Kherson
+Tscherkassy =Cherkasy,Kirovohrad
+== RUS
+adm
+Königsberg =Kaliningrad
+Krim =Crimea,Sevastopol
+Petsamo @31.1,69.5 @30.3,69.2
+Murmansk @33.08,68.9 @32.4,67.2 @36,67.6 @31.0,68.4
+Ladoga-Karelien @30.7,61.75 @32.2,62.1 @31.2,61.4
+Petrosawodsk @34.35,61.9 @34.3,63.7 @34.6,64.9 @31.5,64.9 @33.5,61.2
+Viborg @28.75,60.75 @30.05,60.95 @29.3,60.5
+Leningrad @30.3,59.8 @30.75,60.2 @32.3,60.1 @33.5,59.6 @29.8,58.8 @28.7,59.4 =City of St. Petersburg
+Nowgorod =Novgorod
+Pskow =Pskov
+Smolensk =Smolensk
+Brjansk =Bryansk
+Kursk =Kursk
+Belgorod =Belgorod
+Orjol =Orel
+Woronesch =Voronezh
+Lipezk =Lipetsk
+Tambow =Tambov
+Tula =Tula
+Kaluga =Kaluga
+Moskau =Moskva,Moskovskaya
+Kalinin =Tver'
+Rjasan =Ryazan'
+Iwanowo =Ivanovo,Vladimir
+Jaroslawl =Yaroslavl',Kostroma
+Wologda =Vologda
+Archangelsk =Arkhangel'sk
+Nenzen =Nenets
+Komi =Komi
+Kirow =Kirov
+Gorki =Nizhegorod
+Tschuwaschien =Chuvash,Mariy-El
+Kasan =Tatarstan
+Pensa =Penza,Mordovia
+Uljanowsk =Ul'yanovsk
+Kuibyschew =Samara
+Saratow =Saratov
+Stalingrad =Volgograd
+Astrachan =Astrakhan'
+Kalmückien =Kalmyk
+Rostow =Rostov
+Krasnodar =Krasnodar,Adygey
+Stawropol =Stavropol',Karachay-Cherkess
+Grosny =Kabardin-Balkar,North Ossetia,Ingush,Chechnya
+Dagestan =Dagestan
+Orenburg =Orenburg
+Ufa =Bashkortostan
+Udmurtien =Udmurt
+Perm =Perm'
+Swerdlowsk =Sverdlovsk
+Tscheljabinsk =Chelyabinsk
+Kurgan =Kurgan
+Tjumen =Tyumen'
+Chanten-Mansien =Khanty-Mansiy
+Jamal =Yamal-Nenets
+Omsk =Omsk
+Tomsk =Tomsk
+Nowosibirsk =Novosibirsk
+Barnaul =Altay,Gorno-Altay
+Kemerowo =Kemerovo
+Krasnojarsk @92.87,56.01 @93,58.5 @97,56 =Khakass
+Turuchansk @90,64 @100,64 @87,61.5
+Taimyr @88.2,69.3 @100,73 @96,70
+Tannu-Tuwa =Tuva
+Irkutsk @104.3,52.3 @101.6,55 @104,54.5
+Bratsk @108,58 @103,58.5 @113,58.5
+Burjatien =Buryat
+Tschita =Chita
+Jakutsk @129.7,62 @121,60 @134,61
+Wiljuisk @121.6,64 @113,64
+Nordjakutien @134,70 @120,71 @150,69
+Amur =Amur,Yevrey
+Chabarowsk @135.07,48.5 @137,50.6 @138,49
+Nikolajewsk @140.7,53.2 @138,57 @135,55
+Wladiwostok =Primor'ye
+Magadan =Maga Buryatdan
+Tschukotka =Chukchi Autonomous Okrug
+Kamtschatka =Kamchatka
+Südsachalin @142.7,47.0 @143.1,49.1 @142.1,48.2
+Nordsachalin @142.9,53.6 @142.2,50.9 @143,52
+Kurilen @148,45.3 @155.5,50.3 @151.8,47
+== HUN
+Budapest @Budapest @19.7,47.6
+Raab @17.63,47.69 @16.62,47.23 @17.91,47.09
+Fünfkirchen @18.23,46.08 @16.84,46.84 @17.8,46.37
+Szeged @20.15,46.25 @19.69,46.9 @21.09,46.68
+Debrecen @21.63,47.53 @21.72,47.95 @20.2,47.17
+Miskolc @20.78,48.1 @19.8,48.1
+== ROU
+Bukarest =Bucharest,Ilfov,Giurgiu,Teleorman,Calarasi,Ialomita,Dâmbovita
+Ploiești =Prahova,Buzau,Braila
+Craiova =Dolj,Mehedinti,Gorj,Olt,Vâlcea,Arges
+Dobrudscha =Constanta,Tulcea
+Galatz =Galati,Vrancea,Vaslui,Bacau
+Jassy =Iasi,Neamt,Botosani
+Südbukowina =Suceava
+Klausenburg =Cluj,Bistrita-Nasaud,Salaj
+Großwardein =Bihor,Satu Mare,Maramures
+Szeklerland =Mures,Harghita,Covasna
+Hermannstadt =Sibiu,Brasov,Alba,Hunedoara
+Banat =Timis,Caras-Severin,Arad
+== MDA
+Kischinau @28.83,47.01 @28.2,45.9 @28.8,46.3 @29.4,46.55
+Beltz @27.93,47.76 @28.3,48.15 @28.5,47.45
+Transnistrien =Transnistria,Stîngă Nistrului,Camenca,Grigoriopol,Bender
+== SRB
+Belgrad =Grad Beograd,Podunavski,Branicevski,Kolubarski,Macvanski
+Wojwodina =Severno-Backi,Zapadno-Backi,Južno-Backi,Sremski,Severno-Banatski,Srednje-Banatski,Južno-Banatski
+Zentralserbien =Šumadijski,Pomoravski,Moravicki,Zlatiborski,Raški
+Niš =Nišavski,Toplicki,Pirotski,Jablanicki,Pcinjski,Zajecarski,Borski
+== KOS CSI
+Kosovo @Pristina
+== MNE
+Montenegro @19.26,42.44
+== MKD
+Skopje @21.43,42.0 @22.2,41.8
+Bitola @21.33,41.03 @20.8,41.12
+== ALB
+Tirana =Tiranë,Durrës,Dibër,Kukës,Shkodër,Lezhë,Elbasan
+Valona =Vlorë,Fier,Berat,Gjirokastër,Korçë
+== BIH
+Sarajevo @18.41,43.86 @18.67,44.54 @17.9,44.2
+Banja Luka @17.19,44.77 @15.87,44.82
+Mostar @17.81,43.34 @18.34,42.71
+== HRV
+Agram =Grad Zagreb,Zagrebacka,Krapinsko-Zagorska,Varaždinska,Medimurska,Karlovacka,Sisacko-Moslavacka,Koprivničko-Križevačka,Bjelovarsko-bilogorska
+Slawonien =Viroviticko-Podravska,Osjecko-Baranjska,Brodsko-Posavska,Vukovarsko-Srijemska
+Dalmatien =Splitsko-Dalmatinska,Dubrovacko-Neretvanska,Šibensko-Kninska,Zadarska
+Fiume =Primorsko-Goranska,Licko-Senjska
+Istrien =Istarska
+== SVN
+Laibach @14.51,46.06 @14.36,46.24 @15.17,45.8 @14.7,45.65
+Marburg @15.65,46.55 @15.27,46.23 @16.16,46.66
+Isonzo @13.65,45.96 @14.0,45.82 @13.8,45.58 @13.73,46.2 @14.02,46.0
+== BGR
+Sofia =Sofia,Grad Sofiya,Pernik,Kyustendil
+Pirin =Blagoevgrad
+Plowdiw =Plovdiv,Pazardzhik,Smolyan,Stara Zagora
+Haskowo =Haskovo,Kardzhali
+Burgas =Burgas,Yambol,Sliven
+Warna =Varna,Shumen
+Süddobrudscha =Dobrich,Silistra
+Plewen =Pleven,Lovech,Gabrovo,Veliko Tarnovo,Ruse,Razgrad,Targovishte
+Widin =Vidin,Montana,Vratsa
+== GRC
+Athen @23.73,38.0 @23.3,38.35 @23.8,38.6 @22.5,38.75
+Peloponnes @22.43,37.07 @21.73,38.0 @22.9,37.75 @22.0,37.5
+Thessalien @22.42,39.64 @22.95,39.36
+Epirus @20.85,39.66 @21.2,38.75
+Ionische Inseln @19.85,39.62 @20.55,38.2 @20.8,37.78 @20.65,38.75
+Westmakedonien @21.79,40.3 @21.3,40.6
+Thessaloniki @22.94,40.65 @23.55,41.09 @23.6,40.3 @22.3,40.8
+Westthrakien @25.88,40.9 @25.4,41.1 @24.88,41.13
+Kreta @25.13,35.3 @24.0,35.45
+Ägäische Inseln @26.4,39.15 @26.05,38.4 @26.8,37.75 @25.4,37.1 @25.2,39.9 @24.9,37.6
+Dodekanes @28.1,36.3 @27.1,36.85 @27.15,35.55 @26.9,37.15
+== TUR
+Konstantinopel =Istanbul
+Ostthrakien =Edirne,Kirklareli,Tekirdag
+Bursa =Bursa,Balikesir,Çanakkale,Yalova,Bilecik,Kocaeli,Sakarya
+Smyrna =Izmir,Manisa,Aydin,Mugla,Denizli,Usak
+Ankara =Ankara,Eskisehir,Çankiri,Kinkkale,Kirsehir,Kütahya,Afyonkarahisar
+Kastamonu =Kastamonu,Sinop,Bartın,Zinguldak,Karabük,Bolu,Düzce
+Konya =Konya,Karaman,Aksaray,Nigde
+Antalya =Antalya,Burdur,Isparta
+Adana =Adana,Mersin,Osmaniye
+Hatay =Hatay
+Samsun =Samsun,Amasya,Çorum,Tokat,Ordu
+Sivas =Sivas,Yozgat,Kayseri,Nevsehir
+Trapezunt =Trabzon,Rize,Giresun,Gümüshane,Bayburt
+Erzurum =Erzurum,Erzincan,Tunceli,Bingöl,Agri,Mus
+Kars =Kars,Ardahan,Artvin,Iğdir
+Malatya =Malatya,Elazig,Adiyaman,K. Maras
+Aintab =Gaziantep,Kilis,Sanliurfa
+Diyarbakır =Diyarbakir,Batman,Mardin,Siirt,Sirnak
+Van =Van,Bitlis,Hakkari
+== CYP CYN WSB ESB
+Zypern @33.36,35.17
+== MLT
+Malta @14.4,35.9
+== GIB
+Gibraltar @-5.35,36.13
+== ITA SMR VAT
+Piemont %Piemonte %Valle d'Aosta
+Ligurien %Liguria
+Lombardei %Lombardia
+Venetien %Veneto
+Südtirol =Bozen
+Trentino =Trento
+Friaul =Udine,Pordenone
+Triest =Trieste,Gorizia
+Emilia =Piacenza,Parma,Reggio Emilia,Modena
+Romagna =Bologna,Ferrara,Ravenna,Forlì-Cesena,Rimini
+Toskana %Toscana
+Marken-Umbrien %Marche %Umbria
+Latium %Lazio
+Abruzzen %Abruzzo %Molise
+Kampanien %Campania
+Apulien %Apulia
+Kalabrien %Calabria %Basilicata
+Palermo =Palermo,Trapani,Agrigento,Caltanissetta,Enna
+Catania =Catania,Messina,Siracusa,Ragusa
+Sardinien %Sardegna
+== FRA AND MCO
+Paris %Île-de-France
+Artois =Nord,Pas-de-Calais
+Picardie =Somme,Aisne,Oise
+Champagne =Ardennes,Marne,Aube,Haute-Marne
+Nancy =Meurthe-et-Moselle,Meuse,Vosges
+Lothringen =Moselle
+Elsass =Bas-Rhin,Haute-Rhin
+Freigrafschaft =Doubs,Jura,Haute-Saône,Territoire de Belfort
+Burgund =Côte-d'Or,Nièvre,Saône-et-Loire,Yonne
+Normandie %Normandie
+Bretagne %Bretagne
+Loire-Mündung %Pays de la Loire
+Orléans %Centre-Val de Loire
+Poitou =Vienne,Deux-Sèvres,Charente,Charente-Maritime
+Aquitanien =Gironde,Landes,Lot-et-Garonne,Pyrénées-Atlantiques,Dordogne
+Auvergne =Puy-de-Dôme,Allier,Haute-Loire,Cantal,Haute-Vienne,Corrèze,Creuse
+Lyon =Rhône,Loire,Ain,Isère,Drôme,Ardèche
+Savoyen =Savoie,Haute-Savoie
+Nizza =Alpes-Maritimes
+Provence =Bouches-du-Rhône,Var,Vaucluse,Alpes-de-Haute-Provence,Hautes-Alpes
+Toulouse =Haute-Garonne,Hautes-Pyrénées,Ariège,Gers,Tarn-et-Garonne,Tarn,Lot
+Languedoc =Hérault,Gard,Aude,Pyrénées-Orientales,Aveyron,Lozère
+Korsika %Corse
+Französisch-Guayana =Guyane française
+Französische Antillen =Martinique,Guadeloupe
+Réunion =La Réunion
+Mayotte =Mayotte
+== ESP
+Madrid =Madrid
+Altkastilien =Valladolid,Burgos,Soria,Segovia,Ávila,Palencia,La Rioja
+León =León,Zamora,Salamanca
+Galicien %Galicia
+Asturien =Asturias,Cantabria
+Baskenland =Gipuzkoa,Bizkaia,Álava,Navarra
+Aragonien %Aragón
+Katalonien %Cataluña
+Valencia %Valenciana
+Murcia =Murcia,Albacete
+Neukastilien =Toledo,Cuenca,Ciudad Real,Guadalajara
+Extremadura %Extremadura
+Sevilla =Sevilla,Cádiz,Huelva,Córdoba
+Granada =Granada,Málaga,Almería,Jaén
+Balearen =Baleares
+Kanaren %Canary Is.
+-- Ceuta,Melilla
+== PRT
+Lissabon @-9.13,38.74 @-8.6,39.3
+Porto @-8.61,41.16 @-7.3,41.5
+Coimbra @-8.42,40.2 @-7.5,40.4
+Alentejo @-7.91,38.57 @-7.93,37.1 @-8.4,38.0
+Madeira =Madeira
+Azoren =Azores
+== GBR GGY JEY IMN
+London %Greater London @0.3,51.4 @-0.6,51.3
+Südengland @-1.4,50.95 @-0.98,51.45 @0.3,51.0 @-1.26,51.75
+Südwestengland @-2.58,51.45 @-4.14,50.45 @-3.53,50.72 @-2.3,50.8
+Ostanglien @1.3,52.63 @0.12,52.2 @0.9,51.9
+Westmidlands @-1.9,52.48 @-2.2,53.0 @-2.7,52.6
+Ostmidlands @-1.15,52.95 @-0.54,53.23 @-0.9,52.24
+Lancashire @-2.24,53.48 @-2.98,53.41 @-2.8,54.0
+Yorkshire @-1.55,53.8 @-0.34,53.75 @-1.1,54.1
+Northumbrien @-1.61,54.97 @-1.23,54.57 @-2.94,54.75
+Wales %West Wales and the Valleys %East Wales
+Lowlands %South Western @-3.19,55.93 @-2.5,55.6 @-3.0,56.46
+Highlands %Highlands and Islands %North Eastern @-3.9,56.6
+Nordirland %Northern Ireland
+== IRL
+Dublin %Dublin %Mid-East %Midlands
+Munster %South-West %South-East %Mid-West
+Connacht %West %Border
+== ISL
+Island @-21.9,64.14
+== GRL
+Westgrönland @-51.7,64.2 @-52,70
+Ostgrönland @-38,66 @-25,72 @-68,77
+== GEO
+Tiflis @44.8,41.7 @42.7,42.25 @45.5,41.9
+Abchasien @41.0,43.0 @41.64,41.65 @41.9,42.5
+== ARM
+Eriwan @44.5,40.18
+== AZE
+Baku @49.87,40.4 @48.5,38.8 @48.8,41.3
+Gandscha @46.36,40.68 @46.75,39.8 @47.2,41.2
+Nachitschewan @45.4,39.2
+== KAZ KAB
+Uralsk =West Kazakhstan,Atyrau
+Mangyschlak =Mangghystau
+Aktjubinsk =Aqtöbe
+Kustanai =Qostanay,North Kazakhstan
+Akmolinsk =Aqmola,Pavlodar,Astana
+Karaganda =Qaraghandy
+Ksyl-Orda =Qyzylorda
+Tschimkent =South Kazakhstan,Zhambyl
+Alma-Ata =Almaty,Almaty City
+Semipalatinsk =East Kazakhstan
+== UZB
+Taschkent @69.24,41.3 @68.8,40.5
+Fergana @71.78,40.38 @71.0,41.0
+Samarkand @66.97,39.65 @65.8,38.86 @67.3,37.9
+Buchara @64.42,39.77 @64.6,41.8
+Karakalpakien @59.61,42.46 @60.63,41.55
+== TKM
+Aschchabad =Ahal,Balkan
+Mary =Mary,Chardzhou,Tashauz
+== KGZ
+Frunse @74.59,42.87 @78.4,42.49
+Osch @72.8,40.53 @75.99,41.43
+== TJK
+Stalinabad @68.78,38.56 @69.63,40.28
+Pamir @71.55,37.49 @73,38.3
+== MNG
+Ulan-Bator @106.9,47.9 @103.5,48.9
+Kobdo @91.64,48.0 @96.2,46.4 @94,50
+Tschoibalsan @114.5,48.07 @113.3,46.7
+Gobi @104.4,43.57 @110.1,44.9 @100.7,46.2
+== CHN
+Peking =Beijing,Tianjin
+Shijiazhuang @114.5,38.04 @115.5,38.87 @117.2,39.6 @114.5,36.6 @118.2,39.6 @114.88,40.6
+Jehol @117.95,41.0 @118.9,42.26 @117.7,41.8 @119.9,41.8
+Harbin @126.65,45.75 @127.0,47.5 @129.6,44.6
+Qiqihar @123.95,47.35 @125.1,46.6 @125.5,50.2 @124.1,51.5
+Jiamusi @130.36,46.8 @131.1,45.3 @129,48
+Hsinking @125.32,43.88 @124.4,43.2 @123.5,45.3
+Jilin-Yanji @126.55,43.4 @129.5,42.9 @126.4,41.9
+Mukden @123.43,41.8 @124.35,40.45 @122.9,41.1 @124,42.4
+Kwantung @121.6,38.95 @121.4,39.25
+Jinzhou @121.13,41.1 @120.45,41.55 @121.9,42.0
+Hailar @119.75,49.2 @121.5,50.5 @122.07,46.1 @120.5,47.2
+Tongliao @122.26,43.6 @121,44
+Chahar @116.07,43.95 @113.1,41.0 @113.5,43.5
+Suiyuan @111.67,40.82 @109.84,40.65 @107.4,40.8 @109.8,39.6
+Alashan @105.67,38.85 @101.07,41.95 @103,40
+Taiyuan @112.55,37.87 @111.0,35.03 @113.1,36.2
+Datong @113.3,40.08 @112.4,39.3
+Xi'an @108.94,34.34 @107.14,34.37 @107.0,33.07 @109.0,32.7
+Yan'an @109.49,36.6 @109.73,38.28
+Jinan @117.0,36.65 @115.5,35.24 @118.35,35.1
+Qingdao @120.38,36.07 @121.4,37.4 @119.1,36.7
+Zhengzhou @113.63,34.75 @112.45,34.62 @114.3,35.9 @115.65,34.45
+Nanyang @112.52,33.0 @114.1,32.15
+Nanking @118.8,32.06 @120.3,31.57 @120.9,32.0
+Xuzhou @117.2,34.26 @119.2,34.6 @119.0,33.5
+Shanghai =Shanghai
+Hangzhou =Zhejiang
+Hefei =Anhui
+Nanchang =Jiangxi
+Fuzhou =Fujian
+Kanton @113.26,23.13 @110.36,21.27 @113.6,24.8
+Swatow @116.7,23.35 @116.1,24.3
+Hainan =Hainan
+Nanning @108.37,22.82 @106.6,23.9 @109.1,21.5
+Guilin @110.29,25.27 @109.4,24.33 @111.3,23.5
+Changsha =Hunan
+Wuhan @114.3,30.6 @115.0,30.2 @113.4,31.7
+Yichang @111.29,30.69 @110.8,32.6 @109.5,30.3
+Chengdu @104.07,30.67 @106.1,30.8 @104.6,28.8 @105.8,32.4
+Chongqing =Chongqing
+Xikang @101.96,30.05 @102.27,27.9 @100.0,31.6 @99.1,30.0
+Guiyang =Guizhou
+Kunming @102.71,25.04 @103.4,23.4 @103.8,25.5
+Dali @100.23,25.6 @100.1,23.9 @99.7,27.8
+Lanzhou @103.83,36.06 @105.7,34.58 @107.6,35.7 @103.2,35.6
+Jiuquan @98.5,39.73 @100.45,38.93 @94.66,40.14
+Yinchuan =Ningxia
+Xining @101.78,36.62 @100.6,36.3
+Golmud @94.9,36.4 @97.0,33.0 @91,35
+Ürümqi @87.6,43.8 @93.5,42.8 @89.2,42.95
+Ili @81.3,43.9 @84.9,45.6 @88.1,47.85 @82.98,46.75
+Kaschgar @75.99,39.47 @80.26,41.17 @86.1,41.76
+Hotan @79.92,37.11 @84,38 @88.2,39.0
+Lhasa @91.1,29.65 @88.9,29.27 @94.4,29.65 @92.05,31.48
+Chamdo @97.17,31.14 @97.5,29.7
+Ngari @80.1,32.5 @84,32.3
+-- Paracel Islands
+== HKG
+Hongkong @114.17,22.32
+== MAC
+Macau @113.55,22.2
+== TWN
+Taipeh @121.56,25.04 @120.68,24.14 @121.6,23.98
+Kaohsiung @120.3,22.63 @120.2,23.0 @121.1,22.76
+== KOR
+Seoul =Seoul,Gyeonggi,Incheon
+Gangwon =Gangwon,North Chungcheong
+Daejeon =South Chungcheong,Daejeon,Sejong,North Jeolla
+Gwangju =South Jeolla,Gwangju,Jeju
+Busan =Busan,Ulsan,South Gyeongsang,North Gyeongsang,Daegu
+== PRK
+Pjöngjang =P'yŏngyang,P'yŏngan-namdo,Hwanghae-namdo,Hwanghae-bukto
+Sinuiju =P'yŏngan-bukto,Chagang-do
+Hamhung =Hamgyŏng-namdo,Kangwŏn-do
+Chongjin =Hamgyŏng-bukto,Rasŏn,Ryanggang
+== JPN
+Hokkaido =Hokkaidō
+Tohoku =Aomori,Iwate,Akita,Yamagata,Miyagi,Fukushima
+Kanto =Ibaraki,Tochigi,Gunma,Saitama,Chiba,Yamanashi
+Tokio =Tokyo,Kanagawa
+Hokuriku =Niigata,Toyama,Ishikawa,Fukui,Nagano
+Nagoya =Aichi,Shizuoka,Gifu,Mie
+Osaka =Ōsaka,Hyōgo,Kyōto,Shiga,Nara,Wakayama
+Hiroshima =Hiroshima,Okayama,Tottori,Shimane,Yamaguchi
+Shikoku =Kagawa,Tokushima,Ehime,Kōchi
+Nordkyushu =Fukuoka,Saga,Nagasaki,Ōita
+Südkyushu =Kumamoto,Miyazaki,Kagoshima
+Okinawa =Okinawa
+== VNM
+Hanoi @Hanoi @105.8,21.6 @105.2,21.8 @106.0,20.4
+Haiphong @106.68,20.86 @106.75,21.85 @106.26,22.67 @107.1,20.95
+Tonkin-West @103.02,21.39 @103.97,22.49 @103.9,21.33
+Vinh =Nghệ An,Ha Tinh,Quảng Bình,Thanh Hóa
+Hue =Quảng Trị,Thừa Thiên - Huế,Đà Nẵng,Quàng Nam
+Qui Nhon =Quảng Ngãi,Bình Định,Phú Yên,Khánh Hòa,Ninh Thuận,Bình Thuận
+Hochland =Kon Tum,Gia Lai,Đắk Lắk,Đắk Nông,Lâm Đồng
+Saigon @106.7,10.78 @107.1,10.5 @106.9,11.6 @106.1,11.3
+Mekongdelta @105.78,10.03 @105.15,9.18 @105.4,10.4
+== LAO
+Vientiane @102.6,17.97 @104.8,17.4
+Luang Prabang @102.14,19.89 @102.1,21.68 @104.05,20.4 @103.2,19.45
+Savannakhet @104.75,16.55 @105.8,15.1 @106.8,14.8
+== KHM
+Phnom Penh @104.92,11.55 @103.5,10.6 @106.0,12.5 @107,13.5
+Battambang @103.2,13.1 @103.86,13.37 @105,14
+== THA
+Bangkok @100.5,13.75 @101.0,12.8 @99.95,14.0 @100.1,15.7
+Chiang Mai @98.98,18.79 @99.83,19.9 @100.8,18.8 @99.5,18.3
+Phitsanulok @100.26,16.82 @99.13,16.88 @101.16,16.4
+Korat @102.1,14.97 @102.84,16.43 @102.8,17.4 @103.5,14.9
+Ubon @104.85,15.24 @104.14,17.15 @104.7,16.5
+Südsiam @100.47,7.0 @99.33,9.14 @99.96,8.43 @98.4,7.9 @101.3,6.5
+== MMR
+Rangun =Yangon,Ayeyarwady,Bago
+Mandalay =Mandalay,Magway,Sagaing
+Arakan =Rakhine,Chin
+Kachin =Kachin
+Shan-Staaten =Shan,Kayah
+Tenasserim =Mon,Kayin,Tanintharyi
+== MYS
+Nordmalaya =Perlis,Kedah,Pulau Pinang,Perak,Kelantan,Terengganu
+Kuala Lumpur =Selangor,Kuala Lumpur,Putrajaya,Negeri Sembilan,Pahang
+Johor =Johor,Melaka
+Sarawak =Sarawak
+Nordborneo =Sabah,Labuan
+== SGP
+Singapur @103.82,1.35
+== BRN
+Brunei @114.8,4.7
+== IDN
+Medan =Aceh,Sumatera Utara
+Padang =Sumatera Barat,Riau,Kepulauan Riau,Jambi
+Palembang =Sumatera Selatan,Lampung,Bengkulu,Bangka-Belitung
+Westjava =Jawa Barat,Jakarta Raya,Banten
+Mitteljava =Jawa Tengah,Yogyakarta
+Ostjava =Jawa Timur
+Bali-Lombok =Bali,Nusa Tenggara Barat
+Westtimor =Nusa Tenggara Timur
+Westborneo =Kalimantan Barat
+Südborneo =Kalimantan Tengah,Kalimantan Selatan
+Ostborneo =Kalimantan Timur
+Südcelebes =Sulawesi Selatan,Sulawesi Barat,Sulawesi Tenggara
+Nordcelebes =Sulawesi Tengah,Gorontalo,Sulawesi Utara
+Molukken =Maluku,Maluku Utara
+Vogelkop =Papua Barat
+West-Neuguinea =Papua
+== TLS
+Osttimor @125.6,-8.8
+== PHL
+Nordluzon @120.6,16.4 @121.7,17.6 @120.6,18.2
+Manila @120.98,14.6 @121.6,14.0 @123.4,13.3 @120.7,15.4 @121.1,13.0
+Visayas @123.9,10.3 @122.56,10.7 @125.0,11.2 @124.8,12.2 @123.0,9.6
+Mindanao @125.6,7.07 @122.07,6.9 @124.65,8.48 @121,6
+Palawan @118.75,9.75 @119.9,11.9
+== PNG PGA
+Papua @147.19,-9.46 @143.2,-9.0 @150.4,-10.3 @143.6,-6.2
+Kaiser-Wilhelms-Land @147.0,-6.73 @145.8,-5.2 @143.6,-3.6 @141.3,-2.9 @145.4,-6.1
+Bismarck-Archipel @152.17,-4.2 @150.8,-2.6 @147.3,-2.0 @150.1,-5.6
+Bougainville @155.5,-6.2
+== SLB
+Salomonen @159.95,-9.43
+== IND KAS
+adm
+Kaschmir =Jammu and Kashmir,Ladakh,Kashmir
+Ostpunjab =Punjab,Himachal Pradesh,Chandigarh
+Delhi =Delhi,Haryana,Uttarakhand
+Lucknow @80.95,26.85 @82.98,25.32 @83.4,26.76 @81.85,25.45
+Agra @78.0,27.18 @77.7,28.98 @79.4,28.35 @78.57,25.45
+Jaipur @75.8,26.92 @74.64,26.45 @73.7,24.6 @76.0,25.2
+Jodhpur @73.02,26.28 @73.3,28.02 @70.9,26.9
+Gujarat =Gujarat,Dadra and Nagar Haveli and Daman and Diu
+Bombay @72.88,19.08 @73.86,18.52 @74.24,16.7 @74.58,19.1
+Nagpur @79.09,21.15 @77.75,20.93 @76.3,20.0 @77.3,19.16
+Zentralprovinzen =Madhya Pradesh,Chhattisgarh
+Hyderabad =Telangana
+Andhra =Andhra Pradesh
+Maisur =Karnataka
+Madras =Tamil Nadu,Puducherry
+Kerala =Kerala,Lakshadweep
+Goa =Goa
+Orissa =Odisha
+Bihar =Bihar
+Jharkhand =Jharkhand
+Kalkutta =West Bengal
+Sikkim =Sikkim
+Assam =Assam,Meghalaya,Arunachal Pradesh
+Manipur =Nagaland,Manipur,Mizoram,Tripura
+Andamanen =Andaman and Nicobar
+== PAK
+Lahore @74.35,31.55 @73.07,33.6 @73.1,31.42
+Multan @71.47,30.2 @71.68,29.4
+Sind =Sind
+Belutschistan @67.0,30.2 @66.6,27.8 @69,28.8
+Mekran @62.3,25.3 @64.1,26.9 @62.7,28.5
+Peschawar =K.P.,F.A.T.A.
+Asad-Kaschmir =Azad Kashmir,F.C.T.
+Gilgit =Northern Areas
+== BGD
+Dakka =Dhaka,Sylhet
+Chittagong =Chittagong
+Rajshahi =Rajshahi,Rangpur,Khulna,Barisal
+== LKA
+Ceylon @79.86,6.93
+== MDV
+Malediven @73.5,4.2
+== NPL
+Nepal @85.3,27.7
+== BTN
+Bhutan @89.6,27.5
+== AFG
+Kabul @69.17,34.53 @70.45,34.43 @69.2,33.6
+Kandahar @65.7,31.61 @64.36,31.58 @67.0,32.2
+Herat @62.2,34.34 @62.1,32.4 @63.1,35.0 @65.2,34.4
+Masar-i-Scharif @67.1,36.7 @68.87,36.73 @64.8,36.0
+Badachschan @70.58,37.12 @69.5,36.73
+== IRN
+Teheran @51.42,35.7 @50.0,36.28 @53.4,35.57 @50.88,34.64
+Täbris @46.29,38.08 @45.08,37.55 @48.3,38.25
+Rascht @49.58,37.28 @52.35,36.5 @54.43,36.84
+Kermanschah @47.07,34.31 @47.0,35.31 @48.5,34.8 @48.35,33.49 @46.4,33.63 @48.5,36.67
+Chuzestan @48.69,31.32 @50.8,30.6
+Isfahan @51.67,32.65 @50.86,32.33 @49.7,34.09
+Schiras @52.53,29.62 @50.84,28.97
+Yazd-Kerman @57.08,30.28 @54.37,31.9
+Bandar Abbas @56.27,27.18
+Maschhad @59.57,36.3 @57.33,37.47
+Süd-Chorasan @59.2,32.87
+Belutschistan-Ost @60.86,29.5
+== IRQ
+Bagdad @44.39,33.34 @44.6,34.6 @45.0,33.75 @44.43,32.48 @45.8,32.5
+Basra @47.78,30.51 @46.26,31.04 @44.33,32.0 @47.14,31.84 @45.3,31.3
+Mossul @43.13,36.34 @43.0,36.87 @44.0,36.19
+Kirkuk @44.39,35.47 @45.43,35.56 @43.68,34.6
+Anbar @43.3,33.43 @40.6,33.0
+== KWT
+Kuwait @47.98,29.37
+== SYR
+Damaskus =Damascus,Rif Dimashq,Quneitra,UNDOF,Dar`a,As Suwayda'
+Homs =Homs (Hims),Hamah
+Latakia =Lattakia,Tartus
+Aleppo =Aleppo,Idlib
+Deir ez-Zor =Dayr Az Zawr,Ar Raqqah,Hasaka (Al Haksa)
+== LBN
+Libanon @35.5,33.88
+== ISR
+Haifa =HaZafon,Haifa
+Tel Aviv =HaMerkaz,Tel Aviv
+Jerusalem =Jerusalem
+Negev =HaDarom
+== PSX
+Gaza =Gaza Strip
+Westjordanland =West Bank
+== JOR
+Amman @35.93,31.95 @35.85,32.55 @36.2,32.34 @37.5,32.5
+Maan @35.73,30.2 @35.0,29.53 @36.5,30.0
+== SAU
+Nadschd =Ar Riyad,Al Quassim
+Hedschas @39.82,21.43 @39.61,24.47 @40.4,21.27
+Tabuk =Tabuk
+Dschabal Schammar =Ha'il,Al Jawf,Al Hudud ash Shamaliyah
+Asir =`Asir,Jizan,Najran,Al Bahah
+Al-Hasa =Ash Sharqiyah
+== YEM
+Sanaa @44.2,15.35 @42.95,14.8 @43.76,16.94 @44.4,14.5 @45.3,15.5
+Aden @45.03,12.8 @45.4,13.1 @44.9,13.4 @46.8,14.5
+Hadramaut @49.1,14.6 @52.17,16.2
+== OMN
+Maskat @58.4,23.6 @57.5,22.9 @56.5,24.0 @59.5,22.5
+Dhofar @54.1,17.02 @56.5,19.5
+== ARE
+Vertragsstaaten @54.37,24.47 @55.3,25.27
+== QAT
+Katar @51.53,25.29
+== BHR
+Bahrain @50.58,26.23
+== EGY
+Kairo @31.25,30.05 @30.84,29.31 @31.1,29.07 @31.0,30.6
+Alexandria @29.92,31.2 @30.47,31.03 @31.0,31.2
+Sueskanal @32.55,29.97 @32.27,30.6 @32.3,31.26 @31.81,31.42 @31.5,30.59
+Sinai =Shamal Sina',Janub Sina'
+Oberägypten @32.9,24.09 @32.64,25.69 @31.18,27.18 @30.75,28.09 @31.7,26.55 @32.72,26.16
+Westwüste @27.24,31.35 @28.9,25.5
+Rotes Meer =Al Bahr al Ahmar
+== LBY
+Tripolis @13.18,32.89 @12.08,32.9 @13.0,32.2 @14.26,32.65 @12,31.5
+Misrata @15.09,32.37 @14,31
+Sirte @16.59,31.2 @18.5,30.0
+Bengasi @20.07,32.12 @20.83,32.5 @21.75,32.76 @20.2,30.8
+Tobruk @23.96,32.08 @22.64,32.77
+Fessan @14.43,27.04 @13.9,25.9 @10.18,24.96 @13.5,27.6 @16,29
+Kufra @23.3,24.2
+Ghadames @9.5,30.13
+== TUN
+Tunis @10.18,36.8 @9.87,37.27 @8.76,36.5 @10.6,35.8
+Gabes @10.1,33.88 @10.76,34.74 @8.13,33.92 @8.8,34.4 @10.45,32.93
+== DZA
+Algier @3.05,36.75 @1.33,36.16 @3.9,36.4 @2.75,36.26
+Oran @-0.65,35.7 @-1.31,34.88 @0.13,35.9 @0.15,34.83 @1.32,35.37
+Constantine @6.61,36.37 @7.77,36.9 @5.4,36.19 @6.17,35.56 @8.1,35.4
+Djelfa @3.25,34.67 @5.73,34.85 @1.0,33.68 @2.88,33.8 @4.5,35.7
+Ouargla @5.33,31.95 @6.87,33.36 @3.67,32.49 @8.47,26.48
+Béchar @-2.22,31.62 @-8.15,27.67 @-0.31,33.27
+Tuat @-0.29,27.87
+Tamanrasset @5.52,22.79
+== MAR SAH
+Casablanca =Grand Casablanca,Rabat - Salé - Zemmour - Zaer,Gharb - Chrarda - Béni Hssen,Chaouia - Ouardigha,Doukkala - Abda
+Fès =Fès - Boulemane,Meknès - Tafilalet,Oriental
+Spanisch-Marokko =Tanger - Tétouan,Taza - Al Hoceima - Taounate
+Marrakesch =Marrakech - Tensift - Al Haouz,Tadla - Azilal
+Agadir =Souss - Massa - Draâ,Guelmim - Es-Semara
+Westsahara =Western Sahara,Laâyoune - Boujdour - Sakia El Hamra,Oued el Dahab
+== MRT
+Nuakschott @-15.97,18.09 @-13.5,16.15 @-11.4,16.6 @-13.05,20.52
+Adrar-Tagant @-7.25,16.6 @-10,21 @-8,25
+== SEN
+Dakar @-17.45,14.7 @-13.67,13.77 @-16.25,12.6 @-16.49,16.02
+== GMB
+Gambia @-16.6,13.45
+== GNB
+Portugiesisch-Guinea @-15.6,11.86
+== GIN
+Conakry @-13.68,9.53 @-12.3,11.3
+Kankan @-9.3,10.38 @-8.8,7.75
+== SLE
+Sierra Leone @-13.23,8.48
+== LBR
+Liberia @-10.8,6.3
+== CIV
+Abidjan @-4.03,5.33 @-7.35,7.4 @-6.6,4.8
+Bouaké @-5.03,7.69 @-5.63,9.46 @-7.5,9.5
+== GHA
+Accra =Greater Accra,Central,Western,Eastern,Volta
+Kumasi =Ashanti,Brong Ahafo
+Tamale =Northern,Upper East,Upper West
+== TGO
+Togo @1.21,6.13
+== BEN
+Dahomey @2.42,6.35
+== BFA
+Obervolta @-1.52,12.37
+== MLI
+Bamako =Bamako,Koulikoro,Kayes,Sikasso
+Timbuktu =Timbuktu,Mopti,Ségou
+Gao =Gao,Kidal
+== NER
+Niamey =Niamey,Tillabéri,Dosso,Tahoua
+Zinder =Zinder,Maradi,Diffa
+Agadez =Agadez
+== NGA
+Lagos =Lagos,Ogun,Oyo,Osun,Ondo,Ekiti,Edo,Delta
+Enugu =Enugu,Anambra,Imo,Abia,Ebonyi,Cross River,Akwa Ibom,Rivers,Bayelsa
+Kano =Kano,Jigawa,Katsina,Kaduna,Bauchi
+Sokoto =Sokoto,Kebbi,Zamfara
+Bornu =Borno,Yobe,Gombe,Adamawa
+Mittelnigeria =Niger,Kwara,Kogi,Benue,Plateau,Nassarawa,Taraba,Federal Capital Territory
+== CMR
+Britisch-Kamerun =Nord-Ouest,Sud-Ouest
+Duala =Littoral,Ouest
+Jaunde =Centre,Sud,Est
+Nordkamerun =Adamaoua,Nord,Extrême-Nord
+== GNQ
+Spanisch-Guinea @9.77,1.86
+== STP
+São Tomé @6.6,0.2
+== CPV
+Kapverden @-23.5,15
+== GAB
+Gabun @9.45,0.39
+== COG
+Brazzaville @15.28,-4.26 @11.86,-4.78 @16.05,1.6
+== CAF
+Bangui @18.56,4.36 @15.8,4.3 @16.4,6.5
+Ubangi-Ost @23.4,8.3 @22.4,5.7 @20.7,5.8
+== TCD
+Fort-Lamy @15.05,12.11 @16.08,8.57 @15.4,9.35 @18.4,9.15 @15.3,13.5
+Abéché @20.83,13.83 @18.7,12.18 @18.3,13.2 @20.3,11.03 @21,12.5
+Borkou =Ennedi,Borkou,Tibesti
+== SDN
+Khartum =Khartoum,Gezira,White Nile,River Nile,Sennar,Blue Nile,Gedarif
+Port Sudan =Red Sea,Kassala
+Nordsudan =Northern
+Kordofan =North Kordufan,South Kordufan
+Darfur =North Darfur,Southern Darfur,Western Darfur,Central Darfur,Eastern Darfur
+== SDS
+Dschuba =Central Equatoria,Eastern Equatoria,Western Equatoria,Lakes
+Malakal =Upper Nile,Jonglei,Unity,Warrap,Northern Bahr el Ghazal,Western Bahr el Ghazal
+== ERI
+Eritrea @38.93,15.33
+== DJI
+Dschibuti @42.6,11.7
+== ETH
+Addis Abeba @38.7,9.02 @39.3,8.5 @40.0,7.1 @36.8,8.6 @41.0,8.9
+Gondar =Amhara,Benshangul-Gumaz
+Tigray =Tigray,Afar
+Harar @42.12,9.31 @42.8,9.35 @41.8,9.8
+Ogaden @44.27,6.74 @43.5,5 @42.0,4.6
+Sidamo =Southern Nations, Nationalities and Peoples,Gambela Peoples
+== SOM
+Mogadischu =Banaadir,Shabeellaha Hoose,Shabeellaha Dhexe,Bay,Hiiraan,Bakool,Galguduud
+Dschubaland =Jubbada Hoose,Jubbada Dhexe,Gedo
+Mudugh =Mudug,Nugaal,Bari
+== SOL
+Britisch-Somaliland @45.0,9.8
+== KEN
+Nairobi =Nairobi,Central,Nyanza,Western,Rift Valley
+Mombasa =Coast
+Nordkenia =Eastern,North-Eastern
+== UGA
+Uganda @32.58,0.32
+== RWA
+Ruanda @30.06,-1.95
+== BDI
+Urundi @29.36,-3.38
+== TZA
+Daressalam @39.27,-6.8 @37.66,-6.82 @38.7,-8
+Tanga @39.1,-5.07 @36.68,-3.37 @37.34,-3.35 @35.75,-4.8
+Tabora @32.8,-5.02 @32.9,-2.52 @29.63,-4.88 @31.8,-1.3 @33.8,-1.5 @35.75,-6.17
+Südtanganjika @33.45,-8.9 @35.7,-7.77 @35.65,-10.68 @40.18,-10.27 @39.7,-10
+Sansibar @39.4,-6.1 @39.75,-5.2
+== COD
+Léopoldville =Kinshasa City,Bas-Congo,Bandundu
+Äquatorprovinz =Équateur
+Stanleyville =Orientale
+Kivu =Nord-Kivu,Sud-Kivu,Maniema
+Kasai =Kasaï-Occidental,Kasaï-Oriental
+Katanga =Katanga
+== AGO
+Luanda =Luanda,Bengo,Zaire,Uíge,Cuanza Norte,Cuanza Sul,Malanje
+Cabinda =Cabinda
+Benguela =Benguela,Huambo,Bié,Huíla,Namibe,Cunene
+Ostangola =Moxico,Lunda Norte,Lunda Sul,Cuando Cubango
+== ZMB
+Lusaka @28.28,-15.42 @25.86,-17.85 @23.1,-15.25 @32.6,-13.6 @28.4,-14.4
+Kupfergürtel @28.2,-12.8 @31.2,-10.2 @29,-11.2 @26.4,-12.2
+== MWI
+Njassaland @34.0,-13.6
+== ZWE
+Salisbury =Harare,Mashonaland East,Mashonaland West,Mashonaland Central,Manicaland
+Bulawayo =Bulawayo,Matabeleland North,Matabeleland South,Midlands,Masvingo
+== MOZ
+Lourenço Marques =Maputo,Gaza,Inhambane
+Beira =Sofala,Manica,Tete
+Nampula =Nampula,Zambezia,Cabo Delgado,Niassa
+== BWA
+Betschuanaland @25.9,-24.65 @23.4,-20 @21.7,-24
+== NAM
+Windhuk =Khomas,Erongo,Otjozondjupa,Omaheke
+Ovamboland =Kunene,Omusati,Oshana,Ohangwena,Oshikoto,Kavango,Caprivi
+Lüderitz =Karas,Hardap
+== ZAF
+adm
+Westkap =Western Cape
+Ostkap =Eastern Cape
+Nordkap =Northern Cape
+Natal =KwaZulu-Natal
+Oranje-Freistaat =Free State
+Johannesburg =Gauteng,North West
+Osttransvaal =Mpumalanga
+Nordtransvaal =Limpopo
+== LSO
+Basutoland @28.2,-29.5
+== SWZ
+Swasiland @31.4,-26.5
+== MDG
+Tananarive @47.52,-18.91 @49.4,-18.15 @46.32,-15.72
+Diego Suarez @49.3,-12.3 @50.2,-14.3
+Tuléar @43.67,-23.35 @47.1,-21.45 @44.3,-20.3
+== COM
+Komoren @43.4,-11.8
+== MUS
+Mauritius @57.5,-20.2
+== SYC
+Seychellen @55.5,-4.6
+== IOT
+Diego Garcia @72.4,-7.3
+== USA
+adm
+Neuengland =Maine,New Hampshire,Vermont
+Massachusetts =Massachusetts,Connecticut,Rhode Island
+Chesapeake =Maryland,Delaware,District of Columbia
+Upstate New York @-76.1,43.05 @-78.8,42.9 @-74.2,44.0 @-73.9,42.7
+New York City @-73.95,40.75 @-72.8,40.9 @-73.8,41.2
+Nordkalifornien @-122.4,37.77 @-121.5,38.6 @-122.4,40.6 @-119.8,36.75
+Südkalifornien @-118.24,34.05 @-117.16,32.7 @-119.0,35.37 @-116.5,34
+Osttexas @-95.37,29.76 @-96.8,32.78 @-97.75,30.27 @-97.4,27.8
+Westtexas @-106.49,31.76 @-101.85,33.58 @-102.4,31.9 @-99.5,27.7 @-100.4,31.4
+Alaska @-149.9,61.2 @-147.7,64.8 @-134.4,58.3
+Westalaska @-165.4,64.5 @-161.7,60.8 @-166.5,53.9 @-156.8,71.3 @-162.6,66.9 @175,52
+Hawaii =Hawaii
+== PRI VIR
+Puerto Rico @-66.1,18.4
+== CAN
+British Columbia =British Columbia
+Alberta =Alberta
+Saskatchewan =Saskatchewan
+Manitoba =Manitoba
+Südontario @-79.38,43.65 @-75.7,45.42 @-83.05,42.3 @-81.0,46.5
+Nordontario @-89.25,48.38 @-85,51 @-93,51 @-81.3,48.5
+Südquébec @-73.57,45.5 @-71.2,46.8 @-68.5,48.45 @-76,46.8 @-72,48.5
+Nordquébec @-77,53 @-66.4,50.2 @-68.4,58.1 @-74,56 @-76,59
+Seeprovinzen =New Brunswick,Nova Scotia,Prince Edward Island
+Neufundland @-52.7,47.56 @-57.9,48.95 @-55.5,49.5
+Labrador @-60.3,53.3 @-61.7,56.5
+Yukon =Yukon
+Nordwestterritorien =Northwest Territories
+Keewatin @-92.1,62.8 @-96,64.3 @-108,67.5
+Baffinland @-68.5,63.75 @-83,69 @-78,72.7
+Arktische Inseln @-95,74.7 @-85,79 @-106,69.1 @-105,77
+== SPM
+Saint-Pierre und Miquelon @-56.2,46.8
+== BMU
+Bermuda @-64.8,32.3
+== MEX
+Mexiko-Stadt =Distrito Federal,México,Morelos,Puebla,Tlaxcala,Hidalgo
+Veracruz =Veracruz,Tabasco
+Oaxaca =Oaxaca,Guerrero
+Chiapas =Chiapas
+Yucatán =Yucatán,Campeche,Quintana Roo
+Jalisco =Jalisco,Colima,Nayarit,Michoacán
+Bajío =Guanajuato,Querétaro,Aguascalientes,Zacatecas,San Luis Potosí
+Monterrey =Nuevo León,Tamaulipas,Coahuila
+Chihuahua =Chihuahua,Durango
+Sonora =Sonora,Sinaloa
+Niederkalifornien =Baja California,Baja California Sur
+== GTM
+Guatemala @-90.5,14.6
+== BLZ
+Britisch-Honduras @-88.5,17.2
+== HND
+Honduras @-87.2,14.1
+== SLV
+El Salvador @-89.2,13.7
+== NIC
+Nicaragua @-86.3,12.1
+== CRI
+Costa Rica @-84.1,9.9
+== PAN
+Panama @-79.5,9.0
+== CUB USG
+Havanna @-82.4,23.1 @-81.6,23.0 @-83.7,22.4 @-79.97,22.4
+Oriente @-75.8,20.0 @-77.9,21.4 @-76.6,20.4 @-75.2,20.1
+== JAM CYM
+Jamaika @-76.8,18.0
+== HTI
+Haiti @-72.3,18.5
+== DOM
+Dominikanische Republik @-69.9,18.5
+== BHS TCA
+Bahamas @-77.3,25.1
+== TTO
+Trinidad @-61.5,10.6
+== BRB LCA VCT GRD DMA ATG KNA MSR AIA VGB
+Britische Antillen @-59.6,13.1 @-61,13.9 @-61.8,17.1 @-61.35,15.4
+== CUW ABW
+Niederländische Antillen @-69,12.2
+== COL
+Bogotá @-74.1,4.6 @-73.6,4.15 @-75.2,4.4 @-73.4,5.5 @-75.3,2.9 @-72.4,5.3
+Medellín @-75.57,6.25 @-73.1,7.1 @-76.65,5.7 @-75.7,4.8 @-72.5,7.9
+Cartagena @-75.5,10.4 @-74.8,10.98 @-72.9,11.5 @-75.9,8.76 @-73.25,10.5
+Cali @-76.5,3.4 @-77.3,1.2 @-76.6,2.45
+Amazonien-Kolumbien @-69.9,-4.2 @-70.2,1.25 @-75.6,1.6 @-72.6,2.57 @-67.9,3.86 @-67.5,6.19 @-70.76,7.08 @-76.6,1.15
+== VEN
+Caracas =Distrito Capital,Vargas,Miranda,Aragua,Carabobo,Yaracuy,Cojedes,Guárico
+Maracaibo =Zulia,Falcón,Lara,Trujillo,Mérida,Táchira
+Llanos =Apure,Barinas,Portuguesa
+Orinoco =Anzoátegui,Sucre,Monagas,Nueva Esparta,Delta Amacuro
+Bolívar-Amazonas =Bolívar,Amazonas
+-- Dependencias Federales,?
+== GUY
+Britisch-Guayana @-58.2,6.8
+== SUR
+Niederländisch-Guayana @-55.2,5.8
+== ECU
+Quito =Pichincha,Imbabura,Carchi,Cotopaxi,Tungurahua,Chimborazo,Bolivar,Napo,Sucumbios,Orellana,Pastaza,Morona Santiago,Santo Domingo de los Tsáchilas
+Guayaquil =Guayas,Santa Elena,Los Rios,Manabi,El Oro,Esmeraldas,Azuay,Cañar,Loja,Zamora Chinchipe
+Galápagos =Galápagos
+== PER
+Lima =Lima,Lima Province,Callao,Ica,Áncash
+Trujillo =La Libertad,Lambayeque,Piura,Tumbes,Cajamarca
+Iquitos =Loreto
+Montaña =Amazonas,San Martín,Ucayali,Huánuco
+Cusco =Cusco,Madre de Dios,Puno,Apurímac
+Ayacucho =Ayacucho,Huancavelica,Junín,Pasco
+Arequipa =Arequipa,Moquegua,Tacna
+== BOL
+La Paz =La Paz,Oruro
+Potosí =Potosí,Chuquisaca,Tarija
+Cochabamba =Cochabamba
+Santa Cruz =Santa Cruz
+Beni =El Beni,Pando
+== PRY
+Asunción =Asunción,Central,Cordillera,Paraguarí,Guairá,Caaguazú,Caazapá,Misiones,Ñeembucú,Itapúa,Alto Paraná,Canindeyú,San Pedro,Concepción,Amambay
+Chaco Boreal =Boquerón,Alto Paraguay,Presidente Hayes
+== CHL
+Tarapacá =Arica y Parinacota,Tarapacá
+Antofagasta =Antofagasta
+Atacama =Atacama,Coquimbo
+Santiago =Región Metropolitana de Santiago,Valparaíso,Libertador General Bernardo O'Higgins,Maule
+Concepción =Ñuble,Bío-Bío,La Araucanía,Los Ríos,Los Lagos
+Magallanes =Aisén del General Carlos Ibáñez del Campo,Magallanes y Antártica Chilena
+== ARG
+Buenos Aires @-58.4,-34.6 @-57.95,-34.9 @-60,-34.6 @-58.5,-33.9
+Pampa Húmeda @-62.27,-38.72 @-57.55,-38.0 @-59.13,-37.3 @-61.9,-36.6
+La Pampa =La Pampa,San Luis
+Rosario =Santa Fe,Entre Ríos
+Córdoba =Córdoba
+Mendoza =Mendoza,San Juan,La Rioja
+Tucumán =Tucumán,Catamarca,Santiago del Estero
+Salta =Salta,Jujuy
+Gran Chaco =Chaco,Formosa
+Corrientes =Corrientes,Misiones
+Nordpatagonien =Neuquén,Río Negro
+Chubut =Chubut
+Santa Cruz-Süd =Santa Cruz
+Feuerland =Tierra del Fuego
+== URY
+Uruguay @-56.2,-34.9
+== FLK SGS
+Falklandinseln @-58,-51.7
+== BRA
+adm
+Goiás =Goiás,Distrito Federal
+Nordosten =Rio Grande do Norte,Paraíba
+Pernambuco =Pernambuco,Alagoas,Sergipe
+Westamazonas @-66,-3.5 @-68,-6 @-67,0
+Manaus @-60,-3.1 @-60,-6 @-58,-3
+Nordpará @-48.5,-1.45 @-52,-1 @-54.7,-2.44 @-49.6,-3
+Südpará @-51,-7.5 @-56,-7.5 @-52.2,-5
+== AUS CSI
+Perth @115.86,-31.95 @121.5,-30.75 @117.9,-35 @121.9,-33.86 @114.6,-28.8 @124,-31
+Nordwestaustralien @122.2,-17.95 @118.6,-20.3 @125,-25 @127,-17
+Darwin @130.84,-12.46 @132.3,-14.5 @136.5,-13
+Alice Springs @133.88,-23.7 @134,-20
+Südaustralien =South Australia
+Brisbane @153.0,-27.5 @151,-26 @150.5,-23.4 @146.3,-26.4
+Nordqueensland @146.8,-19.25 @145.77,-16.9 @139.5,-20.7 @142.5,-12.5 @143,-22
+Sydney @151.2,-33.87 @151.75,-32.9 @150.9,-31.1 @152.9,-30.3 =Australian Capital Territory,Jervis Bay Territory
+Riverina @147.35,-35.1 @141.5,-32 @146,-31
+Victoria =Victoria
+Tasmanien =Tasmania
+-- Macquarie Island,Lord Howe Island
+== NZL
+Nordinsel @174.76,-36.85 @174.8,-41.2 @176.9,-39.5 @175.3,-37.8 @174.1,-39.1 @178,-38.7 @174.3,-35.7
+Südinsel @172.63,-43.53 @170.5,-45.87 @168.35,-46.4 @171.2,-42.45 @173.95,-41.5 @173.28,-41.3
+-- Chatham Islands
+== FJI
+Fidschi @178,-17.9
+== NCL
+Neukaledonien @165.5,-21.3
+== VUT
+Neue Hebriden @167,-16
+== WSM ASM
+Samoa @-172,-13.7
+== TON
+Tonga @-175.2,-21.1
+== PYF
+Französisch-Polynesien @-149.5,-17.6
+== KIR TUV
+Gilbertinseln @173,1.4
+== GUM
+Guam @144.8,13.45
+== MNP
+Marianen @145.75,15.2
+== FSM
+Karolinen @158.2,6.9
+== PLW
+Palau @134.6,7.5
+== MHL
+Marshallinseln @171.2,7.1
+== NRU
+Nauru @166.9,-0.5
+== UMI
+Wake @166.6,19.3
+Midway @-177.4,28.2
