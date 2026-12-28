@@ -2,7 +2,8 @@
 import type { GameState, Ideo, Peace, Tag, War } from './types';
 import { W } from './world';
 import { C, RT, addRel, alive, atWar, borders, enemies, factionOf, friends, hasPact, isMajor, log, mod, name, nid, opinion, reindex, sideOf, touch, warsOf } from './core';
-import { clamp, rnd } from './util';
+import { clamp, rnd, yearOf } from './util';
+import { capitalOf } from '../data/capitals';
 import { AUTONOMY } from '../data/rules';
 import { derive } from './economy';
 import { surrender, surrenderLimit } from './military';
@@ -143,7 +144,7 @@ export function playerPeaceDone(s: GameState) { const p = s.peace; if (!p || p.o
 /** Staaten freigeben, deren Kerngebiete unter fremder Herrschaft stehen */
 /** Völker ohne eigenen Staat; ein Volk, dem das ganze Land gehört, ist kein fremdes */
 export function releasable(s: GameState, t: Tag): Tag[] { const r = new Set<Tag>(); for (const i of RT.owned[t] ?? []) for (const k of s.prov[i].cores) if (k !== t && s.countries[k] && !alive(s, k)) r.add(k); const own = RT.owned[t] ?? []; return [...r].filter(k => own.some(i => !s.prov[i].cores.includes(k))); }
-export function release(s: GameState, from: Tag, t: Tag, autonomy = -1) { const c = C(s, t); if (!c) return; const l = (RT.owned[from] ?? []).filter(i => s.prov[i].cores.includes(t)); if (!l.length) return; transfer(s, l, t, true); c.cap0 = false; if (s.prov[c.cap]?.o !== t) c.cap = l.sort((a, b) => s.prov[b].vp - s.prov[a].vp)[0]; c.stab = 55; c.ws = 40; c.stock.inf = 2500; c.gdppc = Math.max(c.gdppc, C(s, from).gdppc * .7); if (autonomy >= 0) puppet(s, from, t, autonomy); derive(s, t); log(s, 'politik', `${c.name} wird ${autonomy >= 0 ? AUTONOMY[autonomy] + ' von ' + name(s, from) : 'unabhängig'}.`, [from, t], 2); addRel(s, from, t, 40); }
+export function release(s: GameState, from: Tag, t: Tag, autonomy = -1) { const c = C(s, t); if (!c) return; const l = (RT.owned[from] ?? []).filter(i => s.prov[i].cores.includes(t)); if (!l.length) return; transfer(s, l, t, true); c.cap0 = false; const seat = W.ix[capitalOf(t, yearOf(s.day))]; if (l.includes(seat)) c.cap = seat; else if (s.prov[c.cap]?.o !== t) c.cap = l.sort((a, b) => s.prov[b].vp - s.prov[a].vp)[0]; c.stab = 55; c.ws = 40; c.stock.inf = 2500; c.gdppc = Math.max(c.gdppc, C(s, from).gdppc * .7); if (autonomy >= 0) puppet(s, from, t, autonomy); derive(s, t); log(s, 'politik', `${c.name} wird ${autonomy >= 0 ? AUTONOMY[autonomy] + ' von ' + name(s, from) : 'unabhängig'}.`, [from, t], 2); addRel(s, from, t, 40); }
 function releaseAll(s: GameState, t: Tag) { for (const r of releasable(s, t)) if ((RT.owned[t] ?? []).some(i => s.prov[i].cores.includes(r) && s.prov[i].cores[0] !== t)) release(s, t, r); }
 /** Kriegsende prüfen: Eine Seite hat keine handlungsfähigen Mitglieder mehr. */
 export function checkWarEnd(s: GameState) { if (s.peace) return; for (const w of [...s.wars]) { const ok = (l: Tag[]) => l.some(t => alive(s, t) && !C(s, t).cap0 && (!C(s, t).overlord || !l.includes(C(s, t).overlord!))); const a = ok(w.att), d = ok(w.def); if (a && d) continue; if (!a && !d) { endWar(s, w); continue; } startPeace(s, w, a ? 'att' : 'def'); if (s.peace) return; } }

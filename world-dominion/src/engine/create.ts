@@ -1,4 +1,5 @@
 /** Erzeugt aus einer Szenariodefinition einen vollständigen Spielzustand. */
+import { capitalOf } from '../data/capitals';
 import type { Country, DivType, GameState, Ideo, Province, Tag, WarShip } from './types';
 import { DIVS, IDEOS } from './types';
 import { SPLIT, W, setEra } from './world';
@@ -56,7 +57,7 @@ export function createGame(def: ScenarioDef, o: NewGame): GameState {
   for (const t of tags) s.countries[t] = mkCountry(s, t, cd[t], y);
   touch(); reindex(s);
   // Einkommen, Hauptstadt, Siegpunkte
-  for (const t of tags) { const c = C(s, t), l = RT.owned[t] ?? []; if (!l.length) { c.gdppc = 700; const r = W.ix[cd[t]?.cap ?? COUNTRIES[t].cap]; c.cap = r; continue; } let a = 0, b = 0; for (const i of l) { a += prov[i].pop * pcs[i]; b += prov[i].pop; } c.gdppc = cd[t]?.gdp ?? a / b; const cap = W.ix[cd[t]?.cap ?? COUNTRIES[t].cap]; c.cap = cap !== undefined && prov[cap].o === t ? cap : [...l].sort((q, w) => prov[w].pop - prov[q].pop)[0]; }
+  for (const t of tags) { const c = C(s, t), l = RT.owned[t] ?? []; if (!l.length) { c.gdppc = 700; const r = W.ix[cd[t]?.cap ?? capitalOf(t, def.year)]; c.cap = r; continue; } let a = 0, b = 0; for (const i of l) { a += prov[i].pop * pcs[i]; b += prov[i].pop; } c.gdppc = cd[t]?.gdp ?? a / b; const cap = W.ix[cd[t]?.cap ?? capitalOf(t, def.year)]; c.cap = cap !== undefined && prov[cap].o === t ? cap : [...l].sort((q, w) => prov[w].pop - prov[q].pop)[0]; }
   prov.forEach((p, i) => { const core = p.cores.includes(p.o); p.vp = Math.round(Math.min(9, Math.sqrt(p.pop / 1000) * 1.7 * (.6 + .6 * Math.min(1, pcs[i] / fr))) + (core ? .5 : -.4) + (W.P[i].port > 2 ? 1 : 0)); if (p.vp < 0) p.vp = 0; });
   for (const t of tags) if (RT.owned[t]?.length) { const tot = RT.owned[t].reduce((a, i) => a + (prov[i].cores.includes(t) ? prov[i].pop : prov[i].pop * .15), 0) / 1000; prov[C(s, t).cap].vp += Math.round(5 + Math.min(20, Math.sqrt(tot) * 1.6)); }
   // Fabriken

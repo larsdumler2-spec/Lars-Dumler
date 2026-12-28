@@ -8,6 +8,8 @@ import { RES } from '../engine/types';
 import { supplyCap } from '../engine/military';
 import { zonePower } from '../engine/navy';
 import { DIV } from '../data/rules';
+import { yearOf } from '../engine/util';
+import { seatOf } from '../data/capitals';
 import type { Gliederung } from '../data/regionen';
 import type { Mode } from './store';
 
@@ -38,7 +40,7 @@ export function gameSource(s: GameState, mode: Mode, focus: Tag, names: Record<s
   const f = fillers[mode]; const col = (i: number) => C(s, P[i].o)?.color ?? NONE; const caps = new Set<number>(); for (const t in s.countries) if (alive(s, t)) caps.add(C(s, t).cap);
   let zs: ((z: number) => string | null) | undefined; if (mode === 'see') zs = z => { const p = zonePower(s, s.player, z); return p.own <= 0 && p.foe <= 0 ? 'rgba(210,225,235,.05)' : p.own > p.foe * 1.2 ? 'rgba(84,146,190,.42)' : p.foe > p.own * 1.2 ? 'rgba(176,58,46,.42)' : 'rgba(208,160,70,.38)'; };
   return {
-    prov: P, player: s.player, terrain: mode === 'gelaende', capitals: caps, color: t => C(s, t)?.color ?? NONE, name: t => C(s, t)?.name ?? '', adj: t => C(s, t)?.adj ?? '', region: reg?.of, regions: reg?.list, regionMode: mode === 'regionen', cap: t => C(s, t)?.cap ?? 0, cityName: n => names[n] ?? n,
+    prov: P, player: s.player, terrain: mode === 'gelaende', capitals: caps, seat: i => seatOf(W.P[i].key, yearOf(s.day)), color: t => C(s, t)?.color ?? NONE, name: t => C(s, t)?.name ?? '', adj: t => C(s, t)?.adj ?? '', region: reg?.of, regions: reg?.list, regionMode: mode === 'regionen', cap: t => C(s, t)?.cap ?? 0, cityName: n => names[n] ?? n,
     fill: mode === 'gelaende' ? undefined : f ?? col, zoneFill: zs, hatch: i => { const p = P[i]; return p.c === p.o ? null : mode === 'politisch' || mode === 'gelaende' || mode === 'regionen' ? (C(s, p.c)?.color ?? '#333') : null; },
     ver: () => `${RT.ver}:${mode}:${mode === 'diplomatie' ? focus : ''}:${mode === 'nachschub' || mode === 'see' ? Math.floor(s.day / 3) : ['politisch', 'regionen', 'gelaende', 'ideologie', 'buendnis'].includes(mode) ? '' : Math.floor(s.day / 30)}#`,
   };

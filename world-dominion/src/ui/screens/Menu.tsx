@@ -8,6 +8,7 @@ import { MapView, type MapSource } from '../../map/view';
 import { W } from '../../engine/world';
 import { SCENARIOS } from '../../scenarios';
 import { parseOwners } from '../../engine/create';
+import { capitalOf, seatOf } from '../../data/capitals';
 import { COUNTRIES } from '../../data/countries';
 import { t, type Key } from '../../i18n';
 import { getSave, listSaves, type SaveMeta } from '../../save/db';
@@ -17,8 +18,8 @@ import type { ScenarioDef } from '../../scenarios/types';
 
 /** Nur Eigentümer, Namen und Farben eines Szenarios, ohne Simulation */
 export function staticSource(def: ScenarioDef, labels = true): MapSource {
-  const own = parseOwners(def.owners), cd = Object.fromEntries(def.c.map(c => [c.tag, c])); const caps = new Set<number>(); for (const t of new Set(own)) { const k = W.ix[cd[t!]?.cap ?? COUNTRIES[t!]?.cap]; if (k !== undefined) caps.add(k); } const prov = own.map(o => ({ o: o!, c: o! }));
-  return { prov, ver: () => def.id + '#', labels, capitals: caps, color: k => cd[k]?.color ?? COUNTRIES[k]?.color ?? '#999', name: k => cd[k]?.name ?? COUNTRIES[k]?.name ?? k, adj: k => cd[k]?.adj ?? COUNTRIES[k]?.adj ?? '', cap: k => W.ix[cd[k]?.cap ?? COUNTRIES[k]?.cap] ?? 0 };
+  const own = parseOwners(def.owners), cd = Object.fromEntries(def.c.map(c => [c.tag, c])); const caps = new Set<number>(); for (const t of new Set(own)) { const k = W.ix[cd[t!]?.cap ?? capitalOf(t!, def.year)]; if (k !== undefined) caps.add(k); } const prov = own.map(o => ({ o: o!, c: o! }));
+  return { prov, ver: () => def.id + '#', labels, capitals: caps, seat: p => seatOf(W.P[p].key, def.year), color: k => cd[k]?.color ?? COUNTRIES[k]?.color ?? '#999', name: k => cd[k]?.name ?? COUNTRIES[k]?.name ?? k, adj: k => cd[k]?.adj ?? COUNTRIES[k]?.adj ?? '', cap: k => W.ix[cd[k]?.cap ?? capitalOf(k, def.year)] ?? 0 };
 }
 const SPOTS: [number, number][] = []; const PLACES = ['London', 'Berlin', 'Moskau', 'Konstantinopel', 'Istanbul', 'Kairo', 'Neu-Delhi', 'Tokio', 'Washington, D.C.', 'Rio de Janeiro', 'Kapstadt', 'Peking', 'Paris', 'Rom', 'Singapur', 'New York City', 'Madrid', 'Warschau', 'Wien'];
 /** Lebender Kartenhintergrund: Grenzen wechseln durch die Epochen, Nachrichtenlinien und Marker pulsieren. */

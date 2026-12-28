@@ -11,7 +11,7 @@ export interface Marker { x: number; y: number; draw(g: CanvasRenderingContext2D
 /** Was die Karte vom Spiel wissen muss; so kann dieselbe Ansicht Hauptmenü, Editor und Partie darstellen. */
 export interface MapSource {
   prov: { o: string; c: string }[]; ver(): string; color(t: string): string; name(t: string): string; adj(t: string): string; cap(t: string): number;
-  fill?(i: number): string | null; zoneFill?(z: number): string | null; hatch?(i: number): string | null; player?: string; labels?: boolean; cityName?(n: string): string | null; capitals?: Set<number>; terrain?: boolean; dim?: boolean; region?: Int16Array; regions?: { id: number; name: string; x: number; y: number; p: number[] }[]; regionMode?: boolean;
+  fill?(i: number): string | null; zoneFill?(z: number): string | null; hatch?(i: number): string | null; player?: string; labels?: boolean; cityName?(n: string): string | null; capitals?: Set<number>; seat?(p: number): string | undefined; terrain?: boolean; dim?: boolean; region?: Int16Array; regions?: { id: number; name: string; x: number; y: number; p: number[] }[]; regionMode?: boolean;
 }
 export interface City { n: string; x: number; y: number; pop: number; p: number; rank: number; cap: boolean; en?: string }
 const clamp = (v: number, a: number, b: number) => v < a ? a : v > b ? b : v;
@@ -125,7 +125,9 @@ export class MapView {
   private ext = new WeakMap<object, number[]>();
   /** Mittelpunkt und Ausdehnung des größten Teils einer Region */
   private regExt(r: { p: number[]; x: number; y: number }): number[] { let e = this.ext.get(r); if (e) return e; let x = 0, y = 0, w = 0; for (const i of r.p) { const q = this.W.P[i]; x += q.x * q.km; y += q.y * q.km; w += q.km; } x /= w; y /= w; let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const i of r.p) { const q = this.W.P[i], u = Math.sqrt(q.km) * .9 / Math.max(.25, Math.cos(q.lat * Math.PI / 180)); a = Math.min(a, q.x - u); b = Math.max(b, q.x + u); c = Math.min(c, q.y - u); d = Math.max(d, q.y + u); } e = [x, y, b - a, d - c]; this.ext.set(r, e); return e; }
-  private capC = new Map<number, City | null>(); capCity(p: number): City | null { let r = this.capC.get(p); if (r === undefined) { const l = this.cities.filter(c => c.p === p).sort((a, b) => a.rank - b.rank || b.pop - a.pop); r = l[0] ?? null; this.capC.set(p, r); } return r; }
+  private capC = new Map<string, City | null>();
+  /** Stadt, die den Hauptstadtstern trägt: Vorgabe des Szenariojahrs, sonst heutige Hauptstadt, sonst größte Stadt der Provinz */
+  capCity(p: number): City | null { const want = this.src?.seat?.(p), k = p + '|' + (want ?? ''); let r = this.capC.get(k); if (r === undefined) { const l = this.cities.filter(c => c.p === p).sort((a, b) => +(b.n === want) - +(a.n === want) || +b.cap - +a.cap || a.rank - b.rank || b.pop - a.pop); r = l[0] ?? null; this.capC.set(k, r); } return r; }
   private renderTop(t: number) {
     const g = this.top.getContext('2d')!, D = this.dpr, z = this.cam.z; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.top.width, this.top.height); const s = this.src!; const lod = z < .16 ? 1 : 0;
     this.each(this.cam, this.vw, this.vh, D, g, () => { const px = 1 / z; g.lineJoin = 'round'; if (this.selTag && !s.player || this.selTag && this.selTag !== s.player) { const p = new Path2D(); for (const a of this.geo.arcs) { if (a.a < 0) continue; const x = s.prov[a.a].o === this.selTag, y = a.b >= 0 && s.prov[a.b].o === this.selTag; if (x !== y) p.addPath(arcPath(a, lod)); } g.strokeStyle = 'rgba(255,244,214,.9)'; g.lineWidth = px * 2.2; g.stroke(p); }

@@ -71,6 +71,7 @@ Die Spiel-Engine kennt weder Browser noch Oberfläche. Ein Spielstand ist ein re
 | Spiel-Engine | `src/engine/` – `sim.ts` (Tagesablauf), `types.ts` (Datenmodell), `create.ts` (Partie anlegen) |
 | Weltkarte | `src/map/` (Darstellung), `src/engine/world.ts` (Nachbarschaft, Seewege), `src/ui/mapmodes.ts` (Kartenmodi), `src/map/terrain.ts` (Geländekacheln, WebGL-Mischung mit Canvas-Ersatzweg), `src/ui/figuren.ts` (Truppenfiguren) |
 | Historische Szenarien | `src/scenarios/` – `s1936/` (Hauptszenario), `early.ts`, `wars.ts`, `late.ts`, `custom.ts` (eigene Szenarien) |
+| Hauptstädte nach Jahr | `src/data/capitals.ts` |
 | Länder | `src/data/countries.ts`, `src/data/spirits.ts` (Merkmale) |
 | Provinzen | `src/data/generated/world.json`, erzeugt aus `tools/map/` |
 | Bundesländer und Regionen | `src/data/regionen.ts` (historische Gliederung nach Jahr), `src/data/generated/regionen.json` (heutige Einheiten) |
@@ -109,7 +110,7 @@ npm run build && npm run test:e2e   # Bedienung im echten Browser
 
 - `simulation`, `krieg`, `wirtschaft`, `politik`, `editor`: Regeln der Engine, unter anderem gleicher Verlauf bei gleichem Startwert, Fortsetzen nach dem Laden, Feldzug bis zur Friedenskonferenz.
 - `szenarien`: prüft jedes Szenario auf vollständige Grenzen, gültige Verweise und 60 lauffähige Spieltage.
-- `grenzen`, `regionen`: Stichproben historischer Grenzen je Szenario (etwa Königsberg, Kattowitz, Elsass-Lothringen), Umrechnung alter Spielstände, vollständige Gliederung in Regionen.
+- `grenzen`, `regionen`, `hauptstaedte`: Stichproben historischer Grenzen und Hauptstädte je Szenario (etwa Königsberg, Kattowitz, Sankt Petersburg), Umrechnung alter Spielstände, vollständige Gliederung in Regionen.
 - `e2e/smoke.mjs`: bedient das gebaute Spiel in Chromium (Menü, Einweisung, Feldzug-Tutorial, Regionen, Klangprobe, Krieg und Frieden, Speichern und Laden, Kartenmodi, Editor, Handyansicht). Dafür muss [Playwright](https://playwright.dev) verfügbar sein; es gehört bewusst nicht zu den Abhängigkeiten: `npm install --no-save playwright && npx playwright install chromium`.
 
 ## Kartendaten
