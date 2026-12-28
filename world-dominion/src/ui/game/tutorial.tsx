@@ -1,25 +1,82 @@
-/** Geführte Einweisung: Jeder Schritt wird durch eine echte Handlung im Spiel abgeschlossen. */
-import { useEffect } from 'react';
+/** Geführte Übungen: Jeder Schritt wird durch eine echte Handlung im Spiel abgeschlossen. */
+import { useEffect, useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { app } from '../store';
 import { Btn } from '../kit';
-import { C } from '../../engine/core';
+import { C, RT, alive, atWar, reindex, touch } from '../../engine/core';
+import { addPact } from '../../engine/diplomacy';
+import { W } from '../../engine/world';
+import { surrender, surrenderLimit } from '../../engine/military';
 import { setSetting } from '../../save/settings';
-interface St { t: string; x: string; ok?: () => boolean; hint?: string }
+import { sfx } from '../audio';
+import type { MapView } from '../../map/view';
+
+type Hl = [css: string, text?: string][];
+interface St { t: string; x: string; ok?: () => boolean; hint?: string; touch?: string; live?: () => string; show?: [string, () => void]; hl?: Hl; mark?: () => number[] }
 let d0 = 0;
-export const STEPS: St[] = [
+const S = () => app.s!;
+export const EINWEISUNG: St[] = [
   { t: 'Willkommen im Amt', x: 'Du regierst ab heute die Türkei des Jahres 1936: klein genug für den Einstieg, wichtig genug für die Weltpolitik. Ziehe die Karte mit gedrückter Maustaste oder dem Finger, zoome mit dem Mausrad oder zwei Fingern.' },
   { t: 'Provinzen lesen', x: 'Klicke eine deiner Provinzen an. Rechts erscheinen Einwohner, Ausbau, Vorkommen und Truppen.', ok: () => app.tasks.has('provinz') },
-  { t: 'Eine Agenda beschließen', x: 'Die Nationale Agenda ist dein politisches Programm. Öffne links „Agenda“, wähle ein freies Vorhaben und beginne es.', ok: () => !!C(app.s!, app.s!.player).cur },
-  { t: 'Bauen', x: 'Öffne „Wirtschaft“, wähle ein Gebäude und klicke dafür eine eigene Provinz auf der Karte an. Freie Zivilfabriken arbeiten die Liste von oben nach unten ab.', ok: () => app.tasks.has('bau') },
-  { t: 'Forschen', x: 'Unter „Forschung“ vergibst du Aufträge an deine Forschungsgruppen. Wähle eine Technik, die etwa ins aktuelle Jahr passt.', ok: () => app.tasks.has('forschung') },
-  { t: 'Rüsten', x: 'Unter „Rüstung“ verteilst du Fabriken auf Waffen. Verändere eine Fertigungslinie mit Plus oder Minus.', ok: () => app.tasks.has('ruestung') },
-  { t: 'Divisionen ausheben', x: 'Öffne „Heer → Aushebung“ und beginne die Ausbildung einer Division.', ok: () => app.tasks.has('aushebung') },
+  { t: 'Eine Agenda beschließen', x: 'Die Nationale Agenda ist dein politisches Programm. Öffne links „Agenda“, wähle ein freies Vorhaben und beginne es.', ok: () => !!C(S(), S().player).cur, hl: [['.detail .btn.pri'], ['.focus.f-frei'], ['.rail button', 'Agenda']] },
+  { t: 'Bauen', x: 'Öffne „Wirtschaft“, wähle ein Gebäude und klicke dafür eine eigene Provinz auf der Karte an. Freie Zivilfabriken arbeiten die Liste von oben nach unten ab.', ok: () => app.tasks.has('bau'), hl: [['.pickb'], ['.rail button', 'Wirtschaft']] },
+  { t: 'Forschen', x: 'Unter „Forschung“ vergibst du Aufträge an deine Forschungsgruppen. Wähle eine Technik, die etwa ins aktuelle Jahr passt.', ok: () => app.tasks.has('forschung'), hl: [['.tech.ok'], ['.rail button', 'Forschung']] },
+  { t: 'Rüsten', x: 'Unter „Rüstung“ verteilst du Fabriken auf Waffen. Verändere eine Fertigungslinie mit Plus oder Minus.', ok: () => app.tasks.has('ruestung'), hl: [['.line button:not([disabled])'], ['.rail button', 'Rüstung']] },
+  { t: 'Divisionen ausheben', x: 'Öffne „Heer → Aushebung“ und beginne die Ausbildung einer Division.', ok: () => app.tasks.has('aushebung'), hl: [['.panel table .btn'], ['.panel .tabs button', 'Aushebung'], ['.rail button', 'Heer']] },
   { t: 'Truppen führen', x: 'Klicke ein goldenes Verbandszeichen an und schicke es mit Rechtsklick in eine andere eigene Provinz. Auf dem Touchscreen: „Marschieren“, dann Ziel antippen.', ok: () => app.tasks.has('marsch') },
-  { t: 'Die Zeit läuft', x: 'Drücke die Leertaste oder den Knopf oben rechts und lass einen Monat vergehen. Bei wichtigen Entscheidungen hält das Spiel von selbst an.', ok: () => app.s!.day - d0 >= 30, hint: 'Schneller geht es mit den Stufen 3 bis 5.' },
-  { t: 'Krieg führen', x: 'Für einen Krieg brauchst du einen Kriegsgrund (rechte Seitentafel eines Staates). Im Krieg kannst du jede Division selbst lenken oder unter „Heer“ eine Armee „selbstständig führen“ lassen. Achte auf Nachschub, Gelände und Kräfteverhältnis.' },
+  { t: 'Die Zeit läuft', x: 'Drücke die Leertaste oder den Knopf oben rechts und lass einen Monat vergehen. Bei wichtigen Entscheidungen hält das Spiel von selbst an.', ok: () => S().day - d0 >= 30, hint: 'Schneller geht es mit den Stufen 3 bis 5.', hl: [['.time .pp.on']] },
+  { t: 'Krieg führen', x: 'Für einen Krieg brauchst du einen Kriegsgrund (rechte Seitentafel eines Staates). Den ganzen Ablauf vom Kriegsgrund bis zum Frieden übst du im zweiten Teil des Tutorials, dem „Feldzug“. Nachschlagen kannst du ihn jederzeit im Kriegshandbuch (Taste ?).' },
   { t: 'Du bist bereit', x: 'Probiere die Kartenmodi unten links aus, lies die Chronik und behalte die Weltspannung im Blick. Die Partie läuft normal weiter, du kannst sie jederzeit speichern.' },
 ];
+
+/* Feldzug: Preußen gegen die Hessischen Staaten, 1860 */
+const ME = 'PRE', FOE = 'HES', VIA = 'THU', WANT = 6;
+const war = () => atWar(S(), ME, FOE), gone = () => !alive(S(), FOE) || !!S().countries[FOE]?.cap0, past = () => war() || gone();
+const goal = () => C(S(), ME).goals.find(g => g.target === FOE);
+const rim = () => [ME, VIA].flatMap(t => RT.ctrl[t] ?? []).filter(i => W.P[i].adj.some(n => S().prov[n].o === FOE));
+const atRim = () => { const r = new Set(rim()); return (RT.divs[ME] ?? []).filter(d => r.has(d.p)); };
+const toRim = () => { const r = new Set(rim()); return (RT.divs[ME] ?? []).filter(d => d.path.length && r.has(d.path[d.path.length - 1])); };
+const foeProv = () => (RT.owned[FOE] ?? []).filter(i => S().prov[i].c !== ME);
+const taken = () => (RT.ctrl[ME] ?? []).some(i => S().prov[i].o === FOE);
+const attacking = () => (RT.divs[ME] ?? []).some(d => d.path.length > 0 && d.path[0] >= 0 && S().prov[d.path[0]].c === FOE);
+const look = (z = .3) => { const c = W.P[C(S(), FOE).cap]; app.view?.flyTo(c.x, c.y - (innerWidth < 860 ? 60 : 130) / z, z); };
+const openFoe = () => { app.ministry = null; app.side = { k: 'land', t: FOE }; look(innerWidth < 860 ? .16 : .24); app.bump(); };
+const pct = (v: number) => Math.max(0, Math.min(100, Math.round(v * 100)));
+export const FELDZUG: St[] = [
+  { t: 'Der Auftrag', x: 'Du führst Preußen im Jahr 1860. Dein Staat ist in zwei Hälften geteilt, dazwischen liegen unter anderem die Hessischen Staaten mit drei Divisionen. Historisch annektierte Preußen Kurhessen, Nassau und Frankfurt nach dem Krieg von 1866. Du spielst diesen Feldzug jetzt Schritt für Schritt durch. Der Ablauf ist in jedem Szenario derselbe.', hint: 'Gold umrandete Knöpfe zeigen dir jeweils, wo es weitergeht.', show: ['Gebiet zeigen', () => look()], mark: foeProv },
+  { t: 'Den Gegner auskundschaften', x: 'Klicke mit der rechten Maustaste auf das markierte Hessen. Rechts öffnet sich die Staatstafel. Wichtig sind drei Dinge: Zahl der Divisionen, Bündnis und Kriegsunterstützung. Verbündete und Garantiemächte würden mitkämpfen, Hessen hat keine.', touch: 'Tippe eine markierte Provinz an und dann auf den Namen des Eigentümers.', ok: () => app.side?.k === 'land' && app.side.t === FOE || !!goal() || past(), show: ['Tafel öffnen', openFoe], mark: foeProv },
+  { t: 'Kriegsgrund vorbereiten', x: 'Ohne Kriegsgrund kein Krieg. Klicke in der Staatstafel auf „Kriegsgrund vorbereiten“. Das kostet 60 politische Macht und dauert rund 110 Tage. Diese Zeit nutzt du für die Mobilmachung.', ok: () => !!goal() || past(), show: ['Tafel öffnen', openFoe], hl: [['.actb', 'Kriegsgrund vorbereiten']] },
+  { t: 'Mobilmachung: das Gesetz', x: 'Öffne „Politik → Gesetze → Wehrverfassung“ und beschließe die „Allgemeine Wehrpflicht“. Damit darf ein größerer Teil der Bevölkerung eingezogen werden. Die Stufen darüber gibt es nur im Krieg, jede kostet Stabilität.', ok: () => C(S(), ME).laws.wehr >= 3, hl: [['.lawopts button', 'Allgemeine Wehrpflicht'], ['.law > button', 'Wehrverfassung'], ['.panel .tabs button', 'Gesetze'], ['.rail button', 'Politik']], hint: 'Für diese Übung hast du zusätzliche politische Macht erhalten.' },
+  { t: 'Mobilmachung: die Rüstung', x: 'Öffne „Rüstung“ und weise mit Plus Fabriken der Infanterieausrüstung oder den Geschützen zu. Neue Divisionen werden nur fertig, wenn ihre Ausrüstung im Lager liegt.', ok: () => app.tasks.has('ruestung') || !!C(S(), ME).autoProd, hint: 'Sind alle Fabriken belegt, nimm sie einer anderen Linie weg oder kreuze „Fertigung dem Ministerium überlassen“ an.', hl: [['.panel .line button:not([disabled])'], ['.rail button', 'Rüstung']] },
+  { t: 'Mobilmachung: neue Divisionen', x: 'Öffne „Heer → Aushebung“ und klicke bei der Infanteriedivision auf „+5“. Die Ausbildung dauert 100 Tage, die fertigen Verbände erscheinen in Berlin.', ok: () => app.tasks.has('aushebung') || past(), hl: [['.panel table .btn'], ['.panel .tabs button', 'Aushebung'], ['.rail button', 'Heer']] },
+  { t: 'Divisionen auswählen', x: 'Wähle jetzt mindestens sechs Divisionen aus. Am schnellsten: „Heer → Armeen → Auswählen“. Oder halte die Umschalttaste und ziehe auf der Karte einen Rahmen um deine goldenen Verbandszeichen.', touch: 'Tippe unter „Heer → Armeen“ auf „Auswählen“.', ok: () => app.sel.size >= WANT || atRim().length + toRim().length >= WANT || past(), live: () => `Gewählt: ${app.sel.size} Divisionen`, hl: [['.panel .army .btn', 'Auswählen'], ['.panel .tabs button', 'Armeen'], ['.rail button', 'Heer']] },
+  { t: 'An die Grenze stellen', x: `Schicke die gewählten Divisionen mit Rechtsklick in eine golden markierte Grenzprovinz. Insgesamt brauchst du dort mindestens ${WANT}, mehr als zwölf je Provinz überfordern den Nachschub. Deine Truppen im Osten nehmen den Weg über Thüringen, das dir für diese Übung Durchmarsch gewährt.`, touch: 'Tippe unten auf „Marschieren“ und danach auf eine markierte Provinz.', hint: 'Stell auch im Westen Truppen bereit: Angriffe aus mehreren Richtungen sind stärker. Mit „Hälfte“ teilst du eine Auswahl auf.', ok: () => atRim().length + toRim().length >= WANT || past(), live: () => `An der Grenze: ${atRim().length}, auf dem Weg: ${toRim().length}`, show: ['Grenze zeigen', () => look(.26)], mark: rim },
+  { t: 'Aufmarsch abwarten', x: 'Starte die Zeit mit der Leertaste und warte, bis der Kriegsgrund bereitsteht und die Truppen angekommen sind. Mit den Tasten 1 bis 5 änderst du das Tempo.', touch: 'Tippe oben auf den runden Startknopf.', ok: () => past() || !!goal()?.ready && atRim().length >= WANT, live: () => { const g = goal(); return `${!g ? 'Kein Kriegsgrund in Arbeit' : g.ready ? 'Kriegsgrund bereit' : `Kriegsgrund in ${Math.ceil(g.days)} Tagen`}, an der Grenze: ${atRim().length} von ${WANT} Divisionen`; }, hl: [['.time .pp.on']], mark: rim },
+  { t: 'Nachschub prüfen', x: 'Halte die Zeit an und wähle unten links den Kartenmodus „Nachschub“. Grün heißt gut versorgt, Rot überlastet. Steht eine Grenzprovinz auf Rot, verlege einige Divisionen in die Nachbarprovinz.', ok: () => app.mode === 'nachschub' || app.tasks.has('nachschub') || past(), hl: [['.modes button', 'Nachschub'], ['.mapbar [aria-expanded=false]']], mark: rim },
+  { t: 'Den Krieg erklären', x: 'Öffne noch einmal die Tafel der Hessischen Staaten und klicke auf „Krieg erklären“. Das Spiel nennt dir vorher alle voraussichtlichen Gegner. Lies diese Liste immer, bevor du zustimmst.', ok: past, show: ['Tafel öffnen', openFoe], hl: [['.modal .btn', 'Krieg erklären'], ['.actb', 'Krieg erklären']] },
+  { t: 'Der Angriff', x: 'Wähle deine Divisionen an der Grenze. Zeige mit der Maus auf eine feindliche Provinz: Der Hinweis nennt das Kräfteverhältnis, ab etwa 1,5\u00a0:\u00a01 stehen die Chancen gut. Dann Rechtsklick auf die Provinz. Wiederhole das mit den Verbänden aus der Nachbarprovinz und demselben Ziel.', touch: 'Divisionen antippen, „Marschieren“, dann die markierte feindliche Provinz antippen.', ok: () => attacking() || taken() || gone(), show: ['Front zeigen', () => { app.mode = 'politisch'; look(.32); app.bump(); }], mark: foeProv },
+  { t: 'Das Gefecht', x: 'Lass die Zeit laufen. Der Kreis über dem Gefecht zeigt den Stand: Grün bist du, Rot der Gegner. Entscheidend ist der grüne Balken an den Verbandszeichen, die Organisation. Wer keine mehr hat, muss weichen.', hint: 'Wird dein Angriff abgewiesen, warte zwei bis drei Wochen, bis die Balken wieder voll sind, und greife aus mehreren Richtungen erneut an.', ok: () => taken() || gone(), live: () => { const b = Object.values(S().battles).filter(x => x.a === ME); return b.length ? `Laufende Angriffe: ${b.length}, Aussicht ${pct(b[0].r)} %` : attacking() ? 'Die Truppen rücken vor.' : 'Kein Angriff im Gang. Gib einen neuen Befehl.'; }, hl: [['.time .pp.on']], mark: foeProv },
+  { t: 'Bis zur Kapitulation', x: 'Rücke sofort in die nächste Provinz nach. Ein Staat gibt auf, sobald er seine wichtigen Städte verloren hat. Hältst du alle Nachbarprovinzen eines geschlagenen Verbandes, kann er nicht mehr ausweichen und wird aufgerieben: Das ist ein Kessel.', ok: gone, live: () => gone() ? 'Hessen hat aufgegeben.' : `Durchhaltevermögen des Gegners: ${pct(1 - surrender(S(), FOE) / surrenderLimit(C(S(), FOE)))} %`, show: ['Front zeigen', () => look(.32)], mark: foeProv },
+  { t: 'Die Friedenskonferenz', x: 'Jetzt wird die Karte neu gezeichnet. Klicke die Provinzen an, die du beanspruchst, auf der Karte oder in der Liste. Jede kostet Verhandlungspunkte. Unterzeichne danach den Vertrag.', ok: () => !S().peace && (gone() || !war()), hint: 'Du kannst auch ganze Bundesländer auf einmal fordern oder das Land abhängig machen.', hl: [['.modal .btn', 'Unterzeichnen'], ['.peace .btn.pri']] },
+  { t: 'Nach dem Sieg', x: 'Der Feldzug ist beendet. Im eroberten Land wächst Widerstand, lass deshalb Truppen dort, am besten Milizdivisionen. Eroberungen erhöhen die Weltspannung, und andere Mächte schließen sich leichter gegen dich zusammen.' },
+  { t: 'Der Ablauf zum Merken', x: 'Gegner prüfen, Kriegsgrund, Wehrgesetz, Rüstung, Aushebung, Aufmarsch, Nachschub, Kriegserklärung, Angriff aus mehreren Richtungen, Kapitulation, Frieden. Alles zum Nachlesen steht im Kriegshandbuch: Taste ? oder „Heer → Kriegshandbuch“. Die Partie läuft normal weiter.' },
+];
+export const COURSES = { einweisung: { n: 'Einweisung', steps: EINWEISUNG }, feldzug: { n: 'Feldzug', steps: FELDZUG } } as const;
+const cur = () => app.tut >= 0 ? COURSES[app.course].steps[app.tut] : null;
+
+function pick(h: Hl): Element[] { for (const [css, text] of h) { const l = [...document.querySelectorAll(css)].filter(e => (!text || e.textContent?.includes(text)) && e.getAttribute('aria-disabled') !== 'true' && (e as HTMLElement).offsetParent !== null); if (l.length) return l.slice(0, 1); } return []; }
 export function Tutor() {
-  const i = app.tut; const st = i >= 0 ? STEPS[i] : null; useEffect(() => { if (st) d0 = app.s!.day; }, [i]); if (!st || !app.s || app.blocking()) return null; const done = st.ok ? st.ok() : true; const last = i === STEPS.length - 1;
-  return <aside className="tutor" aria-live="polite"><small>Einweisung {i + 1} von {STEPS.length}</small><h3>{st.t}</h3><p>{st.x}</p>{st.hint && <p className="muted">{st.hint}</p>}<div className="mbtn"><Btn on={() => { app.tut = -1; app.bump(); }}>Beenden</Btn><Btn k="pri" dis={!done ? 'Führe zuerst den beschriebenen Schritt aus.' : null} on={() => { app.tut = last ? -1 : i + 1; if (last) setSetting('tutorialDone', true); app.bump(); }}>{last ? 'Weiterspielen' : 'Weiter'}</Btn></div></aside>;
+  const i = app.tut, st = cur(); const [min, setMin] = useState(false); const [, tick] = useState(0); const done = !st?.ok || (!!app.s && st.ok());
+  useEffect(() => { if (st) d0 = app.s!.day; setMin(false); if (i === 0 && app.course === 'feldzug') { const id = setTimeout(() => look(innerWidth < 860 ? .14 : .2), 450); return () => clearTimeout(id); } }, [i, app.course]);
+  useEffect(() => { if (done && st?.ok) sfx('buendnis'); }, [done, i]);
+  useEffect(() => { if (!st) return; const f = () => { const on = done || !st.hl ? [] : pick(st.hl); for (const e of document.querySelectorAll('.tuthl')) if (!on.includes(e)) e.classList.remove('tuthl'); for (const e of on) e.classList.add('tuthl'); if (st.live) tick(n => n + 1); }; f(); const id = setInterval(f, 350); return () => { clearInterval(id); for (const e of document.querySelectorAll('.tuthl')) e.classList.remove('tuthl'); }; }, [i, done, st]);
+  if (!st || !app.s || app.blocking()) return null; const co = COURSES[app.course], last = i === co.steps.length - 1; const touch = matchMedia('(pointer: coarse)').matches && st.touch;
+  return <aside className={'tutor' + (min ? ' min' : '') + (app.course === 'feldzug' ? ' feld' : '')} aria-live="polite"><button className="fold" aria-label={min ? 'Anleitung ausklappen' : 'Anleitung einklappen'} onClick={() => setMin(!min)}>{min ? <ChevronDown size={18} /> : <ChevronUp size={18} />}</button><small>{co.n} {i + 1} von {co.steps.length}</small><h3>{st.t}</h3>{!min && <><p>{st.x}</p>{touch && <p><b>Am Touchscreen:</b> {touch}</p>}{st.hint && <p className="muted">{st.hint}</p>}</>}{st.live && <p className="live">{st.live()}</p>}<div className="mbtn">{st.show && !done && <Btn on={st.show[1]}>{st.show[0]}</Btn>}{!min && <Btn on={() => { app.tut = -1; app.bump(); }}>Beenden</Btn>}<Btn k="pri" dis={!done ? 'Führe zuerst den beschriebenen Schritt aus.' : null} on={() => { app.tut = last ? -1 : i + 1; if (last) setSetting('tutorialDone', true); app.bump(); }}>{last ? 'Weiterspielen' : 'Weiter'}</Btn></div></aside>;
+}
+/** Pulsierende Ringe um die Provinzen, um die es im aktuellen Schritt geht */
+export function tutorialMarks(g: CanvasRenderingContext2D, v: MapView, t: number) {
+  const st = cur(); if (!st?.mark || !app.s || app.s.peace) return; const q = (t % 1500) / 1500; for (const i of st.mark()) { const [x, y] = v.toScreen(W.P[i].x, W.P[i].y); if (x < -40 || y < -40 || x > v.vw + 40 || y > v.vh + 40) continue; const r = Math.max(15, 90 * v.cam.z); g.lineWidth = 3; g.strokeStyle = 'rgba(20,12,4,.55)'; g.beginPath(); g.arc(x, y, r + 1, 0, 7); g.stroke(); g.strokeStyle = '#ffd978'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.strokeStyle = `rgba(255,217,120,${.8 * (1 - q)})`; g.beginPath(); g.arc(x, y, r + q * 20, 0, 7); g.stroke(); }
+}
+export function startCourse(c: keyof typeof COURSES) {
+  const d = app.scen(c === 'feldzug' ? '1860' : '1936'); if (!d) return; app.newGame(d, { player: c === 'feldzug' ? ME : 'TUR', historical: true, difficulty: -1, ...(c === 'feldzug' ? { seed: 1866 } : {}) }); app.tasks.clear(); app.course = c; app.tut = 0; if (c === 'feldzug') { const p = C(app.s!, ME); p.pp = Math.max(p.pp, 320); p.ws = Math.max(p.ws, 40); addPact(app.s!, 'durchmarsch', VIA, ME); touch(); reindex(app.s!); } app.bump();
 }

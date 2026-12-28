@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { Shell } from './Setup';
+import { Btn } from '../kit';
+import { Book } from '../handbuch';
+import { startCourse } from '../game/tutorial';
 import { app, useApp, type Screen } from '../store';
 import { MapView, type MapSource } from '../../map/view';
 import { W } from '../../engine/world';
@@ -36,8 +40,13 @@ function Rose() { return <svg className="rose" viewBox="-100 -100 200 200"><g fi
 const ITEMS: [Key, Screen][] = [['menu.new', 'neu'], ['menu.continue', 'spiel'], ['menu.load', 'spielstaende'], ['menu.scenarios', 'szenarien'], ['menu.editor', 'editor'], ['menu.countries', 'laender'], ['menu.tutorial', 'tutorial'], ['menu.stats', 'statistik'], ['menu.settings', 'einstellungen'], ['menu.credits', 'mitwirkende']];
 export function Menu() {
   useApp(); const [last, setLast] = useState<SaveMeta | null>(null); const [err, setErr] = useState(''); useEffect(() => { void listSaves().then(l => setLast(l[0] ?? null)).catch(() => undefined); }, []);
-  const go = async (s: Screen) => { setErr(''); if (s === 'spiel') { if (app.s && !app.s.over) { app.resume(); return; } if (!last) return; try { const g = await getSave(last.id); const e = g ? app.loadGame(g) : 'Der Spielstand fehlt.'; if (e) setErr(e); } catch (e) { setErr((e as Error).message); } return; } if (s === 'neu') { app.pickScenario = '1936'; app.pickTag = null; } if (s === 'szenarien') app.pickScenario = null; if (s === 'tutorial') { startTutorial(); return; } app.go(s); };
+  const go = async (s: Screen) => { setErr(''); if (s === 'spiel') { if (app.s && !app.s.over) { app.resume(); return; } if (!last) return; try { const g = await getSave(last.id); const e = g ? app.loadGame(g) : 'Der Spielstand fehlt.'; if (e) setErr(e); } catch (e) { setErr((e as Error).message); } return; } if (s === 'neu') { app.pickScenario = '1936'; app.pickTag = null; } if (s === 'szenarien') app.pickScenario = null; app.go(s); };
   const can = !!(app.s && !app.s.over) || !!last; const sub = app.s && !app.s.over ? `${app.s.countries[app.s.player].name}, ${fmtDate(app.s.day)}` : last ? `${last.country}, ${fmtDate(last.day)}` : t('menu.nosave');
   return <main className="menu"><Backdrop /><div className="mwrap"><h1><span>World</span><span>Dominion</span><small>{t('subtitle')}</small></h1><p className="claim">{t('claim')}</p><nav aria-label="Hauptmenü"><ul>{ITEMS.map(([k, s], i) => <li key={k} className={i < 2 ? 'lead' : ''}><button onClick={() => void go(s)} aria-disabled={s === 'spiel' && !can}><b>{t(k)}</b>{s === 'spiel' && <small>{sub}</small>}</button></li>)}</ul></nav>{err && <p className="err" role="alert">{err}</p>}</div><footer className="mfoot">Eigene Kartendaten auf Grundlage von Natural Earth. Historische Diktaturen und Verbrechen werden sachlich dargestellt.</footer></main>;
 }
-export function startTutorial() { const d = app.scen('1936'); if (!d) return; app.newGame(d, { player: 'TUR', historical: true, difficulty: -1 }); app.tasks.clear(); app.tut = 0; app.bump(); }
+export function Tutorial() {
+  useApp(); return <Shell title={t('menu.tutorial')} sub="Zwei geführte Übungen im laufenden Spiel und ein Handbuch zum Nachschlagen"><div className="courses">
+    <section><small>Teil 1, etwa 10 Minuten</small><h3>Einweisung</h3><p>Karte, Agenda, Bauen, Forschen, Rüsten und der erste Marschbefehl. Du regierst die Türkei des Jahres 1936.</p><Btn k="pri" on={() => startCourse('einweisung')}>Einweisung beginnen</Btn></section>
+    <section><small>Teil 2, etwa 15 Minuten</small><h3>Feldzug</h3><p>Ein ganzer Krieg Schritt für Schritt: Kriegsgrund, Mobilmachung, Aufmarsch an der Grenze, Angriff, Kapitulation und Frieden. Preußen gegen die Hessischen Staaten, 1860.</p><Btn k="pri" on={() => startCourse('feldzug')}>Feldzug beginnen</Btn></section>
+  </div><h2 className="bookh">Kriegshandbuch</h2><Book open={-1} /></Shell>;
+}

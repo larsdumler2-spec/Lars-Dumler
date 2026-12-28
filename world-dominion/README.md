@@ -25,7 +25,11 @@ npm run preview
 
 `dist/index.html` direkt per Doppelklick zu öffnen funktioniert nicht, weil Browser Spielmodule aus lokalen Dateien blockieren.
 
-**Einstieg:** Im Hauptmenü auf „Tutorial“ gehen. Die Einweisung führt in elf Schritten durch eine echte Partie mit der Türkei im Jahr 1936.
+**Einstieg:** Im Hauptmenü auf „Tutorial“ gehen. Dort gibt es drei Dinge:
+
+- **Einweisung:** elf Schritte durch eine echte Partie mit der Türkei im Jahr 1936.
+- **Feldzug:** ein ganzer Krieg in 17 Schritten (Preußen gegen die Hessischen Staaten, 1860), vom Kriegsgrund über Mobilmachung, Aufmarsch und Angriff bis zum Friedensvertrag.
+- **Kriegshandbuch:** dieselben Regeln zum Nachschlagen, im Spiel jederzeit mit der Taste `?`.
 
 ## Bedienung
 
@@ -39,6 +43,7 @@ npm run preview
 | Leertaste, `1`–`5` | Pause, Geschwindigkeit |
 | `F1`–`F9` | Ressorts: Agenda, Politik, Wirtschaft, Rüstung, Forschung, Diplomatie, Heer, Marine & Luft, Chronik |
 | `H` | zur Hauptstadt |
+| `/`, `?` | Suche, Kriegshandbuch |
 | `Strg` + `S` | Schnellspeicherung |
 | `Esc` | schließen, Spielmenü |
 
@@ -64,10 +69,11 @@ Die Spiel-Engine kennt weder Browser noch Oberfläche. Ein Spielstand ist ein re
 | Bereich | Ort |
 | --- | --- |
 | Spiel-Engine | `src/engine/` – `sim.ts` (Tagesablauf), `types.ts` (Datenmodell), `create.ts` (Partie anlegen) |
-| Weltkarte | `src/map/` (Darstellung), `src/engine/world.ts` (Nachbarschaft, Seewege), `src/ui/mapmodes.ts` (Kartenmodi) |
+| Weltkarte | `src/map/` (Darstellung), `src/engine/world.ts` (Nachbarschaft, Seewege), `src/ui/mapmodes.ts` (Kartenmodi), `src/map/terrain.ts` (Geländekacheln, WebGL-Mischung mit Canvas-Ersatzweg), `src/ui/figuren.ts` (Truppenfiguren) |
 | Historische Szenarien | `src/scenarios/` – `s1936/` (Hauptszenario), `early.ts`, `wars.ts`, `late.ts`, `custom.ts` (eigene Szenarien) |
 | Länder | `src/data/countries.ts`, `src/data/spirits.ts` (Merkmale) |
 | Provinzen | `src/data/generated/world.json`, erzeugt aus `tools/map/` |
+| Bundesländer und Regionen | `src/data/regionen.ts` (historische Gliederung nach Jahr), `src/data/generated/regionen.json` (heutige Einheiten) |
 | Wirtschaft | `src/engine/economy.ts` |
 | Diplomatie | `src/engine/diplomacy.ts` |
 | Militär | `src/engine/military.ts` (Heer), `src/engine/navy.ts` (Marine, Luftwaffe) |
@@ -76,6 +82,8 @@ Die Spiel-Engine kennt weder Browser noch Oberfläche. Ein Spielstand ist ein re
 | KI | `src/engine/ai.ts` |
 | Ereignisse | `src/scenarios/*/events.ts`, `src/data/genericContent.ts`, `src/engine/effects.ts` (Wirkungen und Bedingungen) |
 | Benutzeroberfläche | `src/ui/` |
+| Klang | `src/ui/audio.ts` (Klangerzeugung), `src/ui/klang.ts` (welcher Vorgang klingt wie) |
+| Tutorial, Handbuch | `src/ui/game/tutorial.tsx`, `src/ui/handbuch.tsx` |
 | Speicherstände | `src/save/` – Spielstände in IndexedDB, Einstellungen im LocalStorage |
 | Lokalisierung | `src/i18n/` (Menüs und Oberfläche; Szenariotexte stehen bei den Szenarien) |
 | Automatisierte Tests | `tests/` |
@@ -101,25 +109,33 @@ npm run build && npm run test:e2e   # Bedienung im echten Browser
 
 - `simulation`, `krieg`, `wirtschaft`, `politik`, `editor`: Regeln der Engine, unter anderem gleicher Verlauf bei gleichem Startwert, Fortsetzen nach dem Laden, Feldzug bis zur Friedenskonferenz.
 - `szenarien`: prüft jedes Szenario auf vollständige Grenzen, gültige Verweise und 60 lauffähige Spieltage.
-- `e2e/smoke.mjs`: bedient das gebaute Spiel in Chromium (Menü, Einweisung, Krieg und Frieden, Speichern und Laden, Kartenmodi, Editor, Handyansicht). Dafür muss [Playwright](https://playwright.dev) verfügbar sein; es gehört bewusst nicht zu den Abhängigkeiten: `npm install --no-save playwright && npx playwright install chromium`.
+- `grenzen`, `regionen`: Stichproben historischer Grenzen je Szenario (etwa Königsberg, Kattowitz, Elsass-Lothringen), Umrechnung alter Spielstände, vollständige Gliederung in Regionen.
+- `e2e/smoke.mjs`: bedient das gebaute Spiel in Chromium (Menü, Einweisung, Feldzug-Tutorial, Regionen, Klangprobe, Krieg und Frieden, Speichern und Laden, Kartenmodi, Editor, Handyansicht). Dafür muss [Playwright](https://playwright.dev) verfügbar sein; es gehört bewusst nicht zu den Abhängigkeiten: `npm install --no-save playwright && npx playwright install chromium`.
 
 ## Kartendaten
 
-**Quelle:** [Natural Earth](https://www.naturalearthdata.com) in den Maßstäben 1:10 Mio. und 1:50 Mio. (gemeinfrei): Küsten, Flüsse, Seen, Städte, heutige Verwaltungseinheiten, Reliefschummerung.
+**Quellen:**
+
+- [Natural Earth](https://www.naturalearthdata.com) in den Maßstäben 1:10 Mio. und 1:50 Mio. (gemeinfrei): Küsten, Flüsse, Seen, Städte, heutige Verwaltungseinheiten, Bodenbedeckung.
+- [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/Tilezen), Zoomstufe 6: Höhen und Meerestiefen. GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 global terrain data: U.S. National Oceanic and Atmospheric Administration.
 
 **Verarbeitung** (`tools/map/`, Projektion nach Miller):
 
-1. `1_provinces.py` fasst Verwaltungseinheiten zu 1016 eigenen Spielprovinzen zusammen oder teilt sie, wo historische Grenzen quer verlaufen. Die Zuordnung steht lesbar in `provinces.txt`.
+1. `1_provinces.py` fasst Verwaltungseinheiten zu 1033 eigenen Spielprovinzen zusammen oder teilt sie, wo historische Grenzen quer verlaufen. Die Zuordnung steht lesbar in `provinces.txt`.
 2. `2_topology.sh` bildet gemeinsame Grenzlinien und vereinfacht sie (mapshaper).
 3. `3_world.py` leitet Nachbarschaften, Gelände, Häfen, Flussübergänge und 137 Seegebiete ab.
-4. `4_textures.py` rechnet die Reliefbilder um.
+4. `4_textures.py` rechnet aus Höhen, Tiefen und Bodenbedeckung das Gelände: eine Weltübersicht und 26 Kacheln für die Nahansicht.
+5. `5_regionen.py` ordnet jeder Provinz ihr heutiges Bundesland, ihren Bundesstaat oder ihre Region zu.
 
-Die fertigen Dateien liegen im Repository. Die Werkzeuge brauchst du nur, wenn du die Karte selbst ändern willst; dann die Natural-Earth-Archive nach `tools/map/.cache/ne` entpacken (oder `NE_DIR` setzen).
+Neue Provinzen werden immer hinten angehängt, damit alte Spielstände lesbar bleiben.
+
+Die fertigen Dateien liegen im Repository. Die Werkzeuge brauchst du nur, wenn du die Karte selbst ändern willst; dann die Natural-Earth-Archive nach `tools/map/.cache/ne` entpacken (oder `NE_DIR` setzen) und die Höhenkacheln über `DEM_DIR` angeben.
 
 ### Vereinfachungen
 
 - Heutige Staatsgrenzen werden nicht übernommen. Jedes Szenario ordnet die Provinzen seinem Startdatum entsprechend zu. Weil eine Provinz die kleinste Einheit ist, weichen Grenzverläufe im Detail ab.
 - Viele Provinzkanten folgen heutigen Verwaltungsgrenzen, auch wo die damalige Grenze einige Kilometer daneben lag.
+- Bundesländer und Regionen richten sich nach dem Startjahr. Für Deutschland, Österreich-Ungarn, Russland, die Sowjetunion und viele weitere Staaten gibt es historische Gliederungen, sonst gilt die heutige. Wo eine Provinz mehrere kleine Einheiten umfasst (etwa Schweizer Kantone), nennt die Seitentafel sie einzeln.
 - Sehr kleine Gebiete (etwa Vatikan, Liechtenstein, Zara, Pondicherry) gehören zur umgebenden Provinz. Vor 1871 sind viele deutsche Kleinstaaten zu größeren Einheiten zusammengefasst.
 - Ändert sich im Spiel die Kontrolle, zeigt die Karte Besitz und Besatzung getrennt.
 
@@ -137,4 +153,4 @@ Das Spiel stellt Diktaturen, Verfolgung, Kolonialgewalt und Völkermord als das 
 
 ## Lizenzen der Bausteine
 
-Natural Earth: gemeinfrei. Alegreya, Alegreya Sans und Alegreya SC: SIL Open Font License. React, Vite, Vitest: MIT. TypeScript: Apache 2.0. Lucide-Symbole: ISC. Klänge werden im Browser erzeugt; es sind keine fremden Musik- oder Tondateien enthalten.
+Natural Earth: gemeinfrei. Terrain Tiles: Quellenangabe siehe „Kartendaten“. Alegreya, Alegreya Sans und Alegreya SC: SIL Open Font License. React, Vite, Vitest: MIT. TypeScript: Apache 2.0. Lucide-Symbole: ISC. Klänge werden im Browser erzeugt; es sind keine fremden Musik- oder Tondateien enthalten.
