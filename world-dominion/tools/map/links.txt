@@ -1,0 +1,23 @@
+# Landverbindungen über schmale Wasserstraßen (Brücken/Fähren/seichte Meerengen)
+TUR.konstantinopel TUR.bursa
+TUR.ostthrakien TUR.bursa
+DNK.seeland DNK.juetland
+DNK.seeland SWE.schonen
+ITA.kalabrien ITA.catania
+JPN.hiroshima JPN.nordkyushu
+JPN.tohoku JPN.hokkaido
+JPN.shikoku JPN.hiroshima
+JPN.shikoku JPN.osaka
+SGP.singapur MYS.johor
+CAN.neufundland CAN.labrador
+IDN.ostjava IDN.bali-lombok
+CHN.hainan CHN.kanton
+DEU.vorpommern POL.stettin
+CHL.magallanes ARG.feuerland
+EST.oesel EST.reval
+USA.new-york-city USA.upstate-new-york
+BHR.bahrain SAU.al-hasa
+RUS.nordsachalin RUS.nikolajewsk
+GIB.gibraltar ESP.sevilla
+JOR.maan SAU.tabuk
+CAN.prinz-edward-insel CAN.seeprovinzen

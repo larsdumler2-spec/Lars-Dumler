@@ -1,0 +1,6 @@
+node_modules/
+dist/
+tools/map/.cache/
+__pycache__/
+*.log
+tests/e2e/shots/

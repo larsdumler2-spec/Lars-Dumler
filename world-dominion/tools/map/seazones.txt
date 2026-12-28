@@ -1,0 +1,138 @@
+# Name @lon,lat ...   (Voronoi-Zellen mit fraktal gestörten Rändern; eigene Einteilung)
+Nördliche Nordsee @1.5,59 @5,57.8
+Südliche Nordsee @3.5,54.5 @6.5,54.5
+Skagerrak und Kattegat @9.5,58 @11.5,57
+Westliche Ostsee @12.5,54.8 @15.5,55 @10.8,54.7
+Östliche Ostsee @19.5,55.5 @19.8,58 @21.5,57.7
+Finnischer Meerbusen @25.5,59.8 @28.5,60
+Bottnischer Meerbusen @20,62 @22,64.5
+Ärmelkanal @-1.5,50.1 @-4,49.5 @1.3,50.7
+Irische See @-5,53.5 @-6.5,51.5 @-5.2,54.6
+Hebridensee @-9,57.5 @-7,59.5
+Färöer-Island-Rücken @-12,62 @-18,62.5
+Dänemarkstraße @-28,66 @-32,62
+Norwegisches Meer @3,65 @8,69 @-3,67
+Grönlandsee @-5,75 @5,79
+Barentssee @38,73 @25,73
+Weißes Meer @38.5,65.7
+Karasee @68,74 @85,77
+Laptewsee @125,75.5 @112,78
+Ostsibirische See @160,73 @178,71
+Arktischer Ozean @0,83 @60,83 @120,83 @180,82
+Westliche Zugänge @-14,51 @-14,54
+Biskaya @-5,45.5 @-9,46
+Iberische Küste @-11,41 @-12,38
+Straße von Gibraltar @-6.8,35.8 @-8.5,34.5
+Alborán-Meer @-2.5,36
+Westliches Mittelmeer @4,39 @7,41 @1.5,40
+Golf von Genua @8.5,43.6 @5,42.8
+Tyrrhenisches Meer @12,40
+Straße von Sizilien @11.8,37 @11.5,34.8
+Adria @15,43 @17.5,41.8 @13.2,44.8
+Ionisches Meer @18.5,38 @19,36
+Große Syrte @18,32.8 @15.5,33.8
+Ägäis @25,38.3 @24.5,40 @25.7,39.9
+Kretisches Meer @25,35.8 @23,35.2 @27.8,35.6
+Levantisches Meer @31,33.5 @34,34.8 @27,33
+Marmarameer @28.2,40.7 @28.8,40.8 @27.6,40.65
+Westliches Schwarzes Meer @30.5,43.5 @29.3,41.6 @28.4,42.2 @31.5,41.9
+Östliches Schwarzes Meer @36.5,43.3 @36.8,46
+Kaspisches Meer @50.5,42 @51,38.5 @50.5,45.5
+Neufundlandbank @-50,46 @-47,49.5
+Labradorsee @-55,57 @-50,60
+Baffin Bay @-66,73 @-58,66
+Hudson Bay @-85,59 @-80,56 @-78,63
+Kanadische Arktis @-105,72.5 @-125,71.5 @-95,71
+Sankt-Lorenz-Golf @-62,48
+Nordostküste Amerikas @-68,41 @-64,43
+Mittelatlantikküste @-73,36.5 @-74,33
+Floridastraße @-79.5,29 @-79,26
+Golf von Mexiko @-90,26 @-95,26 @-84.5,26.5
+Westliche Karibik @-82,17 @-78,13 @-85,20
+Östliche Karibik @-67,15 @-63.5,12.5
+Nordatlantik-Mitte @-35,50 @-28,54 @-38,55
+Azoren @-28,40 @-22,43
+Bermuda-See @-58,34 @-52,38
+Sargassosee @-52,26 @-62,25
+Kanarische See @-18,29 @-18,34
+Kapverdische See @-23,17 @-27,22
+Westafrikanische Küste @-17,9 @-13,5
+Mittelatlantik @-35,14 @-42,17 @-30,3
+Golf von Guinea @2,2 @6,0 @-5,2
+Brasilianische Nordküste @-45,4 @-36,-4
+Brasilianische Ostküste @-34,-14 @-37,-21
+Südatlantik-Mitte @-15,-15 @-15,-28
+Angolanische See @7,-12 @8,-20
+Río-de-la-Plata-See @-50,-34 @-46,-28
+Südwestatlantik @-58,-45 @-55,-40
+Kap Hoorn @-62,-55 @-52,-55
+Südatlantik-Ost @5,-38 @-10,-45
+Kap der Guten Hoffnung @17,-35.5 @24,-36.5
+Straße von Mosambik @41,-18 @37,-24
+Natal-See @35,-31 @44,-31
+Madagaskar-See @53,-19 @55,-10
+Ostafrikanische Küste @45,-4 @50,2
+Golf von Aden @47.5,12 @53,13
+Rotes Meer @38.5,20 @35,26.5 @42,15
+Arabisches Meer @62,18 @65,12
+Golf von Oman @59.5,24.5
+Persischer Golf @51.5,27
+Malediven-See @72,5 @74.5,10
+Golf von Bengalen @88,15 @88,9
+Andamanensee @96,11 @94.5,15
+Straße von Malakka @99,4.5 @102.5,2
+Zentraler Indischer Ozean @75,-10 @70,-18 @85,-3
+Südlicher Indischer Ozean @75,-38 @95,-40 @55,-42
+Kokossee @100,-10 @95,-18
+Westaustralische See @110,-27 @108,-20
+Große Australische Bucht @130,-36 @120,-39
+Timorsee @126,-12 @118,-16
+Javasee @110,-5 @107,-3
+Bandasee @127,-5 @122,-7.5
+Celebessee @122,4 @119,7.5
+Straße von Makassar @118,-1.5
+Südchinesisches Meer @113,14 @110,8 @112,18.5
+Golf von Thailand @101.5,10
+Golf von Tonkin @107.5,19.5
+Formosastraße @119,24 @117,21.8
+Ostchinesisches Meer @125,29 @124,26
+Gelbes Meer @123,36 @120,38.5
+Koreastraße @129,34.3
+Japanisches Meer @134,40 @138,44 @131,38
+Ochotskisches Meer @149,54 @145,48
+Japanische Ostküste @143.5,36 @145,40.5
+Philippinensee @130,21 @128,14 @134,26
+Marianen-See @145,17 @143,11
+Bonin-See @143,28 @150,25
+Karolinen-See @150,5 @158,8 @138,6
+Marshall-See @169,9 @172,14
+Gilbert-See @174,0 @180,-5
+Wake-See @165,21 @158,20
+Bismarck-See @148,-3.5 @153,-1
+Salomonensee @154,-8 @160,-9.5
+Korallensee @152,-16 @158,-20
+Arafurasee @137,-10
+Tasmansee @160,-35 @155,-42
+Fidschi-See @177,-19 @172,-24
+Neuseeland-See @180,-40 @175,-50
+Beringmeer @178,58 @-172,59
+Aleuten-See @-175,49 @170,49
+Nordwestpazifik @160,42 @165,35
+Midway-See @-177,29 @-172,35
+Hawaii-See @-157,21 @-155,27
+Golf von Alaska @-145,56 @-155,55
+Nordostpazifik @-145,45 @-160,45
+Kalifornische Küste @-125,34 @-128,38
+Kanadische Westküste @-131,50 @-128,46
+Zentralpazifik @-150,8 @-140,15 @-165,8
+Samoa-See @-172,-12 @-160,-15
+Polynesische See @-148,-18 @-140,-25
+Mexikanische Pazifikküste @-108,17 @-115,23
+Panama-See @-83,5 @-90,10
+Galápagos-See @-95,-3 @-85,-7
+Peruanische See @-79,-14 @-85,-20
+Chilenische See @-77,-32 @-80,-42
+Südostpazifik @-100,-35 @-120,-30 @-105,-15
+Südpazifik @-150,-42 @-125,-48 @-165,-35
+Feuerland-Passage @-80,-54
+Südliches Eismeer @20,-55 @80,-55 @140,-55 @-20,-55 @-150,-56 @-110,-56
